@@ -1,9 +1,45 @@
 [
   {
+    "name": "Nightshift",
+    "slug": "nightshift",
+    "icon": "assets/img/mods/nightshift.webp",
+    "iconBackground": "#171718",
+    "featured": true,
+    "status": "Alpha",
+    "license": "",
+    "tagline": "Sleep without freezing the world in place.",
+    "summary": "Advances select survival systems during skipped nights including furnaces, campfires, crops, and breeding cooldowns without turning beds into automation machines.",
+    "loaders": [
+      "Forge"
+    ],
+    "minecraftVersions": [
+      "1.20.1"
+    ],
+    "categories": [
+      "Utility",
+      "Survival",
+      "QoL"
+    ],
+    "features": [
+      "Sleep-time furnace progression",
+      "Campfire cooking advancement",
+      "Limited crop growth during sleep",
+      "Breeding cooldown recovery"
+    ],
+    "bestFor": "Survival servers, multiplayer worlds, technical-lite gameplay, and players who regularly skip nights.",
+    "links": {
+      "curseforge": "https://curseforge.com/minecraft/mc-mods/nightshift",
+      "github": "https://github.com/GOGLEOX/nightshift",
+      "modrinth": ""
+    }
+  },
+  {
     "name": "Chunk Lock",
     "slug": "chunk-lock",
-    "icon": "assets/img/mods/chunk-lock.png",
+    "icon": "assets/img/mods/chunk-lock.webp",
+    "iconBackground": "#080807",
     "status": "Stable",
+    "license": "MIT",
     "tagline": "Lightweight chunk claiming for survival servers and modpacks.",
     "summary": "Simple land protection designed around ownership, persistence, and multiplayer safety without economies, factions, towns, or bloated management systems.",
     "loaders": [
@@ -36,8 +72,10 @@
   {
     "name": "Stacksmith",
     "slug": "stacksmith",
-    "icon": "assets/img/mods/stacksmith.png",
+    "icon": "assets/img/mods/stacksmith.webp",
+    "iconBackground": "#dddcdc",
     "status": "Beta",
+    "license": "MIT",
     "tagline": "Stack identical tools without breaking vanilla durability behavior.",
     "summary": "Reduces inventory clutter by allowing matching tools to stack while preserving normal usage and durability mechanics.",
     "loaders": [
@@ -68,8 +106,10 @@
   {
     "name": "Pocket Filter",
     "slug": "pocket-filter",
-    "icon": "assets/img/mods/pocket-filter.png",
+    "icon": "assets/img/mods/pocket-filter.webp",
+    "iconBackground": "#d6d6d6",
     "status": "Beta",
+    "license": "",
     "tagline": "Control what enters your inventory.",
     "summary": "Whitelist and blacklist item pickup filtering built for mining, farms, builders, and players tired of inventory spam.",
     "loaders": [
@@ -98,42 +138,12 @@
     }
   },
   {
-  "name": "Nightshift",
-  "slug": "nightshift",
-  "icon": "assets/img/mods/nightshift.png",
-  "status": "Alpha",
-  "tagline": "Sleep without freezing the world in place.",
-  "summary": "Advances select survival systems during skipped nights including furnaces, campfires, crops, and breeding cooldowns without turning beds into automation machines.",
-  "loaders": [
-    "Forge"
-  ],
-  "minecraftVersions": [
-    "1.20.1"
-  ],
-  "categories": [
-    "Utility",
-    "Survival",
-    "QoL"
-  ],
-  "features": [
-    "Sleep-time furnace progression",
-    "Campfire cooking advancement",
-    "Limited crop growth during sleep",
-    "Breeding cooldown recovery",
-    "Configurable balancing options"
-  ],
-  "bestFor": "Survival servers, multiplayer worlds, technical-lite gameplay, and players who regularly skip nights.",
-  "links": {
-    "curseforge": "https://curseforge.com/minecraft/mc-mods/nightshift",
-    "github": "https://github.com/GOGLEOX/nightshift",
-    "modrinth": ""
-  }
-  },
-  {
     "name": "AutoLatch",
     "slug": "autolatch",
-    "icon": "assets/img/mods/autolatch.png",
+    "icon": "assets/img/mods/autolatch.webp",
+    "iconBackground": "#d7d6d6",
     "status": "Stable",
+    "license": "MIT",
     "tagline": "Doors automatically close after a configurable delay.",
     "summary": "A lightweight utility mod that keeps bases, villages, and multiplayer builds cleaner by automatically closing doors after use.",
     "loaders": [
@@ -164,8 +174,10 @@
   {
     "name": "Encumbrance",
     "slug": "encumbrance",
-    "icon": "assets/img/mods/encumbrance.png",
+    "icon": "assets/img/mods/encumbrance.webp",
+    "iconBackground": "#cac8c9",
     "status": "Beta",
+    "license": "MIT",
     "tagline": "Inventory weight simulation built for survival realism.",
     "summary": "Adds configurable inventory burden mechanics to make resource management and exploration feel heavier and more deliberate.",
     "loaders": [
@@ -194,37 +206,13 @@
     }
   },
   {
-    "name": "P.U.P - Passive Until Provoked",
-    "slug": "passive-until-provoked",
-    "status": "Deprecated",
-    "tagline": "Hostile mobs remain neutral until attacked.",
-    "summary": "Adjusts hostile mob behavior so worlds feel calmer without completely removing danger or replacing vanilla combat mechanics.",
-    "loaders": [
-      "Forge"
-    ],
-    "minecraftVersions": [
-      "1.20.1"
-    ],
-    "categories": [
-      "Mob Behavior",
-      "Accessibility",
-      "Survival"
-    ],
-    "features": [
-      "Passive Until Provoked (P.U.P.) has entered deprecation status under GOGLEOX Foundry as the project no longer aligns with the studio’s current focus on tightly scoped, utility-first systems and low-overhead maintainability. Active development and future version support are not currently planned, though development may return at a later date."
-    ],
-    "bestFor": "Builders, casual survival worlds, family servers, and lower-stress gameplay setups.",
-    "links": {
-      "curseforge": "",
-      "github": "",
-      "modrinth": ""
-    }
-  },
-  {
     "name": "TorchRedux",
     "slug": "torchredux",
-    "icon": "assets/img/mods/torchredux.png",
+    "icon": "assets/img/mods/torchredux.webp",
+    "iconBackground": "#d0d0d0",
+    "iconSitsLow": true,
     "status": "Compatibility",
+    "license": "",
     "tagline": "Tick acceleration utility for underserved version targets.",
     "summary": "A lightweight tick acceleration utility inspired by older automation mods while targeting newer Forge and NeoForge ecosystems.",
     "loaders": [
@@ -251,5 +239,32 @@
       "github": "https://github.com/GOGLEOX/torchredux",
       "modrinth": ""
     }
+  },
+  {
+    "name": "P.U.P - Passive Until Provoked",
+    "slug": "passive-until-provoked",
+    "status": "Deprecated",
+    "license": "MIT",
+    "tagline": "Hostile mobs remain neutral until attacked.",
+    "summary": "Adjusts hostile mob behavior so worlds feel calmer without completely removing danger or replacing vanilla combat mechanics.",
+    "loaders": [
+      "Forge"
+    ],
+    "minecraftVersions": [
+      "1.20.1"
+    ],
+    "categories": [
+      "Mob Behavior",
+      "Accessibility",
+      "Survival"
+    ],
+    "features": [],
+    "bestFor": "Builders, casual survival worlds, family servers, and lower-stress gameplay setups.",
+    "links": {
+      "curseforge": "",
+      "github": "",
+      "modrinth": ""
+    },
+    "notice": "No longer in active development. It moved away from the small, low-maintenance utilities the Foundry focuses on. No new versions are planned, though work may pick up again later."
   }
 ]

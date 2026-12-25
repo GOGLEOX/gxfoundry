@@ -4,110 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Version Outlook | GOGLEOX Foundry</title>
+  <meta name="description" content="Which Minecraft versions and loaders GOGLEOX Foundry mods support, and why.">
+  <meta name="theme-color" content="#121212">
 
-  <meta name="description" content="Minecraft version targets and loader strategy for GOGLEOX Foundry projects.">
-
-  <meta property="og:title" content="GOGLEOX Foundry Version Outlook">
-  <meta property="og:description" content="Forge and NeoForge targeting strategy, support philosophy, and version direction.">
+  <meta property="og:title" content="GOGLEOX Foundry version outlook">
+  <meta property="og:description" content="Which Minecraft versions and loaders are supported, and why.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://gogleox.github.io/gxfoundry/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="assets/img/favicon.png?v=2">
+  <link rel="preload" href="assets/fonts/quantico-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=2">
 </head>
-
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="forge-atmosphere" aria-hidden="true"></div>
-
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="GOGLEOX Foundry home">
-      <img class="brand-logo" src="assets/img/header-logo.png" alt="" width="46" height="46">
-
-      <span class="brand-text">
-        <span class="brand-name">GOGLEOX Foundry</span>
-        <span class="brand-sub">Forged in fire, crafted in utility.</span>
-      </span>
-    </a>
-
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="index.html">Home</a>
-      <a href="mods.html">Mods</a>
-      <a href="roadmap.html">Roadmap</a>
-      <a href="versions.html" aria-current="page">Version Outlook</a>
-    </nav>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/header-logo.png?v=2" alt="" width="40" height="40">GOGLEOX Foundry</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="mods.html">Mods</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="versions.html" aria-current="page">Version Outlook</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero forge-panel">
-      <p class="eyebrow">Version Outlook</p>
-
-      <h1>
-        Stable targets.<br>
-        Realistic support.
-      </h1>
-
-      <p class="hero-copy">
-        GOGLEOX Foundry prioritizes version stability,
-        ecosystem maturity, and maintainable support cycles
-        over chasing every Minecraft release immediately.
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn" href="mods.html">Browse Mods</a>
-        <a class="btn secondary" href="roadmap.html">View Roadmap</a>
-      </div>
+    <section class="wrap page-head">
+      <h1>Stable targets.<br>Realistic support.</h1>
+      <p class="lead">Which Minecraft versions and loaders the mods run on today, and how new ones get chosen.</p>
     </section>
 
-    <section class="catalog-shell">
-      <div class="catalog-head">
-        <div>
-          <p class="eyebrow">Support Strategy</p>
-          <h2>Loader and version targets</h2>
-        </div>
-
-        <p id="versions-count" class="catalog-count">
-          Loading outlook...
-        </p>
-      </div>
-
-      <div
-        id="versions-grid"
-        class="grid three"
-        aria-live="polite">
-      </div>
+    <section class="wrap" id="current" hidden>
+      <h2>What runs where today</h2>
+      <dl class="targets" id="current-targets"></dl>
     </section>
 
-    <section class="forge-panel compact">
-      <p class="eyebrow">Approach</p>
+    <section class="wrap">
+      <h2>Where support is heading</h2>
+      <div class="versions" id="versions-grid" aria-live="polite"><p>Loading version targets...</p></div>
+    </section>
 
-      <h2>
-        Compatibility without fragmentation.
-      </h2>
-
-      <p>
-        Version support decisions are based on ecosystem stability,
-        maintenance cost, modpack adoption, tooling maturity,
-        and long-term sustainability.
-      </p>
+    <section class="wrap closing">
+      <h2>Compatibility without fragmentation.</h2>
+      <p>Version support depends on how stable the loader is, how many modpacks use it, and how much work it takes to maintain.</p>
+      <div class="actions"><a class="btn" href="mods.html">Browse the mods</a><a class="btn secondary" href="roadmap.html">Roadmap</a></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>
-      © 2026 GOGLEOX Foundry.
-      <a href="https://github.com/GOGLEOX/gxfoundry/issues" target="_blank" rel="noopener noreferrer">Report a problem on GitHub</a>
-    </p>
-    <p>
-      GOGLEOX Foundry is an independent developer and is not affiliated with
-      Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge
-      unless explicitly stated.
-    </p>
+    <div class="wrap">
+      <p class="motto">Small enough to trust. Powerful enough to matter. Clean enough to keep installed.</p>
+      <p><a href="https://github.com/GOGLEOX/gxfoundry/issues">Report a problem on GitHub</a></p>
+      <p>GOGLEOX Foundry is an independent developer and is not affiliated with Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge unless explicitly stated.</p>
+      <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+      <p>© 2026 GOGLEOX Foundry</p>
+    </div>
   </footer>
 
-  <script src="assets/js/site.js"></script>
-  <script src="assets/js/versions.js"></script>
+  <script src="assets/js/site.js?v=2"></script>
+  <script src="assets/js/versions.js?v=2"></script>
 </body>
 </html>

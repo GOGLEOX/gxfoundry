@@ -1,87 +1,52 @@
-document.addEventListener("DOMContentLoaded", () => {
-  initializeNavigationState();
-  initializeExternalLinks();
-  initializeFaqAnimation();
-  initializeScrollEffects();
-});
+// Shared by every page that shows content from /data.
 
-/* =========================================
-   Active Navigation
-========================================= */
-
-function initializeNavigationState() {
-  const currentPath = window.location.pathname.split("/").pop() || "index.html";
-
-  document.querySelectorAll(".site-nav a").forEach(link => {
-    const href = link.getAttribute("href");
-
-    if (href === currentPath) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
 }
 
-/* =========================================
-   External Link Safety
-========================================= */
+async function loadData(name) {
+  const response = await fetch(`data/${name}.json`, { cache: "no-cache" });
 
-function initializeExternalLinks() {
-  document.querySelectorAll('a[target="_blank"]').forEach(link => {
-    link.setAttribute("rel", "noopener noreferrer");
-  });
-}
-
-/* =========================================
-   FAQ Enhancement
-========================================= */
-
-function initializeFaqAnimation() {
-  const detailsElements = document.querySelectorAll("details");
-
-  detailsElements.forEach(details => {
-    details.addEventListener("toggle", () => {
-      if (details.open) {
-        details.style.borderColor = "rgba(249, 115, 22, 0.64)";
-      } else {
-        details.style.borderColor = "";
-      }
-    });
-  });
-}
-
-/* =========================================
-   Subtle Scroll Effects
-========================================= */
-
-function initializeScrollEffects() {
-  const cards = document.querySelectorAll(".forge-card");
-
-  if (!("IntersectionObserver" in window)) {
-    cards.forEach(card => {
-      card.classList.add("visible");
-    });
-
-    return;
+  if (!response.ok) {
+    throw new Error(`Could not load ${name}.json`);
   }
 
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.12
-    }
-  );
+  return response.json();
+}
 
-  cards.forEach(card => {
-    card.classList.add("preload-card");
-    observer.observe(card);
-  });
+function listItems(items) {
+  return (items || []).map(item => `<li>${escapeHTML(item)}</li>`).join("");
+}
+
+function modTarget(mod) {
+  return `${mod.loaders.join(" / ")} ${mod.minecraftVersions.join(", ")}`;
+}
+
+function modBadges(mod) {
+  return `
+    <div class="badges">
+      ${[...mod.loaders, ...mod.minecraftVersions].map(text => `<span class="badge">${escapeHTML(text)}</span>`).join("")}
+      <span class="badge status">${escapeHTML(mod.status)}</span>
+    </div>
+  `;
+}
+
+// The first link becomes the main button. Missing links are left out.
+function modLinks(mod, mainLabel) {
+  const links = [
+    ["CurseForge", mod.links.curseforge],
+    ["Modrinth", mod.links.modrinth],
+    ["GitHub", mod.links.github]
+  ].filter(([, href]) => href);
+
+  return links
+    .map(([label, href], index) => `
+      <a class="btn${index ? " secondary" : ""}" href="${escapeHTML(href)}">${escapeHTML(index || !mainLabel ? label : mainLabel)}</a>
+    `)
+    .join("");
 }

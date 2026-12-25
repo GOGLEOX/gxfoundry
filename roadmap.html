@@ -4,108 +4,62 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roadmap | GOGLEOX Foundry</title>
+  <meta name="description" content="What GOGLEOX Foundry is working on now, what comes next, and what is being researched.">
+  <meta name="theme-color" content="#121212">
 
-  <meta name="description" content="Development roadmap and project direction for GOGLEOX Foundry Minecraft mods.">
-
-  <meta property="og:title" content="GOGLEOX Foundry Roadmap">
-  <meta property="og:description" content="Current development priorities, platform targets, and future project direction.">
+  <meta property="og:title" content="GOGLEOX Foundry roadmap">
+  <meta property="og:description" content="What is being worked on now, what comes next, and what is being researched.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://gogleox.github.io/gxfoundry/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="assets/img/favicon.png?v=2">
+  <link rel="preload" href="assets/fonts/quantico-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=2">
 </head>
-
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="forge-atmosphere" aria-hidden="true"></div>
-
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="GOGLEOX Foundry home">
-      <img class="brand-logo" src="assets/img/header-logo.png" alt="" width="46" height="46">
-
-      <span class="brand-text">
-        <span class="brand-name">GOGLEOX Foundry</span>
-        <span class="brand-sub">Forged in fire, crafted in utility.</span>
-      </span>
-    </a>
-
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="index.html">Home</a>
-      <a href="mods.html">Mods</a>
-      <a href="roadmap.html" aria-current="page">Roadmap</a>
-      <a href="versions.html">Version Outlook</a>
-    </nav>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/header-logo.png?v=2" alt="" width="40" height="40">GOGLEOX Foundry</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="mods.html">Mods</a>
+        <a href="roadmap.html" aria-current="page">Roadmap</a>
+        <a href="versions.html">Version Outlook</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero forge-panel">
-      <p class="eyebrow">Development Roadmap</p>
-
-      <h1>
-        Focused growth.<br>
-        Controlled scope.
-      </h1>
-
-      <p class="hero-copy">
-        GOGLEOX Foundry prioritizes lightweight utility mods,
-        practical gameplay improvements, and maintainable long-term support.
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn" href="mods.html">Browse Mods</a>
-        <a class="btn secondary" href="versions.html">Version Outlook</a>
-      </div>
+    <section class="wrap page-head">
+      <h1>Focused growth.<br>Controlled scope.</h1>
+      <p class="lead">What's being worked on now, what comes next, and what is still only an idea. Plans can change.</p>
     </section>
 
-    <section class="catalog-shell">
-      <div class="catalog-head">
-        <div>
-          <p class="eyebrow">Development Status</p>
-          <h2>Current roadmap phases</h2>
-        </div>
-
-        <p id="roadmap-count" class="catalog-count">
-          Loading roadmap...
-        </p>
-      </div>
-
-      <div
-        id="roadmap-grid"
-        class="grid three"
-        aria-live="polite">
-      </div>
+    <section class="wrap">
+      <div class="phases" id="roadmap-grid" aria-live="polite"><p>Loading roadmap...</p></div>
     </section>
 
-    <section class="forge-panel compact">
-      <p class="eyebrow">Doctrine</p>
-
-      <h2>
-        Practical utility over oversized systems.
-      </h2>
-
-      <p>
-        Every proposed feature is evaluated against maintenance burden,
-        compatibility risk, gameplay value, and long-term sustainability.
-      </p>
+    <section class="wrap closing">
+      <h2>How features get picked</h2>
+      <p>Every proposed feature is weighed against maintenance work, compatibility risk, and what it adds to the game. If it doesn't earn its place, it doesn't go in.</p>
+      <div class="actions"><a class="btn" href="mods.html">Browse the mods</a><a class="btn secondary" href="versions.html">Version outlook</a></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>
-      © 2026 GOGLEOX Foundry.
-      <a href="https://github.com/GOGLEOX/gxfoundry/issues" target="_blank" rel="noopener noreferrer">Report a problem on GitHub</a>
-    </p>
-    <p>
-      GOGLEOX Foundry is an independent developer and is not affiliated with
-      Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge
-      unless explicitly stated.
-    </p>
+    <div class="wrap">
+      <p class="motto">Small enough to trust. Powerful enough to matter. Clean enough to keep installed.</p>
+      <p><a href="https://github.com/GOGLEOX/gxfoundry/issues">Report a problem on GitHub</a></p>
+      <p>GOGLEOX Foundry is an independent developer and is not affiliated with Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge unless explicitly stated.</p>
+      <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+      <p>© 2026 GOGLEOX Foundry</p>
+    </div>
   </footer>
 
-  <script src="assets/js/site.js"></script>
-  <script src="assets/js/roadmap.js"></script>
+  <script src="assets/js/site.js?v=2"></script>
+  <script src="assets/js/roadmap.js?v=2"></script>
 </body>
 </html>

@@ -4,207 +4,112 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GOGLEOX Foundry</title>
-
-  <meta name="description" content="Lightweight Minecraft mods built for Forge and NeoForge. Utility-focused design for survival worlds, servers, and modpacks.">
+  <meta name="description" content="Lightweight Minecraft mods for Forge and NeoForge, built for survival worlds, servers, and modpacks.">
+  <meta name="theme-color" content="#121212">
 
   <meta property="og:title" content="GOGLEOX Foundry">
-  <meta property="og:description" content="Independent Minecraft mod workshop focused on lightweight, high-impact utility mods.">
+  <meta property="og:description" content="Lightweight Minecraft mods focused on practical utility, clean design, and low-bloat gameplay improvements.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://gogleox.github.io/gxfoundry/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="assets/img/favicon.png?v=2">
+  <link rel="preload" href="assets/fonts/quantico-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=2">
 </head>
-
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="forge-atmosphere" aria-hidden="true"></div>
-
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="GOGLEOX Foundry home">
-      <img class="brand-logo" src="assets/img/header-logo.png" alt="" width="46" height="46">
-
-      <span class="brand-text">
-        <span class="brand-name">GOGLEOX Foundry</span>
-        <span class="brand-sub">Forged in fire, crafted in utility.</span>
-      </span>
-    </a>
-    
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="mods.html">Mods</a>
-      <a href="roadmap.html">Roadmap</a>
-      <a href="versions.html">Version Outlook</a>
-    </nav>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/header-logo.png?v=2" alt="" width="40" height="40">GOGLEOX Foundry</a>
+      <nav aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="mods.html">Mods</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="versions.html">Version Outlook</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero forge-panel">
-      <p class="eyebrow">Forge · NeoForge · Utility Mods</p>
-
-      <h1>
-        Mods forged for<br>
-        function, not clutter.
-      </h1>
-
-      <p class="hero-copy">
-        GOGLEOX Foundry creates lightweight Minecraft mods focused on utility,
-        survival depth, server usability, and long-term maintainability.
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn" href="mods.html">View Catalog</a>
-        <a class="btn secondary" href="roadmap.html">Roadmap</a>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1>Mods forged for function, not clutter.</h1>
+          <p class="lead">GOGLEOX Foundry builds lightweight Minecraft mods for Forge and NeoForge. Each one fixes a specific problem for players, servers, or modpacks.</p>
+          <div class="actions">
+            <a class="btn" href="mods.html">Browse the mods</a>
+            <a class="btn secondary" href="roadmap.html">Roadmap</a>
+          </div>
+        </div>
+        <img class="hero-mark" src="assets/img/gx-mark.webp" alt="GOGLEOX Foundry G mark, black stone with a glowing orange edge" width="675" height="675">
       </div>
     </section>
 
-    <section class="section-grid">
-      <article class="forge-card">
-        <span class="card-kicker">01</span>
+    <section class="wrap" id="featured" hidden></section>
 
-        <h2>Small Scope</h2>
-
-        <p>
-          Each project is built around a focused gameplay purpose without
-          unnecessary systems, menus, economies, or feature creep.
-        </p>
-      </article>
-
-      <article class="forge-card">
-        <span class="card-kicker">02</span>
-
-        <h2>Pack Friendly</h2>
-
-        <p>
-          Mods are designed to integrate cleanly into survival worlds,
-          multiplayer servers, and curated modpacks.
-        </p>
-      </article>
-
-      <article class="forge-card">
-        <span class="card-kicker">03</span>
-
-        <h2>Maintainable</h2>
-
-        <p>
-          Long-term maintainability, predictable behavior, and lightweight
-          architecture drive every release under the Foundry name.
-        </p>
-      </article>
-    </section>
-
-    <section class="forge-panel compact">
-      <p class="eyebrow">Current Focus</p>
-
+    <section class="wrap">
       <h2>Focused utility over oversized systems.</h2>
-
-      <p>
-        Current development priorities include inventory management,
-        survival utility, lightweight automation, and server-friendly
-        quality-of-life mechanics.
-      </p>
-
-      <div class="link-grid">
-        <a href="mods.html">Browse Mods</a>
-        <a href="versions.html">Version Targets</a>
+      <div class="points">
+        <div>
+          <h3>Small scope</h3>
+          <p>Each mod does one main job. No extra menus, economies, or systems you didn't ask for.</p>
+        </div>
+        <div>
+          <h3>Pack friendly</h3>
+          <p>Built to fit into survival worlds, multiplayer servers, and curated modpacks without taking over.</p>
+        </div>
+        <div>
+          <h3>Maintainable</h3>
+          <p>New features are weighed against compatibility risk and the work of supporting them long term.</p>
+        </div>
       </div>
     </section>
 
-    <section class="content-shell">
+    <section class="wrap">
       <div class="section-head">
-        <div>
-          <p class="eyebrow">Studio Doctrine</p>
-          <h2>Development philosophy</h2>
-        </div>
+        <h2>The full catalog</h2>
+        <a class="btn secondary" href="mods.html">Search and filter mods</a>
       </div>
-
-      <div class="grid three">
-        <article class="forge-card">
-          <h3>Utility First</h3>
-
-          <p>
-            Mods should solve real gameplay friction or add practical depth
-            without overwhelming the player.
-          </p>
-        </article>
-
-        <article class="forge-card">
-          <h3>Stable Targets</h3>
-
-          <p>
-            Forge 1.20.1 remains the primary baseline for broad compatibility
-            and modpack integration.
-          </p>
-        </article>
-
-        <article class="forge-card">
-          <h3>Controlled Growth</h3>
-
-          <p>
-            New features are evaluated against maintenance cost, scope creep,
-            compatibility risk, and long-term support burden.
-          </p>
-        </article>
-      </div>
+      <ul class="catalog-list" id="catalog-list"></ul>
+      <noscript><p>This list needs JavaScript. You can also find the mods on <a href="https://github.com/GOGLEOX">GitHub</a>.</p></noscript>
     </section>
 
-    <section class="faq">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">FAQ</p>
-          <h2>Common questions</h2>
-        </div>
+    <section class="wrap faq">
+      <h2>Common questions</h2>
+      <div>
+        <details>
+          <summary>Where are downloads hosted?</summary>
+          <p>Mainly on CurseForge. Each mod's card on the <a href="mods.html">mods page</a> links straight to it.</p>
+        </details>
+        <details>
+          <summary>Will every mod support every loader?</summary>
+          <p>No. Loader and version support are decided per mod to keep releases stable. See the <a href="versions.html">version outlook</a>.</p>
+        </details>
+        <details>
+          <summary>Can these mods be used in modpacks?</summary>
+          <p>Yes, subject to each mod's license and distribution terms.</p>
+        </details>
+        <details>
+          <summary>How do I credit GOGLEOX Foundry?</summary>
+          <p>Check the mod's repository and its license for attribution requirements and usage permissions.</p>
+        </details>
       </div>
-
-      <details>
-        <summary>Where are downloads hosted?</summary>
-
-        <p>
-          Releases are primarily distributed through CurseForge and linked
-          directly from the catalog page.
-        </p>
-      </details>
-
-      <details>
-        <summary>Will every mod support every loader?</summary>
-
-        <p>
-          No. Loader and version support are determined per project to keep
-          releases stable and maintainable.
-        </p>
-      </details>
-
-      <details>
-        <summary>Can these mods be used in modpacks?</summary>
-
-        <p>
-          Yes, subject to the individual project license and distribution terms.
-        </p>
-      </details>
-
-      <details>
-        <summary>How do I credit GOGLEOX Foundry?</summary>
-
-        <p>
-          Refer to the individual project repository and included license for
-          attribution requirements and usage permissions.
-        </p>
-      </details>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>
-      © 2026 GOGLEOX Foundry.
-      <a href="https://github.com/GOGLEOX/gxfoundry/issues" target="_blank" rel="noopener noreferrer">Report a problem on GitHub</a>
-    </p>
-    <p>
-      GOGLEOX Foundry is an independent developer and is not affiliated with
-      Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge
-      unless explicitly stated.
-    </p>
+    <div class="wrap">
+      <p class="motto">Small enough to trust. Powerful enough to matter. Clean enough to keep installed.</p>
+      <p><a href="https://github.com/GOGLEOX/gxfoundry/issues">Report a problem on GitHub</a></p>
+      <p>GOGLEOX Foundry is an independent developer and is not affiliated with Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge unless explicitly stated.</p>
+      <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+      <p>© 2026 GOGLEOX Foundry</p>
+    </div>
   </footer>
+
+  <script src="assets/js/site.js?v=2"></script>
+  <script src="assets/js/home.js?v=2"></script>
 </body>
 </html>

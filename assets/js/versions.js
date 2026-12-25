@@ -1,123 +1,48 @@
 const versionsGrid = document.getElementById("versions-grid");
-const versionsCount = document.getElementById("versions-count");
 
-let versionItems = [];
+loadData("versions")
+  .then(versions => {
+    versionsGrid.innerHTML = versions.map(versionCard).join("");
+  })
+  .catch(() => {
+    versionsGrid.innerHTML = "<p>The version targets didn't load. Try refreshing the page.</p>";
+  });
 
-initializeVersions();
+// Built from the mod list, so it always matches the cards on the mods page.
+loadData("mods")
+  .then(mods => {
+    const targets = new Map();
 
-async function initializeVersions() {
-  try {
-    const response = await fetch("data/versions.json", {
-      cache: "no-store"
+    mods.forEach(mod => {
+      const target = modTarget(mod);
+      targets.set(target, [...(targets.get(target) || []), mod]);
     });
 
-    if (!response.ok) {
-      throw new Error("Unable to load version outlook data.");
-    }
+    document.getElementById("current-targets").innerHTML = [...targets]
+      .map(([target, list]) => `
+        <div>
+          <dt>${escapeHTML(target)}</dt>
+          <dd>${list.map(mod => `<a href="mods.html#${escapeHTML(mod.slug)}">${escapeHTML(mod.name)}</a>${mod.status === "Deprecated" ? " (deprecated)" : ""}`).join(", ")}</dd>
+        </div>
+      `)
+      .join("");
+    document.getElementById("current").hidden = false;
+  })
+  .catch(() => {});
 
-    versionItems = await response.json();
-
-    renderVersions(versionItems);
-  } catch (error) {
-    renderError(error);
-  }
-}
-
-/* =========================================
-   Render Versions
-========================================= */
-
-function renderVersions(items) {
-  versionsGrid.innerHTML = "";
-
-  versionsCount.textContent =
-    `${items.length} version target${items.length === 1 ? "" : "s"}`;
-
-  if (!items.length) {
-    versionsGrid.innerHTML = `
-      <article class="forge-card">
-        <span class="card-kicker">Empty</span>
-        <h2>No version targets available</h2>
-        <p>Version outlook data has not been published yet.</p>
-      </article>
-    `;
-    return;
-  }
-
-  items.forEach(item => {
-    versionsGrid.appendChild(createVersionCard(item));
-  });
-}
-
-/* =========================================
-   Create Card
-========================================= */
-
-function createVersionCard(item) {
-  const card = document.createElement("article");
-  card.className = "forge-card version-card preload-card";
-
-  const bestFor = Array.isArray(item.bestFor) ? item.bestFor : [];
-
-  card.innerHTML = `
-    <div>
-      <span class="card-kicker">${escapeHTML(item.stance || "Target")}</span>
-      <h2>${escapeHTML(item.target || "Untitled Target")}</h2>
-      <p class="card-summary">${escapeHTML(item.summary || "")}</p>
-    </div>
-
-    <dl class="card-meta">
+function versionCard(version, index) {
+  return `
+    <article class="version${index ? "" : " primary"}">
       <div>
-        <dt>Role</dt>
-        <dd>${escapeHTML(item.role || "Compatibility target")}</dd>
+        <h3>${escapeHTML(version.target)}</h3>
+        <span class="badge status">${escapeHTML(version.stance)}</span>
+        <p>${escapeHTML(version.summary)}</p>
+        <p class="muted">${escapeHTML(version.reason)}</p>
       </div>
-
       <div>
-        <dt>Reason</dt>
-        <dd>${escapeHTML(item.reason || item.why || "")}</dd>
+        <p><strong>Best fit</strong></p>
+        <ul>${listItems(version.bestFor)}</ul>
       </div>
-    </dl>
-
-    <div>
-      <p class="card-section-title">Best Fit</p>
-      <ul class="card-list">
-        ${bestFor.map(entry => `<li>${escapeHTML(entry)}</li>`).join("")}
-      </ul>
-    </div>
-  `;
-
-  return card;
-}
-
-/* =========================================
-   Error Handling
-========================================= */
-
-function renderError(error) {
-  versionsGrid.innerHTML = `
-    <article class="forge-card">
-      <span class="card-kicker">Error</span>
-
-      <h2>Version outlook unavailable</h2>
-
-      <p>
-        ${escapeHTML(error.message)}
-      </p>
     </article>
   `;
-
-  versionsCount.textContent = "Load failure";
-}
-
-/* =========================================
-   Utilities
-========================================= */
-
-function escapeHTML(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
 }

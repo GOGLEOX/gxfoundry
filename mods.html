@@ -3,107 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mod Catalog | GOGLEOX Foundry</title>
+  <title>Mods | GOGLEOX Foundry</title>
+  <meta name="description" content="Browse GOGLEOX Foundry Minecraft mods by loader, version, category, and release status.">
+  <meta name="theme-color" content="#121212">
 
-  <meta name="description" content="Browse GOGLEOX Foundry Minecraft mods by loader, version target, category, and release status.">
-
-  <meta property="og:title" content="GOGLEOX Foundry Mod Catalog">
-  <meta property="og:description" content="Lightweight utility-focused Minecraft mods for Forge and NeoForge.">
+  <meta property="og:title" content="GOGLEOX Foundry mods">
+  <meta property="og:description" content="Lightweight utility mods for Forge and NeoForge.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://gogleox.github.io/gxfoundry/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="icon" href="assets/img/favicon.png?v=2">
+  <link rel="preload" href="assets/fonts/quantico-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=2">
 </head>
-
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="forge-atmosphere" aria-hidden="true"></div>
-
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="GOGLEOX Foundry home">
-      <img class="brand-logo" src="assets/img/header-logo.png" alt="" width="46" height="46">
-
-      <span class="brand-text">
-        <span class="brand-name">GOGLEOX Foundry</span>
-        <span class="brand-sub">Forged in fire, crafted in utility.</span>
-      </span>
-    </a>
-
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="index.html">Home</a>
-      <a href="mods.html" aria-current="page">Mods</a>
-      <a href="roadmap.html">Roadmap</a>
-      <a href="versions.html">Version Outlook</a>
-    </nav>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/header-logo.png?v=2" alt="" width="40" height="40">GOGLEOX Foundry</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="mods.html" aria-current="page">Mods</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="versions.html">Version Outlook</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero forge-panel">
-      <p class="eyebrow">Mod Catalog</p>
-
-      <h1>
-        Lightweight mods.<br>
-        Practical gameplay.
-      </h1>
-
-      <p class="hero-copy">
-        Browse current GOGLEOX Foundry projects by loader,
-        Minecraft version, gameplay role, and release status.
-      </p>
+    <section class="wrap page-head">
+      <h1>Lightweight mods.<br>Practical gameplay.</h1>
+      <p class="lead">Every GOGLEOX Foundry mod, with its loader, Minecraft version, release status, and downloads.</p>
     </section>
 
-    <section class="catalog-shell">
-      <div class="catalog-head">
-        <div>
-          <p class="eyebrow">Projects</p>
-          <h2>Current catalog</h2>
-        </div>
-
-        <p id="result-count" class="catalog-count">
-          Loading catalog...
-        </p>
-      </div>
-
-      <div class="toolbar" aria-label="Catalog filters">
-        <input
-          id="search"
-          type="search"
-          placeholder="Search mods, loaders, categories, or versions"
-          aria-label="Search mod catalog">
-
-        <select id="loader-filter" aria-label="Filter by loader">
-          <option value="">All loaders</option>
-        </select>
-
-        <select id="status-filter" aria-label="Filter by release status">
-          <option value="">All statuses</option>
-        </select>
-      </div>
-
-      <div
-        id="mod-grid"
-        class="grid two"
-        aria-live="polite">
-      </div>
+    <section class="wrap catalog">
+      <form class="toolbar" id="filters" role="search">
+        <label class="grow">Search<input id="search" type="search" placeholder="Name, feature or category"></label>
+        <label>Loader<select id="loader-filter"><option value="">All loaders</option></select></label>
+        <label>Status<select id="status-filter"><option value="">All statuses</option></select></label>
+      </form>
+      <p class="count" id="result-count" aria-live="polite">Loading mods...</p>
+      <div class="mod-grid" id="mod-grid"></div>
+      <noscript><p>This list needs JavaScript. You can also find the mods on <a href="https://github.com/GOGLEOX">GitHub</a>.</p></noscript>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>
-      © 2026 GOGLEOX Foundry.
-      <a href="https://github.com/GOGLEOX/gxfoundry/issues" target="_blank" rel="noopener noreferrer">Report a problem on GitHub</a>
-    </p>
-    <p>
-      GOGLEOX Foundry is an independent developer and is not affiliated with
-      Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge
-      unless explicitly stated.
-    </p>
+    <div class="wrap">
+      <p class="motto">Small enough to trust. Powerful enough to matter. Clean enough to keep installed.</p>
+      <p><a href="https://github.com/GOGLEOX/gxfoundry/issues">Report a problem on GitHub</a></p>
+      <p>GOGLEOX Foundry is an independent developer and is not affiliated with Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge unless explicitly stated.</p>
+      <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+      <p>© 2026 GOGLEOX Foundry</p>
+    </div>
   </footer>
 
-  <script src="assets/js/site.js"></script>
-  <script src="assets/js/mods.js"></script>
+  <script src="assets/js/site.js?v=2"></script>
+  <script src="assets/js/mods.js?v=2"></script>
 </body>
 </html>
