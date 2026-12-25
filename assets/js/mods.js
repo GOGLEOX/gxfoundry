@@ -130,9 +130,13 @@ function createModCard(mod) {
       </div>
     </div>
 
-    <div class="card-title-block">
-      <h2>${escapeHTML(mod.name || "Unnamed Mod")}</h2>
-      <p class="mod-tagline">${escapeHTML(mod.tagline || "")}</p>
+    <div class="mod-title-row">
+      ${mod.icon ? `<img class="mod-logo" src="${escapeAttribute(mod.icon)}" alt="" width="88" height="88">` : ""}
+
+      <div class="card-title-block">
+        <h2>${escapeHTML(mod.name || "Unnamed Mod")}</h2>
+        <p class="mod-tagline">${escapeHTML(mod.tagline || "")}</p>
+      </div>
     </div>
 
     <p class="card-summary">${escapeHTML(mod.summary || "")}</p>

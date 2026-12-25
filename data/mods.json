@@ -97,6 +97,7 @@
   {
   "name": "Nightshift",
   "slug": "nightshift",
+  "icon": "assets/img/mods/nightshift.png",
   "status": "Alpha",
   "tagline": "Sleep without freezing the world in place.",
   "summary": "Advances select survival systems during skipped nights including furnaces, campfires, crops, and breeding cooldowns without turning beds into automation machines.",
@@ -128,6 +129,7 @@
   {
     "name": "AutoLatch",
     "slug": "autolatch",
+    "icon": "assets/img/mods/autolatch.png",
     "status": "Stable",
     "tagline": "Doors automatically close after a configurable delay.",
     "summary": "A lightweight utility mod that keeps bases, villages, and multiplayer builds cleaner by automatically closing doors after use.",

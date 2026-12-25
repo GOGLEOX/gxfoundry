@@ -6,6 +6,7 @@
     "focus": "Polish, consistency, and release quality",
     "description": "Current development is focused on stabilizing existing projects, improving public presentation, and tightening release consistency across platforms.",
     "items": [
+      "Take Nightshift from alpha to a v1.0.0 release",
       "Improve CurseForge and GitHub presentation consistency",
       "Refine screenshots, metadata, and release descriptions",
       "Address high-priority bug reports before feature expansion",
