@@ -2,6 +2,7 @@
   {
     "name": "Chunk Lock",
     "slug": "chunk-lock",
+    "icon": "assets/img/mods/chunk-lock.png",
     "status": "Stable",
     "tagline": "Lightweight chunk claiming for survival servers and modpacks.",
     "summary": "Simple land protection designed around ownership, persistence, and multiplayer safety without economies, factions, towns, or bloated management systems.",
@@ -35,6 +36,7 @@
   {
     "name": "Stacksmith",
     "slug": "stacksmith",
+    "icon": "assets/img/mods/stacksmith.png",
     "status": "Beta",
     "tagline": "Stack identical tools without breaking vanilla durability behavior.",
     "summary": "Reduces inventory clutter by allowing matching tools to stack while preserving normal usage and durability mechanics.",
@@ -66,6 +68,7 @@
   {
     "name": "Pocket Filter",
     "slug": "pocket-filter",
+    "icon": "assets/img/mods/pocket-filter.png",
     "status": "Beta",
     "tagline": "Control what enters your inventory.",
     "summary": "Whitelist and blacklist item pickup filtering built for mining, farms, builders, and players tired of inventory spam.",
@@ -161,6 +164,7 @@
   {
     "name": "Encumbrance",
     "slug": "encumbrance",
+    "icon": "assets/img/mods/encumbrance.png",
     "status": "Beta",
     "tagline": "Inventory weight simulation built for survival realism.",
     "summary": "Adds configurable inventory burden mechanics to make resource management and exploration feel heavier and more deliberate.",
@@ -219,6 +223,7 @@
   {
     "name": "TorchRedux",
     "slug": "torchredux",
+    "icon": "assets/img/mods/torchredux.png",
     "status": "Compatibility",
     "tagline": "Tick acceleration utility for underserved version targets.",
     "summary": "A lightweight tick acceleration utility inspired by older automation mods while targeting newer Forge and NeoForge ecosystems.",
