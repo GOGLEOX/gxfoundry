@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #050505;
   --steel-950: #070707;
@@ -11,13 +19,12 @@
   --muted: #b4a697;
   --dim: #776d63;
 
-  --orange: #a84f1f;
-  --orange-2: #c46325;
-  --orange-3: #d46d2c;
-  --rust: #6f321b;
+  --orange: #ea580c;
+  --orange-2: #f97316;
+  --orange-3: #f97316;
 
-  --line: rgba(196, 99, 37, 0.38);
-  --line-strong: rgba(212, 109, 44, 0.64);
+  --line: rgba(249, 115, 22, 0.38);
+  --line-strong: rgba(249, 115, 22, 0.64);
   --line-soft: rgba(255, 255, 255, 0.075);
 
   --cut: 18px;
@@ -39,11 +46,11 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
   line-height: 1.55;
   background:
-    radial-gradient(circle at 16% 4%, rgba(168, 79, 31, 0.18), transparent 28rem),
-    radial-gradient(circle at 86% 14%, rgba(111, 50, 27, 0.12), transparent 32rem),
+    radial-gradient(circle at 16% 4%, rgba(234, 88, 12, 0.18), transparent 28rem),
+    radial-gradient(circle at 86% 14%, rgba(234, 88, 12, 0.12), transparent 32rem),
     linear-gradient(180deg, #070707 0%, #0d0e0e 44%, #050505 100%);
   overflow-x: hidden;
 }
@@ -75,8 +82,8 @@ body::before {
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(circle at 18% 8%, rgba(196, 99, 37, 0.11), transparent 26rem),
-    radial-gradient(circle at 88% 76%, rgba(111, 50, 27, 0.08), transparent 30rem),
+    radial-gradient(circle at 18% 8%, rgba(249, 115, 22, 0.11), transparent 26rem),
+    radial-gradient(circle at 88% 76%, rgba(234, 88, 12, 0.08), transparent 30rem),
     linear-gradient(115deg, transparent 0 47%, rgba(255,255,255,0.022) 48%, transparent 50% 100%);
   opacity: 0.9;
 }
@@ -87,7 +94,7 @@ a {
 }
 
 a:hover {
-  color: #f19a57;
+  color: #fdba74;
 }
 
 a:focus-visible,
@@ -155,50 +162,6 @@ select:focus-visible {
   object-fit: contain;
 }
 
-.brand-mark {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  color: var(--orange-3);
-  font-weight: 950;
-  background: linear-gradient(145deg, #202121, #070707);
-  border: 1px solid var(--line-strong);
-  clip-path: polygon(
-    0 var(--cut-small),
-    var(--cut-small) 0,
-    100% 0,
-    100% calc(100% - var(--cut-small)),
-    calc(100% - var(--cut-small)) 100%,
-    0 100%
-  );
-  box-shadow:
-    inset 0 0 18px rgba(0, 0, 0, 0.82),
-    0 0 22px rgba(168, 79, 31, 0.14);
-}
-
-.brand-mark::before,
-.brand-mark::after {
-  content: "";
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  background: var(--rust);
-  border-radius: 50%;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
-}
-
-.brand-mark::before {
-  left: 7px;
-  bottom: 7px;
-}
-
-.brand-mark::after {
-  right: 7px;
-  top: 7px;
-}
-
 .brand-text {
   display: block;
 }
@@ -230,10 +193,10 @@ select:focus-visible {
 .site-nav a {
   color: var(--muted);
   padding: 0.62rem 0.9rem;
-  border: 1px solid rgba(196, 99, 37, 0.28);
+  border: 1px solid rgba(249, 115, 22, 0.28);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.038), rgba(0, 0, 0, 0.18)),
-    rgba(196, 99, 37, 0.04);
+    rgba(249, 115, 22, 0.04);
   clip-path: polygon(
     0 var(--cut-small),
     var(--cut-small) 0,
@@ -249,10 +212,10 @@ select:focus-visible {
 .site-nav a[aria-current="page"] {
   color: #fff0df;
   border-color: var(--line-strong);
-  background: rgba(168, 79, 31, 0.13);
+  background: rgba(234, 88, 12, 0.13);
   box-shadow:
-    inset 0 0 20px rgba(168, 79, 31, 0.12),
-    0 0 18px rgba(168, 79, 31, 0.08);
+    inset 0 0 20px rgba(234, 88, 12, 0.12),
+    0 0 18px rgba(234, 88, 12, 0.08);
 }
 
 /* Layout */
@@ -368,7 +331,7 @@ details::before {
   inset: auto 0 0;
   height: 2px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(196, 99, 37, 0.85), transparent);
+  background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.85), transparent);
   opacity: 0.72;
 }
 
@@ -388,7 +351,7 @@ details::before {
     inset 0 1px 0 rgba(255, 255, 255, 0.065),
     inset 0 -30px 55px rgba(0, 0, 0, 0.46),
     0 34px 92px rgba(0, 0, 0, 0.66),
-    0 0 34px rgba(168, 79, 31, 0.13);
+    0 0 34px rgba(234, 88, 12, 0.13);
 }
 
 /* Typography */
@@ -428,7 +391,7 @@ h1 {
 
   text-shadow:
     0 2px 0 rgba(0, 0, 0, 0.72),
-    0 0 30px rgba(168, 79, 31, 0.08);
+    0 0 30px rgba(234, 88, 12, 0.08);
 }
 
 h2 {
@@ -477,9 +440,9 @@ p {
   padding: 0.78rem 1.08rem;
   color: #110905;
   font-weight: 950;
-  border: 1px solid rgba(224, 120, 45, 0.44);
+  border: 1px solid rgba(249, 115, 22, 0.44);
   background:
-    linear-gradient(180deg, #d46d2c 0%, #a84f1f 58%, #6f321b 100%);
+    linear-gradient(180deg, #f97316 0%, #ea580c 100%);
   clip-path: polygon(
     0 var(--cut-small),
     var(--cut-small) 0,
@@ -509,8 +472,8 @@ p {
   color: var(--text);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(0, 0, 0, 0.2)),
-    rgba(168, 79, 31, 0.08);
-  border-color: rgba(196, 99, 37, 0.42);
+    rgba(234, 88, 12, 0.08);
+  border-color: rgba(249, 115, 22, 0.42);
 }
 
 .btn.secondary:hover,
@@ -542,10 +505,11 @@ select {
   width: 100%;
   min-height: 46px;
   color: var(--text);
+  font-family: inherit;
   background:
     linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.2)),
     var(--steel-850);
-  border: 1px solid rgba(196, 99, 37, 0.32);
+  border: 1px solid rgba(249, 115, 22, 0.32);
   padding: 0 1rem;
   clip-path: polygon(
     0 var(--cut-small),
@@ -595,6 +559,19 @@ select option {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.mod-title-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mod-logo {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
 }
 
 .card-title-block h2 {
@@ -728,7 +705,7 @@ details p {
   margin: 2rem auto 0;
   padding: 2rem 0;
   color: var(--dim);
-  border-top: 1px solid rgba(196, 99, 37, 0.28);
+  border-top: 1px solid rgba(249, 115, 22, 0.28);
 }
 
 .site-footer p {
@@ -792,8 +769,7 @@ details p {
     text-align: center;
   }
 
-  .brand-logo,
-  .brand-mark {
+  .brand-logo {
     width: 42px;
     height: 42px;
   }

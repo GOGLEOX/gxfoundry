@@ -43,7 +43,7 @@ function initializeFaqAnimation() {
   detailsElements.forEach(details => {
     details.addEventListener("toggle", () => {
       if (details.open) {
-        details.style.borderColor = "rgba(212, 109, 44, 0.64)";
+        details.style.borderColor = "rgba(249, 115, 22, 0.64)";
       } else {
         details.style.borderColor = "";
       }
