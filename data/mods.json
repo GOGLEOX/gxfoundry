@@ -212,7 +212,7 @@
     "iconBackground": "#d0d0d0",
     "iconSitsLow": true,
     "status": "Compatibility",
-    "license": "MIT",
+    "license": "GPLv3",
     "tagline": "Tick acceleration utility for underserved version targets.",
     "summary": "A lightweight tick acceleration utility inspired by older automation mods while targeting newer Forge and NeoForge ecosystems.",
     "loaders": [
