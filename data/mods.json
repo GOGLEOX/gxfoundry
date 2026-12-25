@@ -6,7 +6,7 @@
     "iconBackground": "#171718",
     "featured": true,
     "status": "Alpha",
-    "license": "",
+    "license": "MIT",
     "tagline": "Sleep without freezing the world in place.",
     "summary": "Advances select survival systems during skipped nights including furnaces, campfires, crops, and breeding cooldowns without turning beds into automation machines.",
     "loaders": [
@@ -109,7 +109,7 @@
     "icon": "assets/img/mods/pocket-filter.webp",
     "iconBackground": "#d6d6d6",
     "status": "Beta",
-    "license": "",
+    "license": "MIT",
     "tagline": "Control what enters your inventory.",
     "summary": "Whitelist and blacklist item pickup filtering built for mining, farms, builders, and players tired of inventory spam.",
     "loaders": [
@@ -212,7 +212,7 @@
     "iconBackground": "#d0d0d0",
     "iconSitsLow": true,
     "status": "Compatibility",
-    "license": "",
+    "license": "MIT",
     "tagline": "Tick acceleration utility for underserved version targets.",
     "summary": "A lightweight tick acceleration utility inspired by older automation mods while targeting newer Forge and NeoForge ecosystems.",
     "loaders": [
