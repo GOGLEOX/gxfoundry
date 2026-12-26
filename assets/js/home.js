@@ -35,9 +35,9 @@ function renderCatalog(mods) {
       <li>
         <div>
           <a href="mods.html#${escapeHTML(mod.slug)}">${escapeHTML(mod.name)}</a>
-          <span class="meta">${escapeHTML(modTarget(mod))}, ${escapeHTML(mod.status)}</span>
+          <span class="meta">${escapeHTML([modTarget(mod), mod.status].filter(Boolean).join(", "))}</span>
         </div>
-        <p>${escapeHTML(mod.tagline)}</p>
+        <p>${escapeHTML(mod.tagline || mod.notice)}</p>
       </li>
     `)
     .join("");

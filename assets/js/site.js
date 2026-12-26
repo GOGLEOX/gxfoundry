@@ -24,14 +24,18 @@ function listItems(items) {
 }
 
 function modTarget(mod) {
-  return `${mod.loaders.join(" / ")} ${mod.minecraftVersions.join(", ")}`;
+  return `${mod.loaders.join(" / ")} ${mod.minecraftVersions.join(", ")}`.trim();
+}
+
+function inDevelopment(mod) {
+  return mod.status === "In development";
 }
 
 function modBadges(mod) {
   return `
     <div class="badges">
       ${[...mod.loaders, ...mod.minecraftVersions].map(text => `<span class="badge">${escapeHTML(text)}</span>`).join("")}
-      <span class="badge status">${escapeHTML(mod.status)}</span>
+      <span class="badge status${inDevelopment(mod) ? " upcoming" : ""}">${escapeHTML(mod.status)}</span>
     </div>
   `;
 }

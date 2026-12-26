@@ -241,6 +241,43 @@
     }
   },
   {
+    "name": "Server Medic",
+    "slug": "server-medic",
+    "icon": "assets/img/mods/server-medic.webp",
+    "iconBackground": "#181818",
+    "status": "In development",
+    "license": "MIT",
+    "tagline": "Server-side performance monitoring that helps you find lag.",
+    "summary": "A lightweight, server-side mod that helps server owners monitor performance, identify sources of lag, and manage resource usage.",
+    "loaders": [
+      "Forge"
+    ],
+    "minecraftVersions": [
+      "1.20.1"
+    ],
+    "categories": [
+      "Server Utility",
+      "Performance",
+      "Diagnostics"
+    ],
+    "features": [
+      "TPS, tick time, memory, and CPU readings",
+      "Loaded chunks and entities per dimension",
+      "Lag history with chat alerts for admins",
+      "Shareable performance reports",
+      "No client installation or additional dependencies",
+      "Planned entity cleanup tools",
+      "Planned optional automated performance management"
+    ],
+    "bestFor": "Server owners and admins who want to see when and where a server is lagging.",
+    "links": {
+      "curseforge": "",
+      "github": "https://github.com/GOGLEOX/ServerMedic",
+      "modrinth": ""
+    },
+    "notice": "Still being built. There's no release to download yet, and features may change."
+  },
+  {
     "name": "P.U.P - Passive Until Provoked",
     "slug": "passive-until-provoked",
     "status": "Deprecated",

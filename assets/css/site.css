@@ -189,6 +189,7 @@ main > section:last-child { padding-bottom: clamp(56px, 7vw, 96px); }
 }
 
 .badge.status { color: var(--amber); }
+.badge.upcoming { color: #000; background: var(--orange); font-weight: 600; }
 
 /* Home */
 

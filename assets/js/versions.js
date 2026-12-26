@@ -13,7 +13,7 @@ loadData("mods")
   .then(mods => {
     const targets = new Map();
 
-    mods.forEach(mod => {
+    mods.filter(mod => !inDevelopment(mod)).forEach(mod => {
       const target = modTarget(mod);
       targets.set(target, [...(targets.get(target) || []), mod]);
     });

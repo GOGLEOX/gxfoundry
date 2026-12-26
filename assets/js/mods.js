@@ -53,7 +53,7 @@ function applyFilters() {
 }
 
 function modCard(mod) {
-  const links = modLinks(mod);
+  const links = modLinks(mod, inDevelopment(mod) ? "Follow on GitHub" : "");
 
   return `
     <article class="mod-card${mod.icon ? "" : " no-logo"}" id="${escapeHTML(mod.slug)}">
@@ -64,10 +64,10 @@ function modCard(mod) {
       ` : ""}
       <div class="mod-body">
         <h2>${escapeHTML(mod.name)}</h2>
-        <p>${escapeHTML(mod.tagline)}</p>
+        ${mod.tagline ? `<p>${escapeHTML(mod.tagline)}</p>` : ""}
         ${modBadges(mod)}
         ${mod.notice ? `<p class="notice">${escapeHTML(mod.notice)}</p>` : ""}
-        <details>
+        ${mod.summary ? `<details>
           <summary>What it does</summary>
           <div>
             <p>${escapeHTML(mod.summary)}</p>
@@ -75,10 +75,10 @@ function modCard(mod) {
             <p class="meta">Best for: ${escapeHTML(mod.bestFor)}</p>
             <p class="meta">Category: ${escapeHTML(mod.categories.join(", "))}</p>
           </div>
-        </details>
+        </details>` : ""}
         <div class="actions">
-          ${links || `<span class="meta">No download available</span>`}
-          <span class="meta">License: ${escapeHTML(mod.license || "see project page")}</span>
+          ${links || `<span class="meta">${inDevelopment(mod) ? "Not released yet" : "No download available"}</span>`}
+          ${mod.license ? `<span class="meta">License: ${escapeHTML(mod.license)}</span>` : ""}
         </div>
       </div>
     </article>
@@ -90,7 +90,8 @@ function openLinkedMod() {
   const card = location.hash && document.getElementById(location.hash.slice(1));
 
   if (card && card.classList.contains("mod-card")) {
-    card.querySelector("details").open = true;
+    const details = card.querySelector("details");
+    if (details) details.open = true;
     card.scrollIntoView();
   }
 }
