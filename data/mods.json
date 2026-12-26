@@ -36,8 +36,8 @@
   {
     "name": "Chunk Lock",
     "slug": "chunk-lock",
-    "icon": "assets/img/mods/chunk-lock.webp",
-    "iconBackground": "#080807",
+    "icon": "assets/img/mods/chunk-lock.webp?v=2",
+    "iconBackground": "#181818",
     "status": "Stable",
     "license": "MIT",
     "tagline": "Lightweight chunk claiming for survival servers and modpacks.",
