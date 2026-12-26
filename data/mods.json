@@ -106,7 +106,7 @@
   {
     "name": "Pocket Filter",
     "slug": "pocket-filter",
-    "icon": "assets/img/mods/pocket-filter.webp",
+    "icon": "assets/img/mods/pocket-filter.webp?v=2",
     "iconBackground": "#d6d6d6",
     "status": "Beta",
     "license": "MIT",
