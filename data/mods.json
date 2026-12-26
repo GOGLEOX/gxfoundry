@@ -72,8 +72,8 @@
   {
     "name": "Stacksmith",
     "slug": "stacksmith",
-    "icon": "assets/img/mods/stacksmith.webp",
-    "iconBackground": "#dddcdc",
+    "icon": "assets/img/mods/stacksmith.webp?v=2",
+    "iconBackground": "#181818",
     "status": "Beta",
     "license": "MIT",
     "tagline": "Stack identical tools without breaking vanilla durability behavior.",
