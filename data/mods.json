@@ -174,7 +174,7 @@
   {
     "name": "Encumbrance",
     "slug": "encumbrance",
-    "icon": "assets/img/mods/encumbrance.webp",
+    "icon": "assets/img/mods/encumbrance.webp?v=2",
     "iconBackground": "#cac8c9",
     "status": "Beta",
     "license": "MIT",
