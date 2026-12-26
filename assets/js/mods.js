@@ -58,7 +58,7 @@ function modCard(mod) {
   return `
     <article class="mod-card${mod.icon ? "" : " no-logo"}" id="${escapeHTML(mod.slug)}">
       ${mod.icon ? `
-        <div class="mod-logo${mod.iconSitsLow ? " sits-low" : ""}" style="background: ${escapeHTML(mod.iconBackground)}">
+        <div class="mod-logo" style="background: ${escapeHTML(mod.iconBackground)}">
           <img src="${escapeHTML(mod.icon)}" alt="${escapeHTML(mod.name)} logo" width="160" height="160">
         </div>
       ` : ""}

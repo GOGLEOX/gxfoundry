@@ -323,7 +323,6 @@ input::placeholder { color: var(--iron); opacity: 1; }
 
 .mod-card.no-logo { grid-template-columns: minmax(0, 1fr); }
 .mod-logo { display: grid; place-items: center; padding: 24px 12px; }
-.mod-logo.sits-low { align-items: end; padding-bottom: 0; }
 .mod-logo img { width: 160px; height: 160px; }
 
 .mod-body { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; }
@@ -429,5 +428,4 @@ input::placeholder { color: var(--iron); opacity: 1; }
   .site-header nav { gap: 0 14px; }
   .mod-card { grid-template-columns: minmax(0, 1fr); }
   .mod-logo { padding: 16px; }
-  .mod-logo.sits-low { padding-bottom: 0; }
 }

@@ -208,9 +208,8 @@
   {
     "name": "TorchRedux",
     "slug": "torchredux",
-    "icon": "assets/img/mods/torchredux.webp",
-    "iconBackground": "#d0d0d0",
-    "iconSitsLow": true,
+    "icon": "assets/img/mods/torchredux.webp?v=2",
+    "iconBackground": "#181818",
     "status": "Compatibility",
     "license": "GPLv3",
     "tagline": "Tick acceleration utility for underserved version targets.",
