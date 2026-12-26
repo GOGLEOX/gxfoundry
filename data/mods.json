@@ -140,8 +140,8 @@
   {
     "name": "AutoLatch",
     "slug": "autolatch",
-    "icon": "assets/img/mods/autolatch.webp",
-    "iconBackground": "#d7d6d6",
+    "icon": "assets/img/mods/autolatch.webp?v=2",
+    "iconBackground": "#181818",
     "status": "Stable",
     "license": "MIT",
     "tagline": "Doors automatically close after a configurable delay.",
