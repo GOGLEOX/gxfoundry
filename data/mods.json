@@ -2,8 +2,8 @@
   {
     "name": "Nightshift",
     "slug": "nightshift",
-    "icon": "assets/img/mods/nightshift.webp",
-    "iconBackground": "#171718",
+    "icon": "assets/img/mods/nightshift.webp?v=2",
+    "iconBackground": "#181818",
     "featured": true,
     "status": "Alpha",
     "license": "MIT",
