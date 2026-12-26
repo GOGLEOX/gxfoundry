@@ -244,7 +244,7 @@
     "slug": "server-medic",
     "icon": "assets/img/mods/server-medic.webp",
     "iconBackground": "#181818",
-    "status": "In development",
+    "status": "Planned Release January 4th",
     "license": "MIT",
     "tagline": "Server-side performance monitoring that helps you find lag.",
     "summary": "A lightweight, server-side mod that helps server owners monitor performance, identify sources of lag, and manage resource usage.",

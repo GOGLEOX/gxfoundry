@@ -28,7 +28,7 @@ function modTarget(mod) {
 }
 
 function inDevelopment(mod) {
-  return mod.status === "In development";
+  return mod.status === "In development" || mod.status.startsWith("Planned Release");
 }
 
 function modBadges(mod) {
