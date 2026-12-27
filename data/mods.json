@@ -9,7 +9,7 @@
     "status": "Alpha",
     "license": "MIT",
     "tagline": "Sleep without freezing the world in place.",
-    "summary": "Advances select survival systems during skipped nights including furnaces, campfires, crops, and breeding cooldowns without turning beds into automation machines.",
+    "summary": "Advances select survival systems during skipped nights including furnaces, campfires, and crops without turning beds into automation machines.",
     "loaders": [
       "Forge"
     ],
@@ -24,8 +24,7 @@
     "features": [
       "Sleep-time furnace progression",
       "Campfire cooking advancement",
-      "Limited crop growth during sleep",
-      "Breeding cooldown recovery"
+      "Limited crop growth during sleep"
     ],
     "bestFor": "Survival servers, multiplayer worlds, technical-lite gameplay, and players who regularly skip nights.",
     "links": {
@@ -218,7 +217,7 @@
     "icon": "assets/img/mods/torchredux.webp?v=2",
     "iconBackground": "#181818",
     "status": "Compatibility",
-    "license": "GPLv3",
+    "license": "LGPL-3.0",
     "tagline": "Tick acceleration utility for underserved version targets.",
     "summary": "A lightweight tick acceleration utility inspired by older automation mods while targeting newer Forge and NeoForge ecosystems.",
     "loaders": [
