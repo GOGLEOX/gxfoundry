@@ -76,6 +76,10 @@ function modCard(mod) {
             <p class="meta">Category: ${escapeHTML(mod.categories.join(", "))}</p>
           </div>
         </details>` : ""}
+        ${mod.showcase ? `<a class="showcase-link" href="showcase.html?mod=${encodeURIComponent(mod.slug)}">
+          <img src="${escapeHTML(mod.showcase)}" alt="" width="128" height="72" loading="lazy">
+          <span>See ${escapeHTML(mod.name)} in action</span>
+        </a>` : ""}
         <div class="actions">
           ${links || `<span class="meta">${inDevelopment(mod) ? "Not released yet" : "No download available"}</span>`}
           ${mod.license ? `<span class="meta">License: ${escapeHTML(mod.license)}</span>` : ""}
@@ -95,6 +99,18 @@ function openLinkedMod() {
     card.scrollIntoView();
   }
 }
+
+// Showcase pages only open from a card. This covers browsers that hide the referrer.
+modGrid.addEventListener("click", event => {
+  const link = event.target.closest(".showcase-link");
+  if (!link) return;
+
+  try {
+    sessionStorage.setItem(`showcase-${link.closest(".mod-card").id}`, "1");
+  } catch {
+    // Storage is blocked, so the referrer has to do
+  }
+});
 
 searchInput.addEventListener("input", applyFilters);
 loaderFilter.addEventListener("change", applyFilters);

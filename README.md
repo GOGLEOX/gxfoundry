@@ -37,6 +37,7 @@ Forge 1.20.1 currently serves as the primary development baseline due to ecosyst
 /
 ├─ index.html
 ├─ mods.html
+├─ showcase.html
 ├─ roadmap.html
 ├─ versions.html
 ├─ 404.html
@@ -50,6 +51,7 @@ Forge 1.20.1 currently serves as the primary development baseline due to ecosyst
 ├─ data/
 │  ├─ mods.json
 │  ├─ roadmap.json
+│  ├─ showcase.json
 │  └─ versions.json
 │
 └─ docs/
@@ -70,6 +72,7 @@ This allows the catalog, roadmap, and version outlook systems to remain maintain
 
 - Home
 - Mod Catalog
+- Mod showcases, opened from the mod cards
 - Roadmap
 - Version Outlook
 

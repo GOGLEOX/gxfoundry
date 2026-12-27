@@ -1,0 +1,348 @@
+{
+  "nightshift": {
+    "intro": [
+      "In vanilla, sleeping skips the night and everything that would have happened in it. The iron you left smelting at bedtime is exactly as far along in the morning.",
+      "Nightshift gives the area around your bed a small push when the night is skipped. Furnaces, smokers and blast furnaces get extra progress, campfires keep cooking, and some crops get a chance to grow. It is a little progress, not a full night of free work, and you decide how much."
+    ],
+    "pictures": [
+      { "file": "you-sleep-they-work", "title": "You sleep. The furnaces don't.", "text": "Go to bed under the moon, wake up to work already done.", "alt": "A cutaway house split between night and morning, with a bedroom upstairs and a row of furnaces below" },
+      { "file": "keep-the-fire-going", "title": "Keep the fire going", "text": "Furnaces, smokers and blast furnaces can pick up extra progress while you sleep.", "alt": "A giant furnace glowing at night with blue allays flying around it" },
+      { "file": "bedtime-breakfast", "title": "Breakfast is ready", "text": "Campfires keep cooking overnight. Shown with campfire bonus ticks raised to 500.", "alt": "The same ring of campfires at bedtime and at breakfast, with the food finished in the morning" },
+      { "file": "one-night-one-ingot", "title": "One night, one ingot", "text": "Same furnace, same sleep. Without the mod it's still halfway through the first one.", "alt": "Two furnace screens after one sleep: empty output without the mod, one iron ingot with Nightshift" },
+      { "file": "grow-your-own-sunrise", "title": "Grow your own sunrise", "text": "Every bit of this growth happened during sleep, over 30 nights with the crop settings turned up and normal growth switched off.", "alt": "A wheat field shaped like a sun, green on night 1 and ripe on morning 30" },
+      { "file": "counting-ingots", "title": "Can't sleep? Count ingots", "text": "A little progress overnight, not a whole free day. You set how much in the config.", "alt": "Numbered ingots and food floating past the moon above a sleeping player" }
+    ],
+    "steps": [
+      "Leave something smelting, cooking or growing near your bed. The default range is two chunks around whoever is sleeping.",
+      "Sleep through the night as usual. Nothing new to craft or place.",
+      "In the morning, each furnace has moved up to 200 ticks further, which is one normal smelt. Campfires get 40 ticks, and up to 32 crops get one chance to grow."
+    ],
+    "settings": [
+      ["processingRadius", "2", "Chunks around each sleeper that get the push"],
+      ["furnaceBonusTicks", "200", "Extra progress per furnace"],
+      ["campfireBonusTicks", "40", "Extra cooking time per campfire"],
+      ["cropGrowthAttempts", "1", "Chances to grow for each chosen crop"],
+      ["maxCropOperations", "32", "Crops that can be chosen per sleep"],
+      ["maxTotalOperationsPerSleep", "128", "Furnaces, campfires and crops handled per sleep, combined"]
+    ],
+    "notes": [
+      "This is an alpha. Some modded machines don't respond correctly yet, and multiplayer balance still needs work.",
+      "Furnaces still need fuel. Empty ones and ones without fuel are skipped.",
+      "Restart after editing the config. Changes may not apply while the game is running.",
+      "Coming from Blink, the mod's old name? The mod ID changed, so old config files may need renaming or regenerating."
+    ],
+    "requirements": [
+      ["Version", "0.0.2-alpha"],
+      ["Forge", "47 or newer, for 1.20.1"],
+      ["Optional", "Configured 2.2.3 or newer"]
+    ],
+    "credit": "Screenshots use Complementary Reimagined shaders. Builds, allays, cats and giant items are staged for the pictures and aren't part of the mod."
+  },
+  "chunk-lock": {
+    "intro": [
+      "Chunk Lock is land protection for servers that don't want factions, economies, taxes or menus to go with it. Claim the chunk you're standing in, trust the people you build with, and get back to playing.",
+      "Inside a claim, strangers can't break or place blocks, open containers or use buckets. Explosions from TNT, creepers and withers stop at the border too. If you use JourneyMap, claims show up on your map."
+    ],
+    "pictures": [
+      { "file": "claim-outline", "title": "See your land", "text": "/chunklock show draws one outline around all your connected chunks.", "alt": "Bright blue vertical lines marking the edge of a claimed homestead" },
+      { "file": "journeymap-full-map", "title": "Claims on JourneyMap", "text": "Your chunks are green, other players' are red, with owner names. Shows the claims around you. JourneyMap is optional.", "alt": "JourneyMap's full map with green and red claimed chunks labelled with their owners" },
+      { "file": "journeymap-minimap", "title": "Know where you stand", "text": "Walk into a claim and the owner's name pops up. The minimap shows it too.", "alt": "A player walking into a claim, with the owner's name above the hotbar and claims on the minimap" },
+      { "file": "claim-with-a-map", "title": "Claim with a map", "text": "Sneak and right-click with an empty map. That's the whole setup.", "alt": "A player holding an empty map in a freshly claimed chunk, with the message Chunk claimed" },
+      { "file": "explosion-protection", "title": "TNT stops at the border", "text": "Same house, same TNT. Only the right one was claimed.", "alt": "A crater with the remains of a house on the left, and an untouched house inside a claim on the right" },
+      { "file": "trust-friends", "title": "Trust your friends", "text": "/chunklock trust lets a friend build and open chests in that chunk.", "alt": "A trusted friend standing in a workshop, with the trusted players list in chat" },
+      { "file": "already-claimed", "title": "Taken is taken", "text": "Nobody can claim over someone else's chunk.", "alt": "A message saying the chunk is already claimed by another player" },
+      { "file": "admin-inspect", "title": "Admin inspect", "text": "/chunklock inspect tells admins who owns each chunk and since when.", "alt": "Chat lines listing the owner and claim date of several chunks" },
+      { "file": "outline-at-night", "title": "Easy to spot at night", "text": "The outline stays bright after dark.", "alt": "Glowing claim outlines around a homestead at night" }
+    ],
+    "steps": [
+      "Hold an empty map, sneak and right-click. The chunk you're in is yours. Do it again to give it up. You can also type /chunklock claim.",
+      "A map is good for five uses. Hold paper in your other hand to repair it.",
+      "Stand in your chunk and type /chunklock trust with a friend's name. Trust is set per chunk."
+    ],
+    "commands": [
+      ["/chunklock claim", "Claims the chunk you're in"],
+      ["/chunklock unclaim", "Gives it up"],
+      ["/chunklock info", "Shows who owns the chunk"],
+      ["/chunklock show", "Draws the outline of your connected claims"],
+      ["/chunklock trust <player>", "Lets someone build and open containers there"],
+      ["/chunklock untrust <player>", "Takes that back"],
+      ["/chunklock list", "Lists your claims"],
+      ["/chunklock inspect", "Admins: shows the owner of each chunk you enter"],
+      ["/chunklock admin", "Admins: claim, unclaim, transfer, list and clear claims for other players"]
+    ],
+    "settings": [
+      ["max_claims_per_player", "25", "Chunks each player can claim"],
+      ["claim_item", "minecraft:map", "The item used for claiming"],
+      ["claim_tool_max_uses", "5", "Uses before the claim item wears out"],
+      ["allow_claiming_in_nether", "false", "Claims in the Nether. The End has its own setting"],
+      ["protect_against_tnt", "true", "Creepers, withers and other explosions have their own settings"],
+      ["show_other_player_claims", "true", "Other players' claims on JourneyMap"]
+    ],
+    "notes": [
+      "JourneyMap shows the claims right around you, not every claim on the server.",
+      "Out of the box, claiming only works in the Overworld.",
+      "Claims and config files from 1.0.0 carry over to 1.0.1."
+    ],
+    "requirements": [
+      ["Version", "1.0.1"],
+      ["Forge", "47.4.20 or newer, for 1.20.1"],
+      ["Java", "17"],
+      ["Optional", "JourneyMap 5.10.3 or newer, or 6"]
+    ],
+    "credit": "The buildings were made for the pictures and aren't part of the mod. JourneyMap is a separate mod."
+  },
+  "stacksmith": {
+    "intro": [
+      "Three spare pickaxes take up three slots, even when they're exactly the same. Stacksmith lets identical tools share one, 16 to a slot by default.",
+      "Durability still works the way you know it. When a stacked tool is about to take wear, one comes off the stack and stays in your hand, and the rest go back to your inventory. When it breaks, a matching spare takes its place."
+    ],
+    "pictures": [
+      { "file": "sixteen-in-one-slot", "title": "16 pickaxes, one slot", "text": "Identical tools stack. 16 per slot by default, and you can change it in the config.", "alt": "A line of diamond pickaxes flying into a giant inventory slot marked 16" },
+      { "file": "tool-peacock", "title": "Show off your collection", "text": "Every vanilla pickaxe, axe, shovel, hoe and sword, 16 of each. That's 480 tools, and they fit in 30 slots.", "alt": "A peacock whose tail is made of 480 tools" },
+      { "file": "inventory-without-with", "title": "Same 36 tools", "text": "A full inventory without Stacksmith. Six slots with it.", "alt": "Two inventories side by side: 36 slots full of tools, and the same tools in six stacks" },
+      { "file": "sword-throne", "title": "You kept all the swords?", "text": "256 iron swords. Off the throne, they fit in 16 slots.", "alt": "A throne built from 256 iron swords in a dark hall" },
+      { "file": "identical-tools-only", "title": "Not on the list", "text": "Only identical tools stack. Enchanted, renamed or worn ones don't mix with fresh ones.", "alt": "Tools queueing outside a nightclub called Slot 1, with an iron golem at the door" },
+      { "file": "pick-a-card", "title": "Pick a pick, any pick", "text": "Use a stack and one tool comes off it. The rest stay together.", "alt": "A dealer fanning out cards with pickaxes on them at a card table" },
+      { "file": "one-in-hand", "title": "One in hand, the rest put away", "text": "Break a block with a stack of 16. One stays in your hand and takes the wear, the other 15 move to a free slot.", "alt": "Before and after mining a block: a stack of 16 becomes one in hand and 15 in the next slot" },
+      { "file": "pit-stop", "title": "Pit stop", "text": "Your tool breaks, and a matching spare from your inventory takes its place.", "alt": "A racing pit crew swapping a broken pickaxe on a red car" }
+    ],
+    "steps": [
+      "Put two identical tools together, the same way you'd stack anything else.",
+      "Use the stack. One tool splits off when it's about to lose durability. If your inventory is full, the rest drop at your feet.",
+      "Keep going when it breaks. A matching spare moves into your hand."
+    ],
+    "settings": [
+      ["maxToolStackSize", "16", "Tools per slot, from 2 to 64"],
+      ["enablePickaxes", "true", "Axes, shovels, hoes and swords have their own switches"],
+      ["enableModdedTools", "true", "Lets supported modded tools stack too"],
+      ["moddedToolBlacklist", "", "Tools that should never stack"],
+      ["enableAutoRefillOnBreak", "true", "Puts a spare in your hand when a tool breaks"]
+    ],
+    "notes": [
+      "Identical means the same damage, enchantments, name and repair cost.",
+      "Mending and most anvil work need a single tool, so split one off first. Renaming a whole stack in an anvil works.",
+      "Bows, shears, fishing rods and tridents don't stack.",
+      "Tested together with Create, Applied Energistics 2, Mekanism, Sophisticated Backpacks and Storage, Iron Chests, Functional Storage and Farmer's Delight."
+    ],
+    "requirements": [
+      ["Version", "1.0.0"],
+      ["Forge", "47.x, for 1.20.1"],
+      ["Java", "17"],
+      ["Install on", "The server and every client"]
+    ],
+    "credit": "Screenshots use Complementary Reimagined shaders. Builds, giant tools and characters are staged for the pictures and aren't part of the mod."
+  },
+  "pocket-filter": {
+    "intro": [
+      "Mine for ten minutes and half your inventory is cobblestone. Stand near a mob farm and it's rotten flesh. Pocket Filter lets you decide what you pick up in the first place.",
+      "Every player gets their own filter with 15 slots. Blacklist mode picks up everything except what's in it. Whitelist mode picks up only what's in it. Whatever you skip stays on the ground, so nothing gets deleted."
+    ],
+    "pictures": [
+      { "file": "junk-creeper", "title": "The junk stays behind", "text": "One walk across the pile. The valuables got picked up, and the blacklisted blocks left behind make a creeper.", "alt": "A pile of mixed items before, and a creeper face made of leftover blocks after" },
+      { "file": "junk-storm", "title": "Let it rain junk", "text": "Cobblestone, bones, rotten flesh. If it's on your blacklist, it stays out of your pockets.", "alt": "A storm of junk items falling around a player at sunset" },
+      { "file": "inventory-before-after", "title": "Same loot, less mess", "text": "The same pile picked up twice, without and with the filter.", "alt": "Two inventories side by side: one packed with junk, one with only the valuables" },
+      { "file": "whitelist-cavern", "title": "Only the good stuff", "text": "Whitelist mode picks up what you list and leaves the rest on the ground.", "alt": "A player walking through a mine covered in gems, ore and rubble" },
+      { "file": "per-player-filters", "title": "Everyone gets their own filter", "text": "Alex blacklists blue, Robin blacklists red. Same floor, two filters.", "alt": "Two players on one floor, one surrounded by blue blocks and one by red blocks" },
+      { "file": "fifteen-slots", "title": "15 slots, two modes", "text": "Shift-click an item to add it. The slots only remember the item, they never take it.", "alt": "The Pocket Filter screen with 14 items listed, set to blacklist mode" },
+      { "file": "nether-debris-run", "title": "Skip the netherrack", "text": "Whitelist ancient debris and leave the netherrack where it falls. A short message tells you what was ignored.", "alt": "A Nether tunnel with the message Pocket Filter ignored Netherrack" },
+      { "file": "mob-farm", "title": "Mob farm without the mess", "text": "Keep the gunpowder and pearls. Leave the rotten flesh and bones.", "alt": "A mob farm floor covered in bones and rotten flesh that the player is not picking up" },
+      { "file": "paper-button", "title": "One click away", "text": "Open it with the paper button in your inventory.", "alt": "The survival inventory with the paper button and its tooltip, Open Pocket Filter" }
+    ],
+    "steps": [
+      "Open your inventory and click the paper button. There's also a keybind, unbound at first, that works in creative too.",
+      "Pick Whitelist or Blacklist, then shift-click items to add them. Click a filled slot with an empty hand to clear it.",
+      "The Msg button turns the \"ignored\" message on or off."
+    ],
+    "settings": [
+      ["defaultMode", "BLACKLIST", "Mode for players who haven't set up a filter yet"],
+      ["defaultFeedbackEnabled", "true", "Whether new players see the ignored message"],
+      ["feedbackCooldownTicks", "40", "Shortest time between two messages, in ticks"],
+      ["enableInventoryButton", "true", "The paper button in the inventory"],
+      ["enableKeybindFallback", "true", "Opening the filter with a key"]
+    ],
+    "notes": [
+      "The filter goes by item type, so a damaged, renamed or enchanted sword still counts as a sword.",
+      "An empty whitelist picks up nothing. An empty blacklist picks up everything.",
+      "Arrows and tridents stuck in a block are still picked up as usual.",
+      "Your filter is saved with your player, so it's still there when you log back in."
+    ],
+    "requirements": [
+      ["Version", "1.0.0"],
+      ["Forge", "47.1.3 or newer, for 1.20.1"],
+      ["Install on", "The server and every client"]
+    ],
+    "credit": "Screenshots use Complementary Reimagined shaders. The scenes were built for the pictures and aren't part of the mod."
+  },
+  "autolatch": {
+    "intro": [
+      "Someone always leaves the door open. AutoLatch closes it for them, three seconds after it was opened, with the normal door sound.",
+      "It works on every vanilla wooden door and on modded doors that use Minecraft's standard door block. Doors held open by redstone are left alone, and iron doors aren't touched unless you turn them on."
+    ],
+    "pictures": [
+      { "file": "without-with", "title": "Were you raised in a barn?", "text": "Leave a door open and see who moves in. AutoLatch shuts it for you.", "alt": "The same living room twice: full of farm animals and a creeper, and calm with the door closed" },
+      { "file": "three-two-one-click", "title": "3, 2, 1, click", "text": "Doors close three seconds after you open them. Change the delay in the config.", "alt": "A creeper walking up to an open door in three frames, and the door shut in the fourth" },
+      { "file": "sky-doors", "title": "Keep running", "text": "All 11 vanilla wooden doors. Open them on the way through and they close behind you.", "alt": "Floating islands, each with a small house for one type of wooden door" },
+      { "file": "locked-out", "title": "You didn't forget the door", "text": "Everyone's here. Nobody's coming in.", "alt": "A player eating pie indoors while mobs look in through the windows" },
+      { "file": "countdown-wall", "title": "Three seconds, then shut", "text": "Every pixel is a pair of real doors.", "alt": "A castle wall of doors showing the numbers 3, 2 and 1 in light" },
+      { "file": "door-warehouse", "title": "Modded doors too", "text": "Works with modded doors that use Minecraft's standard door block. Doors shown are from Macaw's Doors.", "alt": "A warehouse with dozens of colorful doors hanging from rails" },
+      { "file": "redstone-faces", "title": "Power it and it stays open", "text": "Doors with a redstone signal are left alone. The rest close on their own.", "alt": "Two stone faces: one awake with redstone and an open door, one asleep with its door closed" }
+    ],
+    "steps": [
+      "Open a door and walk through.",
+      "Three seconds later it closes. Nothing to craft, no commands, no chat messages.",
+      "Need one to stay open? Give it a redstone signal, or add its door type to the blacklist."
+    ],
+    "settings": [
+      ["closeDelayTicks", "60", "Time before a door closes. 20 ticks is one second"],
+      ["allowWoodenDoors", "true", "Vanilla wooden doors"],
+      ["allowModdedDoors", "true", "Doors from other mods"],
+      ["allowIronDoors", "false", "Iron doors. They're also on the blacklist, so remove them there too"],
+      ["respectRedstonePower", "true", "Leaves powered doors open"],
+      ["whitelistMode", "false", "Closes only the doors in doorWhitelist"],
+      ["doorBlacklist", "minecraft:iron_door", "Doors that never close on their own"]
+    ],
+    "notes": [
+      "AutoLatch closes doors that a player opened by hand. Trapdoors and fence gates aren't included.",
+      "Each half of a double door counts as its own door."
+    ],
+    "requirements": [
+      ["Version", "1.0.0"],
+      ["Forge", "47.4.20 or newer, for 1.20.1"]
+    ],
+    "credit": "Screenshots use Complementary Reimagined shaders. Scenes, mobs and hanging doors are staged for the pictures and aren't part of the mod. Macaw's Doors is a separate mod."
+  },
+  "encumbrance": {
+    "intro": [
+      "In vanilla you can sprint across the map with over two thousand blocks of obsidian in your pockets. Encumbrance gives every item a weight, so what you carry starts to matter.",
+      "Up to a limit, you move like normal. Past it, you slow down bit by bit, up to 25% with the default settings. That makes storage, roads, pack animals and a bit of planning worth having. Every number can be changed."
+    ],
+    "pictures": [
+      { "file": "giant-scale", "title": "Weight finally matters", "text": "An anvil weighs 3.0. A feather weighs 0.1. Pack accordingly.", "alt": "A giant golden scale with an anvil and treasure on one side and feathers on the other" },
+      { "file": "overloaded", "title": "You sure you need all that?", "text": "Every stack you carry adds up.", "alt": "A player on a rope bridge carrying a tower of blocks many times their height" },
+      { "file": "race", "title": "Light beats loaded", "text": "Same track, same sprint. At the default cap, a full load runs 25% slower.", "alt": "A finish line with one runner across it and a loaded runner far behind" },
+      { "file": "treasure-vault", "title": "Check your load", "text": "/encumbrance weight shows what you're carrying, your limit, and how much slower you are right now.", "alt": "A vault piled with gold, with the text Weight 112.3 of 64.0, Penalty 19%" },
+      { "file": "item-weights", "title": "Everything weighs something", "text": "Default weights for every vanilla item. Change any of them in the config, modded items too.", "alt": "Giant items hanging from chains with their weights, from a feather at 0.1 to an anvil at 3.0" },
+      { "file": "llama-caravan", "title": "Let the llamas carry it", "text": "Only your own inventory counts, so bring pack animals.", "alt": "A player leading a line of llamas along a stone road at sunset" }
+    ],
+    "steps": [
+      "Carry up to 64 weight for free. A stack of feathers is 6.4. A stack of stone is 128.",
+      "Above 64 you get slower. At 128 you reach the default cap, 25% slower.",
+      "Type /encumbrance weight to see where you are."
+    ],
+    "commands": [
+      ["/encumbrance weight", "Your weight, your limit and how much slower you are"],
+      ["/encumbrance reload", "Operators: reads the config again"]
+    ],
+    "settings": [
+      ["maxWeightBeforePenalty", "64.0", "Weight you can carry before slowing down"],
+      ["maxMovementPenalty", "0.25", "The most speed you can lose. 0.25 is 25%"],
+      ["itemWeights", "", "One line per item, such as \"modid:steel_ingot = 1.8\""],
+      ["realismMode", "false", "Turns on the extra effects below"],
+      ["maxJumpPenalty", "0.15", "Realism: jump height lost at full load"],
+      ["enableHungerDrain", "false", "Realism: sprinting overloaded makes you hungrier"]
+    ],
+    "notes": [
+      "Items inside shulker boxes and backpacks don't count, only the container itself.",
+      "Items without a weight in the config count as 1.0.",
+      "With realism mode on, a full load lowers your jump but still clears one block.",
+      "Creative and spectator players aren't affected unless you turn that on."
+    ],
+    "requirements": [
+      ["Version", "0.1.1"],
+      ["Forge", "47.4.20 or newer, for 1.20.1"],
+      ["Java", "17"],
+      ["Install on", "The server and every client"]
+    ],
+    "credit": "Screenshots use Complementary Reimagined shaders. Builds, giant items and stacked packs are staged for the pictures and aren't part of the mod."
+  },
+  "torchredux": {
+    "intro": [
+      "TorchRedux brings Torcherino's time-speeding torches to NeoForge 1.20.4, a version they had skipped. Place one next to a furnace, a field or a machine, and everything in range runs faster.",
+      "There are three tiers, up to 400%, 3,600% and 32,400% speed, and each comes as a torch, a lantern or a jack o'lantern. You set the speed, the area and how each one reacts to redstone."
+    ],
+    "pictures": [
+      { "file": "time-flies", "title": "Time flies", "text": "This clock was grown, not built. The ripe wheat is where the torches are.", "alt": "A field with a clock face of ripe wheat among green crops" },
+      { "file": "furnace-race", "title": "Ten seconds on the clock", "text": "Same furnace, same ten seconds. No torch: 1 ingot. Torcherino: 5. Compressed: 37. Double Compressed: the whole stack.", "alt": "Four race lanes with rows of ingots marked 64, 37, 5 and 1" },
+      { "file": "instant-garden", "title": "Plant it. Count to five.", "text": "Saplings, crops and vines, before and after five seconds next to a Double Compressed Torcherino.", "alt": "A freshly planted garden, and the same garden five seconds later with full-grown trees" },
+      { "file": "copper-statue", "title": "Skip the wait for green copper", "text": "650 copper blocks, fully weathered in about two minutes.", "alt": "A copper statue turning from orange to green in three steps over two minutes" },
+      { "file": "geode", "title": "Grow your own geode", "text": "Budding amethyst speeds up too. Hang a few Lanterinos and bring a pickaxe.", "alt": "A cave covered in glowing amethyst clusters lit by lanterns" },
+      { "file": "pumpkin-patch", "title": "Same 15 seconds, three tiers", "text": "One Jack o'Lanterino of each tier. Guess which patch got the Double Compressed one.", "alt": "Three pumpkin patches side by side, from almost empty to full" },
+      { "file": "blaze-spawner", "title": "Yes, it works on spawners", "text": "Build the glass booth first.", "alt": "A player in a glass booth surrounded by blazes" },
+      { "file": "three-tiers", "title": "Pick your speed", "text": "Three tiers, each as a torch, lantern or jack o'lantern. Up to 400%, 3,600% or 32,400%.", "alt": "Three giant torches of rising height, labelled 400%, 3,600% and 32,400%" },
+      { "file": "settings", "title": "You set the speed and the reach", "text": "Right-click to choose the speed, the area (up to 9x9x3) and how it reacts to redstone.", "alt": "The settings panel with speed and range sliders, next to a square of ripe wheat in a green field" }
+    ],
+    "steps": [
+      "Craft a Torcherino from a torch with four clocks around it. Nine of them make a Compressed one, and nine of those make a Double Compressed one.",
+      "Place it and right-click it. It starts with no range, so nothing speeds up until you set the speed and the area.",
+      "Add a lantern to a Torcherino for the hanging version, or a carved pumpkin for the jack o'lantern."
+    ],
+    "settingsTitle": "The three tiers",
+    "settingsHead": ["Tier", "Top speed", "Largest area"],
+    "settings": [
+      ["Torcherino", "400%", "9x9x3 blocks"],
+      ["Compressed Torcherino", "3,600%", "9x9x3 blocks"],
+      ["Double Compressed Torcherino", "32,400%", "9x9x3 blocks"]
+    ],
+    "notes": [
+      "The blocks keep their Torcherino names in the game.",
+      "Running a dedicated server? Use 1.0.1. Version 1.0.0 crashed servers on startup.",
+      "The torches give off light, so spawners that need darkness won't run next to them. Blaze spawners do.",
+      "TorchRedux continues Torcherino and Torcherino (Unofficial). Full credit to their creators and maintainers."
+    ],
+    "requirements": [
+      ["Version", "1.0.1"],
+      ["NeoForge", "20.4.239 or newer, for 1.20.4"],
+      ["Install on", "The server and every client, same version on both"]
+    ],
+    "credit": "Screenshots use Complementary Reimagined shaders. Builds, giant torches, labels and outlines are staged for the pictures and aren't part of the mod."
+  },
+  "server-medic": {
+    "intro": [
+      "Server Medic shows you how your server is doing and helps when it isn't doing well. Type /medic and you see TPS, tick time, memory, CPU and what is loaded.",
+      "When lag lasts, admins get a message in chat, and you can look up later when it started and how bad it got. Scans point to the fullest chunks, and a cleanup always shows what would go before anything is removed. Players don't need to install anything."
+    ],
+    "pictures": [
+      { "file": "before-after", "title": "Clean up what piles up", "text": "340 piles of items on the floor, gone after one confirmed cleanup.", "alt": "A courtyard covered in dropped items before, and empty after a cleanup" },
+      { "file": "overview", "title": "Server health in chat", "text": "Type /medic to see TPS, tick time, memory, CPU and what is loaded.", "alt": "The /medic overview in chat with a good status and 20 TPS" },
+      { "file": "lag", "title": "Lag at a glance", "text": "An overcrowded mob room drags the server down to 5.6 TPS. Red values and an open incident show it.", "alt": "The /medic overview with a critical status and red values" },
+      { "file": "scan", "title": "Find the full chunks", "text": "/medic diagnose counts what is loaded and points to the fullest chunk, with a click to inspect or teleport.", "alt": "Scan results in chat listing entities, block entities and the fullest chunk" },
+      { "file": "cleanup-preview", "title": "Look before you clean", "text": "A preview shows what would go. Nothing is removed until you click [confirm].", "alt": "A cleanup preview in chat listing 340 piles of items with a confirm link" },
+      { "file": "monster-cleanup", "title": "Works on monsters too", "text": "Common monsters can go as well. Named and equipped ones stay.", "alt": "A cleanup preview in chat listing 92 mobs, mostly husks, creepers and spiders" }
+    ],
+    "steps": [
+      "The jar goes on the server. Players join without it.",
+      "Type /medic for the overview. Hover over a line for an explanation, or click a command to run it.",
+      "When something is wrong, /medic incidents shows when it happened and /medic diagnose shows where things pile up."
+    ],
+    "commands": [
+      ["/medic", "Server health"],
+      ["/medic history", "The trend over 1, 5, 15 or 60 minutes"],
+      ["/medic incidents", "Past and current trouble"],
+      ["/medic diagnose", "Counts entities and block entities and shows the fullest chunks"],
+      ["/medic findings", "Compares the last minute with what is normal on your server"],
+      ["/medic clear preview", "Shows what a cleanup would remove"],
+      ["/medic report", "Saves a report you can share, without player names"],
+      ["/medic live", "A live display above your hotbar"]
+    ],
+    "settings": [
+      ["warning_tps", "18.0", "Below this, trouble is recorded"],
+      ["critical_tps", "15.0", "Below this, it counts as critical"],
+      ["sustained_duration_seconds", "30", "How long trouble must last before admins hear about it"],
+      ["maximum_entities_per_operation", "1000", "The most one cleanup can remove"],
+      ["minimum_item_age_seconds", "120", "Items newer than this are kept"],
+      ["remediation.automation enabled", "false", "Automatic cleanup. It also needs an owner's approval in the game"]
+    ],
+    "notes": [
+      "Named, tamed, equipped and modded things stay, and so does anything a player dropped.",
+      "Removed things are gone for good, so keep backups.",
+      "A high count doesn't prove what causes lag. For that, use a profiler such as spark.",
+      "Works with LuckPerms and spark. Both are optional."
+    ],
+    "requirements": [
+      ["Forge", "47.1.3 or newer, for 1.20.1"],
+      ["Java", "17"],
+      ["Install on", "The server only"]
+    ],
+    "credit": "The buildings, item piles and mobs were set up for the pictures."
+  }
+}

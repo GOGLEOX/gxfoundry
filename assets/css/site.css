@@ -335,6 +335,86 @@ input::placeholder { color: var(--iron); opacity: 1; }
 .mod-body .actions { margin-top: auto; }
 .notice { padding-left: 12px; border-left: 2px solid var(--amber); font-size: 15px; line-height: 24px; }
 
+/* Link from a mod card to its showcase */
+
+.showcase-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding-right: 16px;
+  color: var(--white);
+  background: var(--black);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.showcase-link img { width: 128px; height: 72px; object-fit: cover; }
+.showcase-link:hover { color: var(--amber); }
+
+/* Showcase */
+
+.showcase-head { display: grid; justify-items: start; gap: 20px; }
+.page-head.showcase-head .actions { margin-top: 0; }
+.back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.showcase-title { display: flex; align-items: center; gap: 24px; }
+.showcase-title .lead { margin-top: 12px; }
+.showcase-logo { flex: none; padding: 12px; clip-path: var(--cut); }
+.showcase-logo img { width: 120px; height: 120px; }
+.showcase-head .badge { background: var(--steel); }
+.showcase-head .badge.upcoming { background: var(--orange); }
+
+main > .showcase-intro.wrap { padding-top: 40px; }
+.showcase-copy { display: grid; gap: 16px; max-width: 68ch; margin-top: 40px; font-size: 18px; line-height: 30px; }
+
+figure { margin: 0; }
+figure a { display: block; background: var(--steel); }
+figure img { width: 100%; height: auto; }
+figure a:hover img { filter: brightness(1.08); }
+figcaption { max-width: 68ch; padding-top: 12px; color: var(--iron); }
+figcaption strong { display: block; color: var(--white); font: 700 20px/28px var(--display); }
+
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; margin-top: 32px; }
+.gallery figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.gallery-credit { max-width: 90ch; margin-top: 32px; }
+
+.showcase-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.showcase-details ol, .showcase-details ul { display: grid; gap: 12px; margin: 24px 0 0; padding-left: 22px; }
+
+.facts { width: 100%; margin-top: 24px; border-collapse: collapse; text-align: left; }
+.facts th, .facts td { padding: 14px 24px 14px 0; border-top: 1px solid var(--steel); vertical-align: top; }
+.facts thead th { border-top: 0; color: var(--iron); font-size: 14px; line-height: 20px; }
+.facts tbody th { font-weight: 600; overflow-wrap: anywhere; }
+.facts td { color: var(--iron); overflow-wrap: anywhere; }
+
+.showcase-end { margin-top: 40px; }
+
+.viewer {
+  width: 100%;
+  max-width: min(1600px, 96vw, calc((100vh - 120px) * 16 / 9));
+  padding: 0;
+  color: var(--white);
+  background: var(--black);
+  border: 0;
+}
+
+.viewer::backdrop { background: rgb(0 0 0 / 0.88); }
+.viewer img { width: 100%; height: auto; }
+.viewer div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; }
+.viewer p { flex: 1 1 200px; }
+
+.viewer button {
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--white);
+  background: var(--steel);
+  border: 0;
+  font: 600 15px/20px var(--body);
+  cursor: pointer;
+}
+
+.viewer button:hover { color: var(--amber); }
+
 /* Roadmap */
 
 .phase {
@@ -414,6 +494,8 @@ input::placeholder { color: var(--iron); opacity: 1; }
   .phase,
   .targets > div,
   .versions,
+  .gallery,
+  .showcase-details,
   .version.primary { grid-template-columns: minmax(0, 1fr); }
 
   .hero .wrap { gap: 16px; padding-block: 16px 48px; }
@@ -422,10 +504,17 @@ input::placeholder { color: var(--iron); opacity: 1; }
   .feature-art img { max-width: 240px; }
   .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .toolbar .grow { grid-column: 1 / -1; }
+  .viewer p { flex-basis: 100%; }
+
+  .facts thead { position: absolute; left: -999px; }
+  .facts tr { display: block; padding: 14px 0; border-top: 1px solid var(--steel); }
+  .facts tbody th, .facts td { display: block; padding: 0; border: 0; }
+  .facts td:nth-child(2):not(:last-child)::before { content: attr(data-label) ": "; }
 }
 
 @media (max-width: 520px) {
   .site-header nav { gap: 0 14px; }
   .mod-card { grid-template-columns: minmax(0, 1fr); }
   .mod-logo { padding: 16px; }
+  .showcase-title { align-items: start; flex-direction: column; }
 }

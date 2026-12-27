@@ -2,6 +2,7 @@
   {
     "name": "Nightshift",
     "slug": "nightshift",
+    "showcase": "assets/img/gallery/nightshift/card.webp",
     "icon": "assets/img/mods/nightshift.webp?v=2",
     "iconBackground": "#181818",
     "featured": true,
@@ -36,6 +37,7 @@
   {
     "name": "Chunk Lock",
     "slug": "chunk-lock",
+    "showcase": "assets/img/gallery/chunk-lock/card.webp",
     "icon": "assets/img/mods/chunk-lock.webp?v=2",
     "iconBackground": "#181818",
     "status": "Stable",
@@ -72,6 +74,7 @@
   {
     "name": "Stacksmith",
     "slug": "stacksmith",
+    "showcase": "assets/img/gallery/stacksmith/card.webp",
     "icon": "assets/img/mods/stacksmith.webp?v=2",
     "iconBackground": "#181818",
     "status": "Stable",
@@ -106,6 +109,7 @@
   {
     "name": "Pocket Filter",
     "slug": "pocket-filter",
+    "showcase": "assets/img/gallery/pocket-filter/card.webp",
     "icon": "assets/img/mods/pocket-filter.webp?v=2",
     "iconBackground": "#d6d6d6",
     "status": "Stable",
@@ -140,6 +144,7 @@
   {
     "name": "AutoLatch",
     "slug": "autolatch",
+    "showcase": "assets/img/gallery/autolatch/card.webp",
     "icon": "assets/img/mods/autolatch.webp?v=2",
     "iconBackground": "#181818",
     "status": "Stable",
@@ -174,6 +179,7 @@
   {
     "name": "Encumbrance",
     "slug": "encumbrance",
+    "showcase": "assets/img/gallery/encumbrance/card.webp",
     "icon": "assets/img/mods/encumbrance.webp?v=2",
     "iconBackground": "#cac8c9",
     "status": "Stable",
@@ -208,6 +214,7 @@
   {
     "name": "TorchRedux",
     "slug": "torchredux",
+    "showcase": "assets/img/gallery/torchredux/card.webp",
     "icon": "assets/img/mods/torchredux.webp?v=2",
     "iconBackground": "#181818",
     "status": "Compatibility",
@@ -242,6 +249,7 @@
   {
     "name": "Server Medic",
     "slug": "server-medic",
+    "showcase": "assets/img/gallery/server-medic/card.webp",
     "icon": "assets/img/mods/server-medic.webp",
     "iconBackground": "#181818",
     "status": "Planned Release January 4th",
