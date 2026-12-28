@@ -1,9 +1,10 @@
 [
   {
     "target": "Forge 1.20.1",
-    "stance": "Primary Target",
-    "role": "Main development baseline",
-    "summary": "Forge 1.20.1 remains the primary GOGLEOX Foundry target due to ecosystem maturity, modpack adoption, and long-term stability.",
+    "priority": "Essential",
+    "stance": "In active development",
+    "role": "Essential Forge target",
+    "summary": "Forge 1.20.1 is one of two essential targets, and most Foundry mods run on it today.",
     "reason": "The version has strong library support, broad community adoption, and one of the healthiest Forge modding ecosystems currently available.",
     "bestFor": [
       "Large modpacks",
@@ -15,29 +16,55 @@
   },
   {
     "target": "NeoForge 1.21.1",
-    "stance": "Selective Expansion",
-    "role": "Forward-looking compatibility target",
-    "summary": "NeoForge 1.21.1 is being evaluated for selected projects where ecosystem demand and compatibility justify support expansion.",
-    "reason": "NeoForge adoption continues to grow, but ecosystem fragmentation and tooling maturity are still being monitored carefully.",
+    "priority": "Essential",
+    "stance": "In active development",
+    "role": "Essential NeoForge target",
+    "summary": "NeoForge 1.21.1 has the same priority as Forge 1.20.1.",
+    "reason": "It is the target for players and packs that have moved on to NeoForge.",
     "bestFor": [
-      "Newer Minecraft ecosystems",
-      "Selective compatibility projects",
-      "Early-adopter players",
-      "Future-facing mod support",
-      "Experimental utility releases"
+      "Newer modpacks",
+      "Players moving to NeoForge",
+      "New survival worlds",
+      "Multiplayer servers"
     ]
   },
   {
-    "target": "Older Forge Versions",
-    "stance": "Limited Support",
-    "role": "Legacy compatibility",
-    "summary": "Older Minecraft versions may receive limited support when maintenance overhead remains reasonable and compatibility demand is strong.",
-    "reason": "Supporting too many legacy versions increases maintenance cost, slows updates, and fragments development resources.",
+    "target": "Forge 1.19.2",
+    "priority": "High",
+    "stance": "In active development",
+    "role": "Established Forge version",
+    "summary": "Forge 1.19.2 comes next, after the two essential versions.",
+    "reason": "It is for packs and servers that are staying on 1.19.2.",
     "bestFor": [
-      "Legacy modpacks",
-      "Existing long-term servers",
-      "Community-requested compatibility",
-      "Selective backports"
+      "Established 1.19.2 modpacks",
+      "Long-running servers",
+      "Worlds that won't be updating"
+    ]
+  },
+  {
+    "target": "Forge 1.16.5",
+    "priority": "Moderate",
+    "stance": "In active development",
+    "role": "Older Forge version",
+    "summary": "Forge 1.16.5 is being worked on at a moderate priority, behind the newer versions.",
+    "reason": "It is for packs and servers that never left 1.16.5.",
+    "bestFor": [
+      "Existing 1.16.5 modpacks",
+      "Older servers",
+      "Lighter utility mods"
+    ]
+  },
+  {
+    "target": "Forge 1.12.2",
+    "priority": "Legacy",
+    "stance": "In active development",
+    "role": "Legacy Forge version",
+    "summary": "Forge 1.12.2 is the oldest version in development and is treated as legacy.",
+    "reason": "It is for classic packs and worlds that are still being played.",
+    "bestFor": [
+      "Classic 1.12.2 modpacks",
+      "Long-term legacy worlds",
+      "Small, simple utilities"
     ]
   },
   {

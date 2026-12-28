@@ -44,13 +44,15 @@
   },
   {
     "phase": "Platform",
-    "title": "Selective loader and version expansion",
-    "status": "Ongoing",
+    "title": "Build for five Minecraft versions",
+    "status": "In active development",
     "focus": "Forge and NeoForge targeting",
-    "description": "Version support expands selectively based on ecosystem stability, player demand, and long-term maintainability.",
+    "description": "Mods are in active development for five loader and version targets, listed by priority. That doesn't mean every mod is out for all five yet.",
     "items": [
-      "Maintain Forge 1.20.1 as the primary stable baseline",
-      "Continue evaluating NeoForge 1.21.1 demand",
+      "Essential: Forge 1.20.1 and NeoForge 1.21.1",
+      "High: Forge 1.19.2",
+      "Moderate: Forge 1.16.5",
+      "Legacy: Forge 1.12.2",
       "Avoid supporting every Minecraft release immediately",
       "Minimize loader fragmentation where possible",
       "Keep support targets realistic for long-term maintenance"

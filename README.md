@@ -29,7 +29,7 @@ Current development focuses primarily on:
 - Lightweight automation
 - Practical server utilities
 
-Forge 1.20.1 currently serves as the primary development baseline due to ecosystem maturity and broad modpack adoption.
+Mods are in active development for Forge 1.20.1 and NeoForge 1.21.1 (essential), Forge 1.19.2 (high), Forge 1.16.5 (moderate), and Forge 1.12.2 (legacy).
 
 ## Website Structure
 

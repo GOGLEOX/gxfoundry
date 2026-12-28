@@ -35,7 +35,10 @@ function versionCard(version, index) {
     <article class="version${index ? "" : " primary"}">
       <div>
         <h3>${escapeHTML(version.target)}</h3>
-        <span class="badge status">${escapeHTML(version.stance)}</span>
+        <div class="badges">
+          ${version.priority ? `<span class="badge upcoming">${escapeHTML(version.stance)}</span>
+          <span class="badge status">Priority: ${escapeHTML(version.priority)}</span>` : `<span class="badge status">${escapeHTML(version.stance)}</span>`}
+        </div>
         <p>${escapeHTML(version.summary)}</p>
         <p class="muted">${escapeHTML(version.reason)}</p>
       </div>
