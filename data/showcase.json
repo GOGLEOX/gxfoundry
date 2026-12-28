@@ -38,6 +38,52 @@
     ],
     "credit": "Screenshots use Complementary Reimagined shaders. Builds, allays, cats and giant items are staged for the pictures and aren't part of the mod."
   },
+  "living-pick": {
+    "intro": [
+      "It's a pickaxe, but it's alive, and it turns into whatever you use it for. Mine below Y 0 and it grows crystal and gets faster. Hit zombies with it and it grows teeth and hits harder. You can do both on the same pick.",
+      "It also has an eye, and the eye looks at you. You get used to it."
+    ],
+    "pictures": [
+      { "file": "the-pick-in-the-stone", "title": "The pick in the stone", "text": "Good luck pulling this one out. Shown with crystal and teeth both at Full.", "alt": "A giant glowing pickaxe with an eye, crystals and teeth planted on a hill at dusk, with two players looking up at it" },
+      { "file": "raise-it-your-way", "title": "Raise it your way", "text": "Teeth on the left, crystal on the right, and what you get if you do both in the middle.", "alt": "A dark hall with seven picks on display: three growing teeth, three growing crystal, and a large violet one in the center" },
+      { "file": "born-to-go-deeper", "title": "Born to go deeper", "text": "Mine below Y 0 and it starts growing crystal. The more it grows, the faster it digs.", "alt": "A player mining deepslate diamond ore with a crystal-covered pick, next to a lava fall" },
+      { "file": "it-bites", "title": "It bites", "text": "Kill hostile mobs with it and it grows teeth. It hits harder and heals a bit with every kill.", "alt": "A player swinging a red, toothed pick at a zombie, with more zombies closing in at night" },
+      { "file": "it-is-watching-you", "title": "It is watching you", "text": "You could keep it in a chest at night. It won't like that either.", "alt": "A dark bedroom with a red glowing eye looking out of the closet, and a white cat sitting on the bed" },
+      { "file": "we-need-to-talk", "title": "We need to talk", "text": "Ignore it for 3 in-game days and it sulks. Mine 20 blocks with it to make up. Therapist not included.", "alt": "A dull gray pick and a player on opposite sofas, with a villager sitting between them" },
+      { "file": "regular-checkups", "title": "Regular checkups", "text": "That's a lot of teeth to brush. The real one fits in your hand.", "alt": "Two players on scaffolding brushing the teeth of a giant pick in a dentist's office" },
+      { "file": "it-knows-before-you-do", "title": "It knows before you do", "text": "Once it has teeth, you'll hear a heartbeat when a monster is within 12 blocks. You might want to turn around.", "alt": "A player holding a red pick by a lantern in a dark forest, with endermen and spiders behind them" },
+      { "file": "it-has-learned-the-dark", "title": "It has learned the dark", "text": "Full crystal in first person. At this point it mines faster than netherite.", "alt": "First-person view of a cave with lava, holding a pick covered in bright blue crystals" },
+      { "file": "both-sides-awake", "title": "Both sides awake", "text": "Get crystal and teeth to Full and it wakes up. Sneak while mining an ore and it takes the whole vein.", "alt": "A player holding up a glowing pick at sunrise above a cherry forest" }
+    ],
+    "steps": [
+      "Craft it with two bones and an ender eye on top, a stick between two amethyst shards in the middle, and a stick below.",
+      "Mine below Y 0 for crystal, or kill hostile mobs for teeth. The tooltip shows how far along it is.",
+      "Get both to Full and it wakes up. Sneak while you mine an ore and it takes the whole vein, up to 32 blocks."
+    ],
+    "settingsTitle": "How it grows",
+    "settingsHead": ["Stage", "Crystal", "Teeth"],
+    "settings": [
+      ["Early", "150 points", "15 kills"],
+      ["Strong", "600 points", "60 kills"],
+      ["Full", "1,800 points", "200 kills"]
+    ],
+    "notes": [
+      "This is a beta, and it hasn't been tested on a dedicated server yet.",
+      "Below Y 0, normal blocks give 1 point and ores give 3. Only hostile mobs count as kills.",
+      "Leave it unused for 3 in-game days and it sulks. It mines at half speed until you mine 20 blocks with it.",
+      "Vein mining uses durability for every block, and it stops before the pick breaks.",
+      "Fortune, Efficiency, Unbreaking and Mending work on it. Amethyst shards repair it in an anvil.",
+      "Pretty much every number can be changed per world, and vein mining, sulking, the heartbeat and the particles can be turned off."
+    ],
+    "requirements": [
+      ["Version", "1.0.0"],
+      ["Forge", "47.2.0 or newer, for 1.20.1"],
+      ["NeoForge", "21.1.23 or newer, for 1.21.1"],
+      ["Java", "17 for 1.20.1, 21 for 1.21.1"],
+      ["Install on", "The server and every client"]
+    ],
+    "credit": "Screenshots use Complementary Reimagined shaders. Builds, giant picks and characters are staged for the pictures and aren't part of the mod."
+  },
   "chunk-lock": {
     "intro": [
       "Chunk Lock is land protection for servers that don't want factions, economies, taxes or menus to go with it. Claim the chunk you're standing in, trust the people you build with, and get back to playing.",

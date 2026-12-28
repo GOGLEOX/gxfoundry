@@ -34,6 +34,44 @@
     }
   },
   {
+    "name": "Living Pick",
+    "slug": "living-pick",
+    "showcase": "assets/img/gallery/living-pick/card.webp",
+    "icon": "assets/img/mods/living-pick.webp",
+    "iconBackground": "#181818",
+    "status": "Beta",
+    "license": "MIT",
+    "tagline": "A pickaxe that grows from how you use it.",
+    "summary": "Grows crystal when you mine deep and teeth when you fight, and gets faster or stronger to match. Leave it unused for too long and it sulks.",
+    "loaders": [
+      "Forge",
+      "NeoForge"
+    ],
+    "minecraftVersions": [
+      "1.20.1",
+      "1.21.1"
+    ],
+    "categories": [
+      "Tools",
+      "Survival",
+      "Adventure"
+    ],
+    "features": [
+      "Crystal growth for faster mining",
+      "Teeth growth for more damage and self-repair",
+      "Heartbeat warning when monsters are close",
+      "Vein mining once it's fully grown",
+      "Per-world settings for growth, power and mood"
+    ],
+    "bestFor": "Mining, exploration, RPG modpacks, and anyone who gets attached to their tools.",
+    "links": {
+      "curseforge": "",
+      "github": "https://github.com/GOGLEOX/livingpick",
+      "modrinth": ""
+    },
+    "notice": "The CurseForge page isn't up yet, so there's no download here for now. The source is on GitHub."
+  },
+  {
     "name": "Chunk Lock",
     "slug": "chunk-lock",
     "showcase": "assets/img/gallery/chunk-lock/card.webp",
