@@ -1,0 +1,39 @@
+[
+  {
+    "name": "The Cartographer's Oath",
+    "slug": "cartographers-oath",
+    "showcase": "assets/img/gallery/cartographers-oath/card.webp",
+    "icon": "assets/img/packs/cartographers-oath.webp",
+    "iconBackground": "#181818",
+    "status": "Early release",
+    "license": "",
+    "tagline": "Exploration, RPG and building, with a story told through quests.",
+    "summary": "You play a surveyor sent to map an unfinished coast. The story runs through the quest book, but most of the pack is open to explore and build in at your own pace.",
+    "loaders": [
+      "Forge"
+    ],
+    "minecraftVersions": [
+      "1.20.1"
+    ],
+    "categories": [
+      "Exploration",
+      "RPG",
+      "Building"
+    ],
+    "features": [
+      "More than 130 mods",
+      "29 quest chapters with over 970 quests",
+      "A custom starting town with shops, NPCs and daily routines",
+      "Create, with trains and decoration add-ons",
+      "Terralith and Tectonic terrain",
+      "Custom items, music, textures and shader presets"
+    ],
+    "bestFor": "Long singleplayer worlds, explorers, builders, and anyone who likes having a quest book to follow.",
+    "links": {
+      "curseforge": "",
+      "github": "",
+      "modrinth": ""
+    },
+    "notice": "The CurseForge page isn't up yet, so there's no download here for now."
+  }
+]

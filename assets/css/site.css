@@ -387,6 +387,8 @@ figcaption strong { display: block; color: var(--white); font: 700 20px/28px var
 .facts tbody th { font-weight: 600; overflow-wrap: anywhere; }
 .facts td { color: var(--iron); overflow-wrap: anywhere; }
 
+.pack-mods { margin-top: 24px; }
+
 .showcase-end { margin-top: 40px; }
 
 .viewer {

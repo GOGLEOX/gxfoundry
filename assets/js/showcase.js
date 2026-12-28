@@ -1,23 +1,27 @@
-const slug = new URLSearchParams(location.search).get("mod") || "";
+const params = new URLSearchParams(location.search);
+const isPack = params.has("pack");
+const slug = params.get(isPack ? "pack" : "mod") || "";
+const listPage = isPack ? "modpacks.html" : "mods.html";
+const listName = isPack ? "mod packs" : "mods";
 
 // These pages open from the mod cards. Anyone arriving another way goes to the card first.
 if (cameFromCard()) {
-  Promise.all([loadData("mods"), loadData("showcase")])
-    .then(([mods, showcases]) => {
-      const mod = mods.find(item => item.slug === slug);
+  Promise.all([loadData("mods"), loadData("showcase"), isPack ? loadData("modpacks") : []])
+    .then(([mods, showcases, packs]) => {
+      const mod = (isPack ? packs : mods).find(item => item.slug === slug);
 
       if (!mod || !Object.hasOwn(showcases, slug)) {
-        location.replace("mods.html");
+        location.replace(listPage);
         return;
       }
 
-      renderShowcase(mod, showcases[slug]);
+      renderShowcase(mod, showcases[slug], mods);
     })
     .catch(() => {
       document.getElementById("loading").textContent = "This page didn't load. Try refreshing it.";
     });
 } else {
-  location.replace(`mods.html${slug ? `#${encodeURIComponent(slug)}` : ""}`);
+  location.replace(`${listPage}${slug ? `#${encodeURIComponent(slug)}` : ""}`);
 }
 
 function cameFromCard() {
@@ -26,7 +30,7 @@ function cameFromCard() {
 
   try {
     const from = new URL(document.referrer);
-    opened = from.origin === location.origin && /\/mods(\.html)?$/.test(from.pathname);
+    opened = from.origin === location.origin && /\/(mods|modpacks)(\.html)?$/.test(from.pathname);
   } catch {
     // No referrer
   }
@@ -39,7 +43,7 @@ function cameFromCard() {
   }
 }
 
-function renderShowcase(mod, showcase) {
+function renderShowcase(mod, showcase, mods) {
   const main = document.getElementById("main");
   const buttons = modLinks(mod, inDevelopment(mod) ? "Follow on GitHub" : `Get ${mod.name}`);
   const [cover, ...pictures] = showcase.pictures;
@@ -48,7 +52,7 @@ function renderShowcase(mod, showcase) {
 
   main.innerHTML = `
     <section class="wrap page-head showcase-head">
-      <a class="back" href="mods.html#${escapeHTML(slug)}">All mods</a>
+      <a class="back" href="${listPage}#${escapeHTML(slug)}">All ${listName}</a>
       <div class="showcase-title">
         <div class="showcase-logo" style="background: ${escapeHTML(mod.iconBackground)}">
           <img src="${escapeHTML(mod.icon)}" alt="" width="120" height="120">
@@ -60,7 +64,7 @@ function renderShowcase(mod, showcase) {
       </div>
       ${modBadges(mod)}
       ${mod.notice ? `<p class="notice">${escapeHTML(mod.notice)}</p>` : ""}
-      <div class="actions">${buttons}</div>
+      ${buttons ? `<div class="actions">${buttons}</div>` : ""}
     </section>
 
     <section class="wrap showcase-intro">
@@ -69,14 +73,14 @@ function renderShowcase(mod, showcase) {
     </section>
 
     <section class="wrap">
-      <h2>See it in game</h2>
+      <h2>${isPack ? "Places in the pack" : "See it in game"}</h2>
       <div class="gallery">${pictures.map((item, index) => picture(item, index + 1)).join("")}</div>
       <p class="meta gallery-credit">${escapeHTML(showcase.credit)}</p>
     </section>
 
     <section class="wrap showcase-details">
       <div>
-        <h2>How it works</h2>
+        <h2>${isPack ? "Getting started" : "How it works"}</h2>
         <ol>${listItems(showcase.steps)}</ol>
       </div>
       <div>
@@ -87,19 +91,36 @@ function renderShowcase(mod, showcase) {
 
     ${showcase.commands ? table("Commands", ["Command", "What it does"], showcase.commands) : ""}
     ${table(showcase.settingsTitle || "Main settings", showcase.settingsHead || ["Setting", "Default", "What it does"], showcase.settings)}
+    ${showcase.foundryMods ? foundryMods(mods.filter(item => showcase.foundryMods.includes(item.slug))) : ""}
 
     <section class="wrap">
       <h2>${inDevelopment(mod) ? "What it will need" : "What you need"}</h2>
       <dl class="targets">
         <div><dt>Minecraft</dt><dd>${escapeHTML(mod.minecraftVersions.join(", "))}</dd></div>
         ${showcase.requirements.map(([name, value]) => `<div><dt>${escapeHTML(name)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("")}
-        <div><dt>License</dt><dd>${escapeHTML(mod.license)}</dd></div>
+        ${mod.license ? `<div><dt>License</dt><dd>${escapeHTML(mod.license)}</dd></div>` : ""}
       </dl>
-      <div class="actions showcase-end">${buttons}<a class="btn secondary" href="mods.html#${escapeHTML(slug)}">Back to all mods</a></div>
+      <div class="actions showcase-end">${buttons}<a class="btn secondary" href="${listPage}#${escapeHTML(slug)}">Back to all ${listName}</a></div>
     </section>
   `;
 
   setUpViewer(showcase.pictures);
+}
+
+function foundryMods(mods) {
+  return `
+    <section class="wrap">
+      <h2>Foundry mods in this pack</h2>
+      <ul class="catalog-list pack-mods">
+        ${mods.map(mod => `
+          <li>
+            <div><a href="mods.html#${escapeHTML(mod.slug)}">${escapeHTML(mod.name)}</a></div>
+            <p>${escapeHTML(mod.tagline)}</p>
+          </li>
+        `).join("")}
+      </ul>
+    </section>
+  `;
 }
 
 function pictureFile(name, small) {

@@ -390,5 +390,182 @@
       ["Install on", "The server only"]
     ],
     "credit": "The buildings, item piles and mobs were set up for the pictures."
+  },
+  "cartographers-oath": {
+    "intro": [
+      "Earlier surveyors mapped this coast, and none of their maps match. Your job is to work out why. The story is told through quests, NPC dialogue, abandoned camps and journal pages.",
+      "There's a light horror element. Something follows you, and it shows up more often as you progress. It does no damage and there are no jump scares."
+    ],
+    "pictures": [
+      {
+        "file": "tidemark",
+        "title": "Tidemark",
+        "text": "The harbor town where every new world starts. It was built for this pack.",
+        "alt": "A harbor town of timber houses on a pier at sunset, with a red and white lighthouse behind it"
+      },
+      {
+        "file": "market-street",
+        "title": "Market Street",
+        "text": "Shops sell tools, food, maps and boats, and buy fish, coal and crops.",
+        "alt": "Townsfolk walking down a wooden market street with striped awnings and lanterns"
+      },
+      {
+        "file": "guild-hall",
+        "title": "The Guild Hall",
+        "text": "More than 20 named NPCs have their own dialogue. Seven can travel with you or settle at your base.",
+        "alt": "Three characters in dark hats around a long candlelit desk in a room full of bookshelves"
+      },
+      {
+        "file": "windmill-works",
+        "title": "Windmill Works",
+        "text": "Create is in, along with Steam 'n' Rails, Create Deco and Slice & Dice.",
+        "alt": "A stone windmill with white sails beside an open brick workshop on the beach"
+      },
+      {
+        "file": "black-sails",
+        "title": "Black Sails",
+        "text": "Explore the coast on foot or by water. Small Ships adds boats of your own.",
+        "alt": "A large wooden ship with red flags, backlit by the sun, with a town on the shore behind it"
+      },
+      {
+        "file": "blossom-coast",
+        "title": "Blossom Coast",
+        "text": "Terralith and Tectonic handle the terrain, and Serene Seasons changes it through the year.",
+        "alt": "Pink blossom trees covering a headland above a deep blue sea"
+      },
+      {
+        "file": "island-in-the-sky",
+        "title": "Island in the sky",
+        "text": "Bring a way up. And a way down.",
+        "alt": "A floating stone island with pink trees on top and water falling from its underside"
+      },
+      {
+        "file": "keep-kayra",
+        "title": "Keep Kayra",
+        "text": "Large structures come from When Dungeons Arise, YUNG's mods, Towns and Towers and others.",
+        "alt": "A tall gothic keep with a green roof and stained glass windows, lit from behind"
+      },
+      {
+        "file": "keep-kayra-library",
+        "title": "Inside the keep",
+        "text": "The same keep's library. It's worth going in.",
+        "alt": "A dark multi-story library with a fountain, a fireplace and a tall stained glass window"
+      },
+      {
+        "file": "coliseum",
+        "title": "The Coliseum",
+        "text": "Better Combat, Simply Swords, Iron's Spells and a skill tree cover the fighting.",
+        "alt": "The sandy floor and stone arches of an arena, seen from the upper seats"
+      },
+      {
+        "file": "shiraz-palace",
+        "title": "Shiraz Palace",
+        "text": "You won't miss it on the horizon.",
+        "alt": "A white desert palace with rows of orange, purple and teal domes"
+      },
+      {
+        "file": "frosted-prison",
+        "title": "Frosted Prison",
+        "text": "Pack something warm.",
+        "alt": "A grey stone fortress with tall towers half buried in snow"
+      },
+      {
+        "file": "lich-tower",
+        "title": "The Twilight Forest",
+        "text": "It has its own quests, and so do the Otherside, the Nether and the End.",
+        "alt": "A brick tower with stepped roofs above dark treetops at dusk"
+      },
+      {
+        "file": "burning-arena",
+        "title": "The Burning Arena",
+        "text": "Bosses come from L_Ender's Cataclysm and Mowzie's Mobs.",
+        "alt": "A huge red hall with tall pillars, glowing blue lights and scattered fires"
+      },
+      {
+        "file": "end-citadel",
+        "title": "End Citadel",
+        "text": "A long way from the harbor.",
+        "alt": "A purple citadel with arched walls among pale End hills"
+      }
+    ],
+    "steps": [
+      "Install the pack through the CurseForge app and give it 6 to 8 GB of memory.",
+      "Create a new world. The first load takes longer than usual. You start in Tidemark, where the inn has free beds for your first nights.",
+      "Follow the quests marked in gold for the main path. Everything else is optional. Quests pay Guild Marks, the currency used in town."
+    ],
+    "settingsTitle": "What's inside",
+    "settingsHead": [
+      "Area",
+      "Includes"
+    ],
+    "settings": [
+      [
+        "Terrain and travel",
+        "Terralith, Tectonic, Serene Seasons, Small Ships, Waystones, Nature's Compass and Explorer's Compass"
+      ],
+      [
+        "Maps",
+        "Map Atlases early on. JourneyMap unlocks late in the story"
+      ],
+      [
+        "Structures",
+        "When Dungeons Arise, YUNG's mods, Towns and Towers, Better Archeology"
+      ],
+      [
+        "Bosses and mobs",
+        "L_Ender's Cataclysm, Mowzie's Mobs, Alex's Mobs, Alex's Caves"
+      ],
+      [
+        "Combat and magic",
+        "Better Combat, Simply Swords, Iron's Spells, Artifacts and a skill tree"
+      ],
+      [
+        "Machines",
+        "Create, Steam 'n' Rails, Create Deco, Copycats+, Bells & Whistles, Slice & Dice"
+      ],
+      [
+        "Building",
+        "Macaw's mods, Quark, Supplementaries, Handcrafted, Architect's Palette"
+      ],
+      [
+        "Dimensions",
+        "The Twilight Forest, the Otherside, the Nether and the End, each with its own quests"
+      ]
+    ],
+    "foundryMods": [
+      "encumbrance",
+      "stacksmith",
+      "chunk-lock",
+      "nightshift",
+      "pocket-filter",
+      "autolatch"
+    ],
+    "notes": [
+      "This is an early release. Later chapters have had less testing than the opening ones.",
+      "Multiplayer hasn't been tested yet.",
+      "Low, Medium and High shader presets are included and off by default. Turn them on under Options, Video Settings, Shader Packs.",
+      "If you die, your items stay with your body until you collect them.",
+      "More than 100 duplicate items are merged across mods.",
+      "A handbook chapter covers the pack's mechanics, so you don't need a wiki to get started."
+    ],
+    "requirements": [
+      [
+        "Version",
+        "0.1.0"
+      ],
+      [
+        "Forge",
+        "47.4.32, for 1.20.1"
+      ],
+      [
+        "Java",
+        "17"
+      ],
+      [
+        "Memory",
+        "6 to 8 GB set aside for the game"
+      ]
+    ],
+    "credit": "These are renders made from the pack's worlds, not in-game screenshots. All included mods belong to their authors."
   }
 }
