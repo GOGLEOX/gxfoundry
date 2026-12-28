@@ -65,11 +65,10 @@
     ],
     "bestFor": "Mining, exploration, RPG modpacks, and anyone who gets attached to their tools.",
     "links": {
-      "curseforge": "",
+      "curseforge": "https://www.curseforge.com/minecraft/mc-mods/living-pick",
       "github": "https://github.com/GOGLEOX/livingpick",
       "modrinth": ""
-    },
-    "notice": "The CurseForge page isn't up yet, so there's no download here for now. The source is on GitHub."
+    }
   },
   {
     "name": "Chunk Lock",
