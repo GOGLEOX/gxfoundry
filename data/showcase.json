@@ -342,6 +342,125 @@
     ],
     "credit": "Screenshots use Complementary Reimagined shaders. Builds, giant torches, labels and outlines are staged for the pictures and aren't part of the mod."
   },
+  "handback": {
+    "intro": [
+      "You lend a friend your good pickaxe. They die in lava, or log off for three weeks with it. Handback fixes that.",
+      "It has your name on it while they use it, and whatever happens to them, it ends up back with you."
+    ],
+    "pictures": [
+      {
+        "file": "here-take-mine",
+        "title": "Here, take mine",
+        "text": "Look at a friend and press H. That's the whole thing.",
+        "alt": "Alex handing an enchanted diamond pickaxe to Steve on a grassy hill above a village"
+      },
+      {
+        "file": "with-your-name-on-it",
+        "title": "With your name on it",
+        "text": "Your name goes on the tooltip, so nobody can say they forgot whose it was.",
+        "alt": "An inventory with a diamond pickaxe called Old Faithful. Its tooltip says On loan from Alex"
+      },
+      {
+        "file": "it-always-comes-home",
+        "title": "It always comes home",
+        "text": "If your friend dies, logs off, drops it or nearly breaks it, it flies back to you. Okay, it doesn't really fly. It just shows up in your inventory.",
+        "alt": "A diamond pickaxe flying in an arc from a village back to Alex, who is reaching up for it"
+      },
+      {
+        "file": "finders-not-keepers",
+        "title": "Finders, not keepers",
+        "text": "If a friend dies with your pickaxe, you still get the pickaxe.",
+        "alt": "Alex holding her pickaxe next to a gravestone. It says: Here lies Steve. He borrowed my pickaxe. I got it back."
+      },
+      {
+        "file": "nice-try",
+        "title": "Nice try",
+        "text": "Loaned items can't go in chests. We thought of that, Steve.",
+        "alt": "Steve sneaking a pickaxe toward a chest at night while Alex watches from behind"
+      },
+      {
+        "file": "call-it-back-from-anywhere",
+        "title": "Call it back from anywhere",
+        "text": "Press H while you're not looking at anyone and you'll see everything you've lent out. One click and it's home.",
+        "alt": "The Lent Out screen, listing a pickaxe, bow, elytra, axe and shield with call back buttons"
+      }
+    ],
+    "steps": [
+      "Hold a tool, weapon or piece of armor, look at a friend and press H. It's theirs to use.",
+      "Want it back? Press H while looking at nobody, then click Call Back.",
+      "If you're the borrower, look at the owner and press H to give it back. Dropping it works too."
+    ],
+    "settingsTitle": "When it comes home by itself",
+    "settingsHead": [
+      "What happens",
+      "Where it goes"
+    ],
+    "settings": [
+      [
+        "Your friend dies",
+        "Back to you, not on the ground"
+      ],
+      [
+        "Your friend logs off",
+        "Back to you"
+      ],
+      [
+        "Your friend drops it",
+        "Back to you"
+      ],
+      [
+        "One durability left",
+        "Back to you before it can break"
+      ],
+      [
+        "Your inventory is full",
+        "It waits until you have a free slot"
+      ],
+      [
+        "You're offline",
+        "It waits until you log in"
+      ]
+    ],
+    "notes": [
+      "This one is still being tested, and it hasn't been tried with other mods like gravestones and backpacks yet.",
+      "If you log off first, your friend can keep using it until they log off.",
+      "A loaned item can't go into chests, crafting grids, anvils, bundles, item frames or armor stands, and it can't be lent on to someone else.",
+      "A loaned trident can't be thrown unless it has Riptide.",
+      "Anything with durability can be lent. Modpacks can change that with item tags, or with the config file on 1.12.2.",
+      "You can change the key in the controls menu."
+    ],
+    "requirements": [
+      [
+        "Version",
+        "1.0.0, not released yet"
+      ],
+      [
+        "NeoForge",
+        "21.1.23 or newer, for 1.21.1"
+      ],
+      [
+        "Forge 1.20.1",
+        "47.2.0 or newer"
+      ],
+      [
+        "Forge 1.19.2",
+        "43.2.0 or newer"
+      ],
+      [
+        "Forge 1.16.5",
+        "36.2.0 or newer"
+      ],
+      [
+        "Forge 1.12.2",
+        "14.23.5.2860"
+      ],
+      [
+        "Install on",
+        "The server and every client"
+      ]
+    ],
+    "credit": "Screenshots use Complementary Reimagined shaders. The characters and scenes are staged for the pictures, and the flying pickaxe and the gravestone aren't part of the mod."
+  },
   "server-medic": {
     "intro": [
       "Server Medic shows you how your server is doing and helps when it isn't doing well. Type /medic and you see TPS, tick time, memory, CPU and what is loaded.",

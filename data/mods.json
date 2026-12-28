@@ -284,6 +284,47 @@
     }
   },
   {
+    "name": "Handback",
+    "slug": "handback",
+    "showcase": "assets/img/gallery/handback/card.webp",
+    "icon": "assets/img/mods/handback.webp",
+    "iconBackground": "#181818",
+    "status": "In development",
+    "license": "MIT",
+    "tagline": "Lend your gear. Get it back.",
+    "summary": "Look at a friend, press a key, and they have your pickaxe. It comes home when you call it, and by itself if they die, log off, drop it or nearly break it.",
+    "loaders": [
+      "Forge",
+      "NeoForge"
+    ],
+    "minecraftVersions": [
+      "1.20.1",
+      "1.21.1",
+      "1.19.2",
+      "1.16.5",
+      "1.12.2"
+    ],
+    "categories": [
+      "Multiplayer",
+      "Tools",
+      "Inventory"
+    ],
+    "features": [
+      "Lend a tool, weapon or piece of armor with one key",
+      "Comes home if the borrower dies, logs off or drops it",
+      "Comes home with one durability left, so it can't be broken",
+      "A list of everything you've lent, with a call back button for each",
+      "Borrowers can't put it in chests or lend it on"
+    ],
+    "bestFor": "Friends' servers, co-op worlds, and anyone who never got their pickaxe back.",
+    "links": {
+      "curseforge": "",
+      "github": "",
+      "modrinth": ""
+    },
+    "notice": "Still being tested. There's no release to download yet, and features may change."
+  },
+  {
     "name": "Server Medic",
     "slug": "server-medic",
     "showcase": "assets/img/gallery/server-medic/card.webp",
