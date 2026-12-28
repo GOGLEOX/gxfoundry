@@ -286,7 +286,7 @@
     "name": "Handback",
     "slug": "handback",
     "showcase": "assets/img/gallery/handback/card.webp",
-    "icon": "assets/img/mods/handback.webp",
+    "icon": "assets/img/mods/handback.webp?v=2",
     "iconBackground": "#181818",
     "status": "In development",
     "license": "MIT",
