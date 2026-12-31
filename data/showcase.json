@@ -91,7 +91,7 @@
     ],
     "pictures": [
       { "file": "claim-outline", "title": "See your land", "text": "/chunklock show draws one outline around all your connected chunks.", "alt": "Bright blue vertical lines marking the edge of a claimed homestead" },
-      { "file": "journeymap-full-map", "title": "Claims on JourneyMap", "text": "Your chunks are green, other players' are red, with owner names. Shows the claims around you. JourneyMap is optional.", "alt": "JourneyMap's full map with green and red claimed chunks labelled with their owners" },
+      { "file": "journeymap-full-map", "title": "Claims on JourneyMap", "text": "Your chunks are green, other players' are red, with owner names. Shows claims up to 8 chunks away. JourneyMap is optional.", "alt": "JourneyMap's full map with green and red claimed chunks labelled with their owners" },
       { "file": "journeymap-minimap", "title": "Know where you stand", "text": "Walk into a claim and the owner's name pops up. The minimap shows it too.", "alt": "A player walking into a claim, with the owner's name above the hotbar and claims on the minimap" },
       { "file": "claim-with-a-map", "title": "Claim with a map", "text": "Sneak and right-click with an empty map. That's the whole setup.", "alt": "A player holding an empty map in a freshly claimed chunk, with the message Chunk claimed" },
       { "file": "explosion-protection", "title": "TNT stops at the border", "text": "Same house, same TNT. Only the right one was claimed.", "alt": "A crater with the remains of a house on the left, and an untouched house inside a claim on the right" },
@@ -122,15 +122,16 @@
       ["claim_tool_max_uses", "5", "Uses before the claim item wears out"],
       ["allow_claiming_in_nether", "false", "Claims in the Nether. The End has its own setting"],
       ["protect_against_tnt", "true", "Creepers, withers and other explosions have their own settings"],
-      ["show_other_player_claims", "true", "Other players' claims on JourneyMap"]
+      ["show_other_player_claims", "true", "Other players' claims on JourneyMap"],
+      ["claim_map_radius", "8", "How far away claims show on JourneyMap, in chunks, from 1 to 32"]
     ],
     "notes": [
-      "JourneyMap shows the claims right around you, not every claim on the server.",
+      "JourneyMap shows claims up to 8 chunks away, not every claim on the server. Lower claim_map_radius to keep distant bases private.",
       "Out of the box, claiming only works in the Overworld.",
-      "Claims and config files from 1.0.0 carry over to 1.0.1."
+      "Claims and config files from older versions carry over to 1.1.0."
     ],
     "requirements": [
-      ["Version", "1.0.1"],
+      ["Version", "1.1.0"],
       ["Forge", "47.4.20 or newer, for 1.20.1"],
       ["Java", "17"],
       ["Optional", "JourneyMap 5.10.3 or newer, or 6"]
