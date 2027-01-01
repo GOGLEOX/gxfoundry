@@ -39,6 +39,7 @@ Mods are in active development for Forge 1.20.1 and NeoForge 1.21.1 (essential),
 ├─ mods.html
 ├─ modpacks.html
 ├─ showcase.html
+├─ tools.html
 ├─ roadmap.html
 ├─ versions.html
 ├─ 404.html
@@ -47,14 +48,18 @@ Mods are in active development for Forge 1.20.1 and NeoForge 1.21.1 (essential),
 │  ├─ css/
 │  ├─ js/
 │  ├─ img/
+│  ├─ wasm/
 │  └─ icons/
 │
 ├─ data/
 │  ├─ modpacks.json
 │  ├─ mods.json
 │  ├─ roadmap.json
+│  ├─ seeds.json
 │  ├─ showcase.json
 │  └─ versions.json
+│
+├─ tools-src/
 │
 └─ docs/
 ```
@@ -76,8 +81,13 @@ This allows the catalog, roadmap, and version outlook systems to remain maintain
 - Mod Catalog
 - Mod Packs
 - Showcases, opened from the mod and mod pack cards
+- Tools, with the seed map
 - Roadmap
 - Version Outlook
+
+## Seed Map
+
+The seed map on `tools.html` runs [cubiomes](https://github.com/xpple/cubiomes) (MIT) in the browser. `tools-src/seed-map/build.sh` rebuilds `assets/wasm/seedmap.wasm` after a change to `seedmap.c` or a newer cubiomes commit. The picked seeds are in `data/seeds.json`.
 
 ## Internal Documentation
 

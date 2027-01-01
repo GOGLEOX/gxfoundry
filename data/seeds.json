@@ -1,0 +1,82 @@
+[
+  {
+    "seed": "3749395781814268052",
+    "name": "Painted Peninsula",
+    "text": "Savanna surrounded by sea, with a cherry mountain on one side and badlands cliffs on the other.",
+    "image": "assets/img/seeds/painted-peninsula.webp",
+    "label": "1.20 to 1.21.1",
+    "versions": ["1.21.1", "1.20.1", "1.20.2"]
+  },
+  {
+    "seed": "-5107009097389134116",
+    "name": "Blossom Range",
+    "text": "Cherry groves and snowy peaks around spawn, with a village 340 blocks north.",
+    "image": "assets/img/seeds/blossom-range.webp",
+    "label": "1.20 to 26.4",
+    "versions": ["1.21.1", "1.20.1", "1.20.2", "1.21.2", "1.21.4", "1.21.5", "1.21.6", "1.21.9", "1.21.11", "26.1", "26.2", "26.3", "26.4"]
+  },
+  {
+    "seed": "4883809116151825012",
+    "name": "Coral Bay",
+    "text": "Desert islands in a wide warm ocean, with badlands along the shore.",
+    "image": "assets/img/seeds/coral-bay.webp",
+    "label": "1.20 to 26.4",
+    "versions": ["1.21.1", "1.20.1", "1.20.2", "1.21.2", "1.21.4", "1.21.5", "1.21.6", "1.21.9", "1.21.11", "26.1", "26.2", "26.3", "26.4"]
+  },
+  {
+    "seed": "3946875960416164384",
+    "name": "Pale Hollow",
+    "text": "Start inside a pale garden. An ancient city is 320 blocks away and a mansion is 720.",
+    "image": "assets/img/seeds/pale-hollow.webp",
+    "label": "1.21.5 to 26.4",
+    "versions": ["26.4", "26.3", "26.2", "26.1", "1.21.11", "1.21.9", "1.21.6", "1.21.5"]
+  },
+  {
+    "seed": "6166016990429508743",
+    "name": "Autumn Lake",
+    "text": "Dappled forest in fall colors beside water and snowy slopes. A village is 200 blocks away.",
+    "image": "assets/img/seeds/autumn-lake.webp",
+    "label": "26.3 to 26.4",
+    "versions": ["26.4", "26.3"]
+  },
+  {
+    "seed": "-6766814564298262130",
+    "name": "Frozen Coast",
+    "text": "Snowy mountains that meet a cold sea, with a taiga village 160 blocks west.",
+    "image": "assets/img/seeds/frozen-coast.webp",
+    "label": "1.20 to 26.4",
+    "versions": ["1.21.1", "1.20.1", "1.20.2", "1.21.2", "1.21.4", "1.21.5", "1.21.6", "1.21.9", "1.21.11", "26.1", "26.2", "26.3", "26.4"]
+  },
+  {
+    "seed": "8243356884178641841",
+    "name": "Red Canyon",
+    "text": "Start in eroded badlands between a warm sea and jungle, near a desert village.",
+    "image": "assets/img/seeds/red-canyon.webp",
+    "label": "1.20 to 26.4",
+    "versions": ["1.21.1", "1.20.1", "1.20.2", "1.21.2", "1.21.4", "1.21.5", "1.21.6", "1.21.9", "1.21.11", "26.1", "26.2", "26.3", "26.4"]
+  },
+  {
+    "seed": "7755826940545915866",
+    "name": "Bamboo Coast",
+    "text": "Jungle and bamboo along the sea, with a jungle temple 310 blocks from spawn.",
+    "image": "assets/img/seeds/bamboo-coast.webp",
+    "label": "1.20 to 1.21.1",
+    "versions": ["1.21.1", "1.20.1", "1.20.2"]
+  },
+  {
+    "seed": "-747000720363346518",
+    "name": "Ice Spike Field",
+    "text": "Ice spikes all around spawn, with a pillager outpost standing among them.",
+    "image": "assets/img/seeds/ice-spike-field.webp",
+    "label": "1.20 to 26.4",
+    "versions": ["1.21.1", "1.20.1", "1.20.2", "1.21.2", "1.21.4", "1.21.5", "1.21.6", "1.21.9", "1.21.11", "26.1", "26.2", "26.3", "26.4"]
+  },
+  {
+    "seed": "8095035065691275459",
+    "name": "Mushroom Strait",
+    "text": "Mushroom islands across the water from spawn, and an ocean monument on the way.",
+    "image": "assets/img/seeds/mushroom-strait.webp",
+    "label": "1.20 to 1.21.1",
+    "versions": ["1.21.1", "1.20.1", "1.20.2"]
+  }
+]
