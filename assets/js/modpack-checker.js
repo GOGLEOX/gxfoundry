@@ -256,7 +256,7 @@ $("check-link").addEventListener("submit", async event => {
   busy("Looking the pack up on Modrinth");
   try {
     const list = await getJson(`${API}/project/${encodeURIComponent(match[1])}/version`);
-    const pick = match[2] ? list.find(item => item.id === decodeURIComponent(match[2]) || item.version_number === decodeURIComponent(match[2])) : list[0];
+    const pick = match[2] ? list.find(item => item.id === decodeURIComponent(match[2]) || item.version_number === decodeURIComponent(match[2])) : list.find(item => item.version_type === "release") || list[0];
     const file = pick?.files.find(item => item.primary && /\.mrpack$/i.test(item.filename)) || pick?.files.find(item => /\.mrpack$/i.test(item.filename));
     if (!file) throw new Error("That page isn't a modpack, or it has no files yet.");
     busy(`Downloading ${pick.name}`);
