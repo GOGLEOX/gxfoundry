@@ -3,20 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Seed Map and Tools | GOGLEOX Foundry</title>
-  <meta name="description" content="Free Minecraft seed map. Enter a Java seed and pick a version to see biomes, villages, structures, and the best ore spots.">
+  <title>Tools | GOGLEOX Foundry</title>
+  <meta name="description" content="Free browser tools for Minecraft by GOGLEOX Foundry, including a seed map with structures and ores.">
   <meta name="theme-color" content="#121212">
 
-  <meta property="og:title" content="GOGLEOX Foundry seed map">
-  <meta property="og:description" content="See the biomes, villages, structures, and ores in any Minecraft Java seed.">
+  <meta property="og:title" content="GOGLEOX Foundry tools">
+  <meta property="og:description" content="Free browser tools for Minecraft players.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://gogleox.github.io/gxfoundry/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
+  <script>
+    // Seed map links shared before it moved to its own page
+    if (new URLSearchParams(location.search).has("seed")) location.replace("seed-map.html" + location.search);
+  </script>
+
   <link rel="icon" href="assets/img/favicon.png?v=2">
   <link rel="preload" href="assets/fonts/quantico-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=5">
-  <link rel="stylesheet" href="assets/css/tools.css?v=1">
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,114 +42,13 @@
   <main id="main">
     <section class="wrap page-head">
       <h1>Tools</h1>
-      <p class="lead">Free browser tools for planning your next world.</p>
+      <p class="lead">Free Minecraft tools that run right in your browser.</p>
     </section>
 
-    <section class="wrap seed-tool" aria-labelledby="seed-heading">
-      <h2 id="seed-heading">Seed map</h2>
-      <p class="seed-intro">Enter a Java Edition seed to see its biomes, villages, structures, and ores before you load the world.</p>
-
-      <form class="seed-form" id="seed-form">
-        <label class="grow">Seed<input id="seed-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="Number or text"></label>
-        <label>Minecraft version<select id="seed-version"></select></label>
-        <div class="actions">
-          <button class="btn" type="submit">Map this seed</button>
-          <button class="btn secondary" type="button" id="seed-random">Random seed</button>
-        </div>
-      </form>
-
-      <noscript><p class="seed-intro">The seed map needs JavaScript.</p></noscript>
-
-      <h3 class="seed-sub" id="picks-heading">Seeds worth visiting</h3>
-      <ul class="seed-picks" id="seed-picks" aria-labelledby="picks-heading" tabindex="0"></ul>
-
-      <div class="seed-start">
-        <h3 id="seed-title">Loading the map...</h3>
-        <p id="seed-summary" aria-live="polite"></p>
-        <p class="notice" id="seed-error" hidden></p>
-        <div class="actions">
-          <button type="button" class="link" id="seed-share" data-copy="">Copy link to this map</button>
-          <button type="button" class="link" id="seed-number" data-copy="">Copy seed</button>
-        </div>
-      </div>
-
-      <div class="seed-board">
-        <div class="seed-view">
-          <div class="seed-bar">
-            <div class="seed-tabs" role="group" aria-label="Dimension" id="seed-dims">
-              <button type="button" data-dim="0" aria-pressed="true">Overworld</button>
-              <button type="button" data-dim="-1" aria-pressed="false">Nether</button>
-              <button type="button" data-dim="1" aria-pressed="false">End</button>
-            </div>
-            <label class="seed-level" id="seed-level-label">Biomes at<select id="seed-level">
-              <option value="320">Surface</option>
-              <option value="0">Caves, Y 0</option>
-              <option value="-51">Deep, Y -51</option>
-            </select></label>
-          </div>
-          <div class="seed-canvas" id="seed-canvas-box">
-            <canvas id="seed-canvas" tabindex="0" role="application" aria-label="Seed map. Drag or use the arrow keys to move, plus and minus to zoom, Enter to inspect the center."></canvas>
-            <div class="seed-zoom">
-              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-              <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
-              <button type="button" id="zoom-home" aria-label="Back to spawn"><canvas width="11" height="11" data-icon="spawn"></canvas></button>
-            </div>
-            <div class="seed-pop" id="seed-pop" hidden></div>
-          </div>
-          <p class="seed-read" id="seed-read"></p>
-        </div>
-
-        <div class="seed-places">
-          <h3>Closest to spawn</h3>
-          <p class="meta">Select a place to fly to it. Uncheck it to hide that type.</p>
-          <ul id="seed-places"></ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap seed-under" id="seed-under" aria-labelledby="under-heading">
-      <div class="section-head">
-        <div>
-          <h2 id="under-heading">What's underground</h2>
-          <p id="under-place" class="seed-intro"></p>
-        </div>
-        <div class="actions">
-          <button class="btn secondary" type="button" id="survey-center">Check the map center</button>
-          <button class="btn secondary" type="button" id="survey-spawn">Check spawn</button>
-        </div>
-      </div>
-      <div class="ore-tabs" role="group" aria-label="Ore" id="ore-tabs"></div>
-      <div class="ore-board">
-        <canvas id="ore-canvas" role="img" aria-label="Side view of the ground with ores"></canvas>
-        <div class="ore-facts" id="ore-facts" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section class="wrap faq">
-      <h2>About the results</h2>
-      <div>
-        <details>
-          <summary>How accurate is the map?</summary>
-          <p>It runs the same generation rules the game uses, for the version you pick. Biomes and structure positions are very close to exact. Spawn and surface heights are estimates. A few structures, such as desert pyramids and mansions, can still fail to appear on uneven ground.</p>
-        </details>
-        <details>
-          <summary>Are the ore spots exact?</summary>
-          <p>They are where the game tries to place each vein. Carved caves, ravines, water, and dirt or gravel patches can remove some blocks, so expect slightly less than shown. Exact ore spots need 1.13 or newer. For 1.12 and older you get the heights to mine at.</p>
-        </details>
-        <details>
-          <summary>Does it work for Bedrock?</summary>
-          <p>Only partly. From 1.18 on, Bedrock biomes mostly match Java for the same seed, but structures and ores are placed differently. Use this tool for Java worlds.</p>
-        </details>
-        <details>
-          <summary>Will it match a modded world?</summary>
-          <p>Yes, if the mods leave world generation alone. Mods that add biomes, structures, or ores will change the result.</p>
-        </details>
-        <details>
-          <summary>Is my seed sent anywhere?</summary>
-          <p>No. Everything is worked out in your browser. The seed is added to this page's address so you can share the link.</p>
-        </details>
-        <p>World generation by <a href="https://github.com/xpple/cubiomes">cubiomes</a>, used under the <a href="assets/wasm/LICENSE-cubiomes.txt">MIT License</a>.</p>
-      </div>
+    <section class="wrap catalog">
+      <p class="count" id="result-count" aria-live="polite">Loading tools...</p>
+      <div class="mod-grid" id="tool-grid"></div>
+      <noscript><p>This list needs JavaScript.</p></noscript>
     </section>
   </main>
 
@@ -159,8 +62,8 @@
     </div>
   </footer>
 
+  <script src="assets/js/nav.js?v=1"></script>
   <script src="assets/js/site.js?v=4"></script>
-  <script src="assets/js/seed-data.js?v=1"></script>
-  <script src="assets/js/seed-map.js?v=1"></script>
+  <script src="assets/js/tools.js?v=1"></script>
 </body>
 </html>

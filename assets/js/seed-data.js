@@ -1,4 +1,4 @@
-// Versions, biomes, structures, and ores for the seed map on tools.html.
+// Versions, biomes, structures, and ores for the seed map on seed-map.html.
 
 // "engine" is the position in the VERSIONS list in tools-src/seed-map/seedmap.c.
 const SEED_VERSIONS = [

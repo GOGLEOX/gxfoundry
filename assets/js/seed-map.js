@@ -1,4 +1,4 @@
-// Seed map on tools.html. seed-worker.js does the world generation.
+// Seed map on seed-map.html. seed-worker.js does the world generation.
 
 const $ = id => document.getElementById(id);
 const canvas = $("seed-canvas");
