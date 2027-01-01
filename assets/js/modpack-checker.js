@@ -58,6 +58,7 @@ let worker;
 
 const SETTING_FILES = /^(minecraftinstance|manifest|modrinth\.index|mmc-pack)\.json$/i;
 const PACK_PARTS = /\.(jar|zip|mrpack|litemod)(\.disabled|\.old|\.bak)?$/i;
+const SERVER_JAR = /\/(neo)?forge-[\d.]+[^/]*\.jar$|\/fabric-server-mc[^/]*\.jar$/; // names the loader
 const GAME_FOLDERS = ["minecraft", ".minecraft", "overrides", "client-overrides", "server-overrides"];
 
 // Only the settings files and the mods folder are read, never saves or screenshots
@@ -76,7 +77,7 @@ const openFolder = (path, name) => path.split("/").includes("mods") || name === 
 // Once there is a mods folder, loose archives next to it are not part of the pack
 function tidyFolder(files) {
   const hasMods = files.some(item => /(^|\/)mods\//.test(item.path));
-  return hasMods ? files.filter(item => /(^|\/)mods\//.test(item.path) || SETTING_FILES.test(item.path.split("/").at(-1))) : files;
+  return hasMods ? files.filter(item => /(^|\/)mods\//.test(item.path) || SETTING_FILES.test(item.path.split("/").at(-1)) || SERVER_JAR.test(item.path)) : files;
 }
 
 async function walkHandle(folder, path = folder.name, files = []) {
@@ -141,7 +142,7 @@ function ask(target, message, progress) {
   });
 }
 
-const newWorker = () => new Worker("assets/js/checker-read.js?v=1");
+const newWorker = () => new Worker("assets/js/checker-read.js?v=2");
 
 function busy(text, done = 0, total = 1) {
   $("check-busy").hidden = !text;
@@ -150,9 +151,9 @@ function busy(text, done = 0, total = 1) {
   $("busy-bar").value = done;
 }
 
-function note(title, text, buttons = "") {
+function note(title, text, buttons = "", more = "") {
   $("check-note").hidden = !title;
-  $("check-note").innerHTML = title ? `<h3>${escapeHTML(title)}</h3><p>${escapeHTML(text)}</p>${buttons ? `<div class="actions">${buttons}</div>` : ""}` : "";
+  $("check-note").innerHTML = title ? `<h3>${escapeHTML(title)}</h3><p>${escapeHTML(text)}</p>${more}${buttons ? `<div class="actions">${buttons}</div>` : ""}` : "";
   if (title) $("check-note").scrollIntoView({ block: "nearest" });
 }
 
@@ -187,7 +188,7 @@ async function start(load, { extra = [], keep = false } = {}) {
     }
     if (details.packed && details.listed > here) {
       $("check-results").hidden = true;
-      note("This is a CurseForge export", `It lists ${plural(details.listed, "mod")} by number but doesn't contain the files, and CurseForge doesn't let websites fetch them. Import it in the CurseForge app, then choose the folder the app made.`);
+      showExport(pack);
       return;
     }
     if (!here) throw new Error("There are no mods in there. Choose the mods folder, or the pack folder that holds it.");
@@ -205,6 +206,47 @@ async function start(load, { extra = [], keep = false } = {}) {
     busy("");
     note("That didn't work", error.message);
   }
+}
+
+// What a CurseForge export can tell without the mod files
+
+const CURSE_STEPS = link => `
+  <h4>To check everything, use the app's folder</h4>
+  <ol class="steps">
+    <li>${link ? "Install the pack in the CurseForge app." : "In the CurseForge app, press Create Custom Profile, then import, and choose this file."}</li>
+    <li>Let it finish downloading, then click the three dots near the Play button and choose <strong>Open Folder</strong>.</li>
+    <li>Drag that folder onto this page.</li>
+  </ol>
+  <h4>Without the app, use the server pack</h4>
+  <ol class="steps">
+    <li>Open the pack's <strong>Files</strong> page on CurseForge and select the version you play.</li>
+    <li>Look for a server pack under additional files, and download it. Not every pack has one.</li>
+    <li>Drop that .zip here. It holds the real mod files, but usually leaves out client-only mods.</li>
+  </ol>`;
+
+function showExport({ jars, details }) {
+  const addons = (details.addons || []).filter(item => item.mod);
+  const guess = guessSetup({ jars, details });
+  const bySlug = new Map(Object.entries(KNOWN_MODS).filter(([, mod]) => mod.curse).map(([id, mod]) => [mod.curse, id]));
+  const ids = new Map(addons.map(item => [bySlug.get(item.slug) || item.slug.replaceAll("-", ""), item]));
+  const found = [];
+  if (details.repeats) found.push([`${plural(details.repeats, "project is", "projects are")} listed more than once`, "Two files of the same mod usually mean an old version was left in. Remove the older one in the app."]);
+  for (const rule of KNOWN_CLASHES) {
+    const pick = list => list.map(id => ids.get(id)).filter(Boolean);
+    const [left, right] = [pick(rule.a), pick(rule.b)];
+    if (left.length && right.length) found.push([rule.title, `${[...left, ...right].map(item => item.name).join(", ")}. ${rule.steps[0]}`]);
+  }
+  const items = [...addons].sort((a, b) => a.name.localeCompare(b.name));
+  note(details.name ? `${details.name}: a first look` : "A first look at this export", `This is a CurseForge export for ${LOADERS[guess.loader]}${details.loaderVersion ? ` ${details.loaderVersion}` : ""} and Minecraft ${guess.mc}. It lists ${plural(details.listed, "project")} but leaves the files out, so missing mods and wrong versions can't be checked yet.`, "", `
+    <h4>${found.length ? "Found so far" : "Nothing wrong in the list itself"}</h4>
+    ${found.length ? `<ul>${found.map(([title, text]) => `<li><strong>${escapeHTML(title)}.</strong> ${escapeHTML(text)}</li>`).join("")}</ul>` : `<p>No project is listed twice${items.length ? ", and no well-known conflicts" : ""}.</p>`}
+    ${items.length ? `<details><summary>${plural(items.length, "mod")} in the list</summary><ul class="export-list">${items.map(item => `<li>${item.url ? `<a href="${escapeHTML(item.url)}">${escapeHTML(item.name)}</a>` : escapeHTML(item.name)}</li>`).join("")}</ul></details>` : ""}
+    ${CURSE_STEPS(false)}`);
+}
+
+function showCurseLink(slug) {
+  $("check-results").hidden = true;
+  note("CurseForge packs take one extra step", "CurseForge only hands mod files to apps with a private key, so a website can't fetch them from a link. Either way below works.", `<a class="btn" href="https://www.curseforge.com/minecraft/modpacks/${encodeURIComponent(slug)}/files" target="_blank" rel="noopener">Open the pack's files</a>`, CURSE_STEPS(true));
 }
 
 async function getMods(load, list) {
@@ -249,8 +291,14 @@ async function getJson(url, body) {
 $("check-link").addEventListener("submit", async event => {
   event.preventDefault();
   const text = $("link-input").value.trim();
+  const curse = text.match(/^(?:https?:\/\/)?(?:www\.)?curseforge\.com\/minecraft\/modpacks\/([\w-]+)/i);
+  if (curse) {
+    ++state.version;
+    busy("");
+    return showCurseLink(curse[1]);
+  }
   const match = text.match(/^(?:https?:\/\/)?(?:www\.)?modrinth\.com\/(?:modpack|project)\/([\w!@$()`.+,"\-']+)(?:\/version\/([^/?#\s]+))?/i) || text.match(/^([\w.-]{3,64})$/);
-  if (!match) return note("That isn't a Modrinth modpack link", "Open the pack on modrinth.com and copy its address. It looks like modrinth.com/modpack/name.");
+  if (!match) return note("That isn't a modpack link", "Open the pack on modrinth.com or curseforge.com and copy its address. It looks like modrinth.com/modpack/name or curseforge.com/minecraft/modpacks/name.");
   const version = ++state.version;
   note("");
   busy("Looking the pack up on Modrinth");

@@ -561,6 +561,37 @@ function sortFiles(files) {
   return { mods, skipped };
 }
 
+// The mod list in a CurseForge export: one link for each project, named "Mod (by author)"
+function readModList(html) {
+  const plain = text => text.replace(/<[^>]*>/g, "").replace(/&#(\d+);/g, (all, code) => String.fromCodePoint(Math.min(Number(code), 0x10FFFF))).replace(/&#x([\da-f]+);/gi, (all, code) => String.fromCodePoint(Math.min(parseInt(code, 16), 0x10FFFF)))
+    .replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&apos;", "'").replaceAll("&amp;", "&").trim();
+  return [...html.matchAll(/<li>\s*<a[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)].map(([, url, name]) => {
+    const link = plain(url);
+    const good = /^https:\/\/(www\.)?curseforge\.com\//i.test(link);
+    return { name: plain(name).replace(/\s*\(by [^()]*\)$/, ""), url: good ? link : "", slug: good ? link.match(/\/mc-mods\/([^/?#]+)/)?.[1] || "" : "", mod: !good || link.includes("/mc-mods/") };
+  }).filter(item => item.name);
+}
+
+// Server packs and server folders name the loader in an installer or in the libraries folder
+function loaderFromNames(names, details) {
+  if (details.loader && details.mc) return;
+  for (const name of names) {
+    const forge = name.match(/(?:^|\/)forge-(1\.\d+(?:\.\d+)?|\d{2}\.\d+(?:\.\d+)?)-(\d+(?:\.\d+)+)[^/]*\.jar$/) || name.match(/libraries\/net\/minecraftforge\/forge\/([\d.]+)-([\d.]+)\//);
+    const neo = name.match(/(?:^|\/)neoforge-(\d+(?:\.\d+)+)[^/]*\.jar$/) || name.match(/libraries\/net\/neoforged\/neoforge\/(\d+(?:\.\d+)+)[^/]*\//);
+    const fabric = name.match(/(?:^|\/)fabric-server-mc\.([\d.]+)-loader\.([\d.]+)-/);
+    if (/(^|\/)mods\//.test(name) || !(forge || neo || fabric)) continue;
+    details.from ||= "the server files";
+    if (forge) [details.loader, details.mc, details.loaderVersion] = ["forge", forge[1], forge[2]];
+    else if (fabric) [details.loader, details.mc, details.loaderVersion] = ["fabric", fabric[1], fabric[2]];
+    else {
+      const [big, small, patch] = neo[1].split(".");
+      const mc = Number(big) >= 26 ? `${big}.${small}${Number(patch) ? `.${patch}` : ""}` : `1.${big}${small === "0" ? "" : `.${small}`}`;
+      [details.loader, details.mc, details.loaderVersion] = ["neoforge", mc, neo[1]];
+    }
+    return;
+  }
+}
+
 async function packDetails(files, details) {
   const find = name => files.filter(item => item.path.split("/").at(-1) === name).sort((a, b) => a.path.length - b.path.length)[0];
   const json = async name => {
@@ -594,6 +625,10 @@ async function packDetails(files, details) {
     details.mc ||= manifest.minecraft.version;
     if (loader && !details.loader) [details.loader, details.loaderVersion] = [loader.loader, loader.version];
     details.listed = (manifest.files || []).length;
+    const ids = (manifest.files || []).map(item => item.projectID);
+    details.repeats = ids.length - new Set(ids).size;
+    const page = find("modlist.html");
+    if (page) details.addons = readModList(await page.file.text());
   }
 
   const modrinth = await json("modrinth.index.json");
@@ -623,6 +658,7 @@ const kept = new Map(); // path to file, for the online check
 
 async function readPack(files, progress) {
   const details = {};
+  const seen = files.map(item => item.path);
   let all = files;
 
   // One pack file instead of a folder: a CurseForge export, a Modrinth pack, or a zipped mods folder
@@ -633,7 +669,8 @@ async function readPack(files, progress) {
     const names = zip.names();
     if (!names.some(name => MOD_FILE.test(name) || /(^|\/)(manifest\.json|modrinth\.index\.json)$/.test(name))) continue;
     all = all.filter(other => other !== item);
-    const wanted = names.filter(name => MOD_FILE.test(name) || /(^|\/)(manifest\.json|modrinth\.index\.json|minecraftinstance\.json|mmc-pack\.json)$/.test(name));
+    seen.push(...names);
+    const wanted = names.filter(name => MOD_FILE.test(name) || /(^|\/)(manifest\.json|modrinth\.index\.json|minecraftinstance\.json|mmc-pack\.json|modlist\.html)$/.test(name));
     for (const [i, name] of wanted.entries()) {
       progress(i, wanted.length, `Unpacking ${name.split("/").at(-1)}`);
       const bytes = await zip.read(name);
@@ -643,6 +680,7 @@ async function readPack(files, progress) {
   }
 
   await packDetails(all, details);
+  loaderFromNames(seen, details);
   const { mods, skipped } = sortFiles(all);
   kept.clear();
   const jars = new Array(mods.length);

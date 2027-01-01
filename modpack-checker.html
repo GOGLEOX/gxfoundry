@@ -17,7 +17,7 @@
   <link rel="preload" href="assets/fonts/quantico-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=6">
   <link rel="stylesheet" href="assets/css/tools.css?v=3">
-  <link rel="stylesheet" href="assets/css/checker.css?v=1">
+  <link rel="stylesheet" href="assets/css/checker.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
       <div class="check-drop" id="check-drop">
         <div>
           <h2>Drop your mods folder here</h2>
-          <p>A whole pack folder, a set of mod files, a .zip, or a .mrpack works too. Your files stay on this device.</p>
+          <p>A whole pack folder, a CurseForge server pack, a .zip, or a .mrpack works too. Your files stay on this device.</p>
         </div>
         <div class="actions">
           <button type="button" class="btn" id="pick-folder">Choose a folder</button>
@@ -57,8 +57,8 @@
         <input type="file" id="files-input" accept=".jar,.zip,.mrpack,.disabled" multiple hidden>
       </div>
       <form class="check-link" id="check-link">
-        <label for="link-input">Or check a pack from Modrinth</label>
-        <input id="link-input" type="text" placeholder="modrinth.com/modpack/..." autocomplete="off" spellcheck="false">
+        <label for="link-input">Or start from a Modrinth or CurseForge link</label>
+        <input id="link-input" type="text" placeholder="Paste a modpack link" autocomplete="off" spellcheck="false">
         <button class="btn secondary">Look it up</button>
       </form>
 
@@ -193,8 +193,8 @@
           <p>Java Edition packs for Forge, NeoForge, Fabric, and Quilt, including old Forge packs such as 1.7.10 and 1.12.2. Bedrock add-ons aren't supported.</p>
         </details>
         <details>
-          <summary>Why can't it check a CurseForge export?</summary>
-          <p>An export lists most mods by number and leaves the files out. Import it in the CurseForge app, then choose the folder the app made.</p>
+          <summary>How do CurseForge packs work?</summary>
+          <p>A pack folder from the CurseForge app gets the full check, and so does a server pack .zip. An export from the app lists its mods but leaves the files out, so it gets a first look only. CurseForge doesn't let websites download mods, which is why a CurseForge link gives you steps instead.</p>
         </details>
         <details>
           <summary>Can I use it on a phone?</summary>
@@ -218,6 +218,6 @@
   <script src="assets/js/site.js?v=4"></script>
   <script src="assets/js/checker-known.js?v=1"></script>
   <script src="assets/js/checker-rules.js?v=2"></script>
-  <script src="assets/js/modpack-checker.js?v=2"></script>
+  <script src="assets/js/modpack-checker.js?v=3"></script>
 </body>
 </html>
