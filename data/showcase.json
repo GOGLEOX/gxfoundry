@@ -687,5 +687,156 @@
       ]
     ],
     "credit": "These are renders made from the pack's worlds, not in-game screenshots. All included mods belong to their authors."
+  },
+  "overburden": {
+    "intro": [
+      "You arrive by boat or plane with a company name and not much else. Dig something up, sell it at the port and work up through five licence levels. Each one opens better contracts, richer leases and larger machines.",
+      "Play alone, share one company with friends, or run separate companies on the same map."
+    ],
+    "pictures": [
+      {
+        "file": "great-pit",
+        "title": "The Great Pit",
+        "text": "Red Basin's open pit. Lease a district to mine it, by hand or with machines.",
+        "alt": "An excavator and a dump truck facing the camera on a quarry floor at sunrise"
+      },
+      {
+        "file": "port-authority",
+        "title": "Port Authority",
+        "text": "The port clerk buys from your pockets and gives you your first missions.",
+        "alt": "A striped office building with a dark Port Authority sign, an anchor logo and a control tower"
+      },
+      {
+        "file": "machinery",
+        "title": "Machinery",
+        "text": "Excavators, bulldozers and trucks come from the dealer. The fuel trailer refuels them on site.",
+        "alt": "A white pickup towing a fuel tank trailer past a bulldozer and an excavator"
+      },
+      {
+        "file": "pumpjacks",
+        "title": "Oil and gas",
+        "text": "Every map has six underground fields, with room to add more wells.",
+        "alt": "Three yellow pumpjacks on a gravel field with trees behind them"
+      },
+      {
+        "file": "fuel-station",
+        "title": "Fuel station",
+        "text": "Staffed, with working pumps and a shop inside.",
+        "alt": "A red and white fuel station with a Harbour Fuel sign above the pumps"
+      },
+      {
+        "file": "market-street",
+        "title": "Market Street",
+        "text": "The main shopping street on Overburden Island. Shopkeepers buy and sell.",
+        "alt": "A street at sunset with a Pellworth hardware store sign on the right and a fish shop sign on the left"
+      },
+      {
+        "file": "shopfronts",
+        "title": "Shopfronts",
+        "text": "Every shop has its own sign, and the streets have names.",
+        "alt": "Two rows of colorful shops with striped awnings facing each other across a paved street"
+      },
+      {
+        "file": "low-lamp-tavern",
+        "title": "The Low Lamp",
+        "text": "Residents have names, jobs and daily routines. Many of them can be hired.",
+        "alt": "A tavern with wooden tables, candles, hanging lanterns and a brick fireplace"
+      },
+      {
+        "file": "highcrest-mansion",
+        "title": "Highcrest Mansion",
+        "text": "The most expensive property in the pack, at $3,500,000.",
+        "alt": "A white three-story mansion with glass walls behind a pool and a fire pit"
+      },
+      {
+        "file": "yacht",
+        "title": "The yacht",
+        "text": "Also for sale.",
+        "alt": "A white yacht moored in clear blue water above a colorful coral reef"
+      },
+      {
+        "file": "frostline",
+        "title": "Frostline",
+        "text": "A cold northern map with its own town.",
+        "alt": "A snowy main street at sunset with a clinic sign on the left and a market square on the right"
+      },
+      {
+        "file": "archipelago",
+        "title": "The Archipelago",
+        "text": "Tropical islands joined by long bridges.",
+        "alt": "Sailing ships beside a dark volcanic island with glowing lava at dusk"
+      }
+    ],
+    "steps": [
+      "Give the game 8 GB of memory. Pick one of the five maps and a story, then name your company and choose its starting funds.",
+      "Follow the gold marker to the port clerk. Twelve short starter missions cover digging, selling, contracts, property and leases.",
+      "Sell a mix of goods, save for the Contractor licence, then sign your first mining lease."
+    ],
+    "settingsTitle": "What's inside",
+    "settingsHead": [
+      "Area",
+      "Includes"
+    ],
+    "settings": [
+      [
+        "Maps",
+        "Overburden Island, Frostline, The Archipelago, Red Basin and Blank Charter"
+      ],
+      [
+        "Business",
+        "Market, contracts, licences, leases, staff, loans and job boards"
+      ],
+      [
+        "Property",
+        "Houses, apartments, estates, hangars, boats and empty lots, plus 21 building blueprints"
+      ],
+      [
+        "Devices",
+        "Tablets, laptops and desktops with working apps. Order parts online and a truck delivers them"
+      ],
+      [
+        "Machines",
+        "Create, Mekanism, Immersive Engineering, PneumaticCraft, Industrial Foregoing, Extreme Reactors, Powah"
+      ],
+      [
+        "Vehicles",
+        "Earthworks machinery, road vehicles, trains and ships"
+      ],
+      [
+        "Storage",
+        "Applied Energistics 2, Functional Storage, Sophisticated Storage"
+      ],
+      [
+        "Building",
+        "Macaw's mods, FramedBlocks, Rechiseled, Handcrafted, Supplementaries, Create Deco"
+      ]
+    ],
+    "notes": [
+      "The number of homes, shops and residents depends on the map. Overburden Island has the most. Blank Charter is mostly empty land to build on.",
+      "Your first week has no upkeep and no contract penalties.",
+      "Quarries only work on ground you lease or lots you own.",
+      "Proximity voice chat is included.",
+      "Multiplayer needs more testing before release.",
+      "A handbook in the game explains each system."
+    ],
+    "requirements": [
+      [
+        "Current build",
+        "0.8.5"
+      ],
+      [
+        "Forge",
+        "47.4.20, for 1.20.1"
+      ],
+      [
+        "Java",
+        "17"
+      ],
+      [
+        "Memory",
+        "8 GB set aside for the game"
+      ]
+    ],
+    "credit": "In-game screenshots from development builds, taken with shaders that aren't part of the pack. All included mods belong to their authors."
   }
 }

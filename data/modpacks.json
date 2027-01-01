@@ -34,5 +34,43 @@
       "github": "",
       "modrinth": ""
     }
+  },
+  {
+    "name": "Overburden",
+    "slug": "overburden",
+    "showcase": "assets/img/gallery/overburden/card.webp",
+    "icon": "assets/img/packs/overburden.webp",
+    "iconBackground": "#181818",
+    "status": "In development",
+    "license": "",
+    "tagline": "Run a mining company on a custom ocean map.",
+    "summary": "You start with a small company, a little cash and a pickaxe. Sell what you dig, take contracts, lease better ground and buy machines, property and staff as the money comes in.",
+    "loaders": [
+      "Forge"
+    ],
+    "minecraftVersions": [
+      "1.20.1"
+    ],
+    "categories": [
+      "Tech",
+      "Economy",
+      "Building"
+    ],
+    "features": [
+      "More than 110 mods, plus a custom mod made for the pack",
+      "Five custom maps and five storylines",
+      "31 quest chapters with 309 quests",
+      "A market that reacts to what you sell, with contracts, licences and mining leases",
+      "Property from a $600 shack to a $3,500,000 mansion",
+      "Residents with jobs and daily routines, many of them for hire",
+      "Create, Mekanism, Immersive Engineering and drivable machinery"
+    ],
+    "bestFor": "Tech players, builders, co-op companies, and anyone who wants a reason to dig.",
+    "links": {
+      "curseforge": "",
+      "github": "",
+      "modrinth": ""
+    },
+    "notice": "Not released yet. It's being prepared for CurseForge, and details may change."
   }
 ]
