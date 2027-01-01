@@ -24,5 +24,18 @@
       "Checks thousands of seeds a second in your browser",
       "Every match comes with a map, distances, and coordinates"
     ]
+  },
+  {
+    "slug": "modpack-checker",
+    "name": "Modpack Checker",
+    "page": "modpack-checker.html",
+    "icon": "assets/img/tools/modpack-checker.svg",
+    "image": "assets/img/tools/modpack-checker.webp",
+    "tagline": "Find out why a pack won't start, and how to fix it.",
+    "features": [
+      "Finds missing mods, wrong versions, duplicates, and conflicts",
+      "Step-by-step fixes, server file lists, and changelogs",
+      "Opens your mods in the browser and never uploads them"
+    ]
   }
 ]

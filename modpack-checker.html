@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modpack Checker | GOGLEOX Foundry</title>
+  <meta name="description" content="Free Minecraft modpack checker. Drop in your mods folder to find missing mods, wrong versions, duplicates, and conflicts, with steps to fix each one.">
+  <meta name="theme-color" content="#121212">
+
+  <meta property="og:title" content="GOGLEOX Foundry modpack checker">
+  <meta property="og:description" content="Find out why a modpack won't start, and how to fix it.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gogleox.github.io/gxfoundry/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.png?v=2">
+  <link rel="preload" href="assets/fonts/quantico-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <link rel="stylesheet" href="assets/css/tools.css?v=3">
+  <link rel="stylesheet" href="assets/css/checker.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/header-logo.png?v=2" alt="" width="40" height="40">GOGLEOX Foundry</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="mods.html">Mods</a>
+        <a href="modpacks.html">Mod Packs</a>
+        <a href="tools.html" aria-current="true">Tools</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="versions.html">Version Outlook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-head seed-tool">
+      <p class="back"><a href="tools.html">All tools</a></p>
+      <h1>Modpack Checker</h1>
+      <p class="lead">Find out why a pack won't start, and what to do about it.</p>
+      <noscript><p class="seed-intro">The modpack checker needs JavaScript.</p></noscript>
+
+      <div class="check-drop" id="check-drop">
+        <div>
+          <h2>Drop your mods folder here</h2>
+          <p>A whole pack folder, a set of mod files, a .zip, or a .mrpack works too. Your files stay on this device.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="pick-folder">Choose a folder</button>
+          <button type="button" class="btn secondary" id="pick-files">Choose files</button>
+          <button type="button" class="link" id="pick-sample">Try a sample pack</button>
+        </div>
+        <input type="file" id="folder-input" webkitdirectory multiple hidden>
+        <input type="file" id="files-input" accept=".jar,.zip,.mrpack,.disabled" multiple hidden>
+      </div>
+      <form class="check-link" id="check-link">
+        <label for="link-input">Or check a pack from Modrinth</label>
+        <input id="link-input" type="text" placeholder="modrinth.com/modpack/..." autocomplete="off" spellcheck="false">
+        <button class="btn secondary">Look it up</button>
+      </form>
+
+      <div class="check-busy" id="check-busy" role="status" hidden>
+        <p id="busy-text"></p>
+        <progress id="busy-bar" max="1" value="0" aria-label="Progress"></progress>
+      </div>
+      <div class="notice check-note" id="check-note" role="alert" hidden></div>
+    </section>
+
+    <section class="wrap check-results" id="check-results" aria-labelledby="verdict" hidden>
+      <div class="verdict" id="verdict-box">
+        <h2 id="verdict" tabindex="-1"></h2>
+        <p id="verdict-text"></p>
+        <div class="actions" id="verdict-actions">
+          <button type="button" class="btn" id="check-again" hidden>Check again</button>
+          <button type="button" class="link" id="copy-report" data-copy="">Copy report</button>
+          <button type="button" class="link" id="save-list">Download mod list</button>
+        </div>
+      </div>
+
+      <div class="check-setup">
+        <div class="seed-tabs" role="group" aria-label="Check for">
+          <button type="button" data-server="" aria-pressed="true">To play</button>
+          <button type="button" data-server="1" aria-pressed="false">For a server</button>
+        </div>
+        <label>Mod loader<select id="set-loader"></select></label>
+        <label>Minecraft version<select id="set-mc"></select></label>
+        <label>Loader version<input id="set-loader-version" type="text" placeholder="Not known" autocomplete="off" spellcheck="false"></label>
+        <p class="meta" id="setup-from"></p>
+      </div>
+
+      <div class="wall-box">
+        <ul class="wall-key" id="wall-key"></ul>
+        <div class="wall" id="wall"></div>
+        <div class="mod-facts" id="mod-facts" aria-live="polite"></div>
+      </div>
+
+      <div class="seed-tabs check-tabs" role="group" aria-label="Show">
+        <button type="button" data-view="problems" aria-pressed="true">Problems</button>
+        <button type="button" data-view="mods" aria-pressed="false">Mods</button>
+        <button type="button" data-view="compare" aria-pressed="false">What changed</button>
+      </div>
+
+      <div id="view-problems">
+        <ol class="issues" id="issues"></ol>
+        <div class="online" id="online">
+          <div>
+            <h3>Look the mods up on Modrinth</h3>
+            <p>This finds updates and says more exactly which mods belong on a server. It sends a fingerprint of each file to Modrinth, never the files or their names.</p>
+          </div>
+          <button type="button" class="btn secondary" id="online-start">Look them up</button>
+          <p class="meta" id="online-state" role="status"></p>
+        </div>
+      </div>
+
+      <div id="view-mods" hidden>
+        <div class="toolbar check-toolbar">
+          <label>Search<input id="mod-search" type="search" placeholder="Name, file, or mod id"></label>
+          <label>Show<select id="mod-show">
+            <option value="">All mods</option>
+            <option value="trouble">With a problem</option>
+            <option value="client">Client only</option>
+            <option value="library">Libraries</option>
+            <option value="alone">Nothing needs them</option>
+            <option value="update">With an update</option>
+          </select></label>
+          <label>Sort by<select id="mod-sort">
+            <option value="name">Name</option>
+            <option value="used">Most needed</option>
+            <option value="size">Largest file</option>
+          </select></label>
+        </div>
+        <p class="count" id="mod-count"></p>
+        <ul class="mod-rows" id="mod-rows"></ul>
+      </div>
+
+      <div id="view-compare" hidden>
+        <p class="seed-intro">Choose an older copy of this pack to get a list of what was added, removed, and updated. It is ready to paste into a changelog.</p>
+        <div class="actions compare-actions">
+          <button type="button" class="btn secondary" id="old-folder">Choose the older folder</button>
+          <button type="button" class="btn secondary" id="old-files">Choose older files</button>
+          <button type="button" class="link" id="copy-changes" data-copy="" hidden>Copy as Markdown</button>
+        </div>
+        <div id="changes"></div>
+      </div>
+    </section>
+
+    <section class="wrap check-guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Find your mods folder</h2>
+      <div class="seed-tabs" id="guide-tabs" role="group" aria-label="Launcher"></div>
+      <ol class="steps" id="guide-steps"></ol>
+
+      <h2>Fix a pack, step by step</h2>
+      <ol class="steps">
+        <li><strong>Copy the pack first.</strong> Duplicate the profile in your launcher, or copy the whole folder. If a fix goes wrong, you still have the original.</li>
+        <li><strong>Check the three settings above the results.</strong> The loader, Minecraft version, and loader version are read from your pack. If one is wrong, change it and the results update.</li>
+        <li><strong>Start with what stops the game.</strong> These are at the top. Missing mods come before version problems, because adding one often clears several at once.</li>
+        <li><strong>Follow the steps on each problem.</strong> Each lists the files involved, why it matters, and where to get what you need.</li>
+        <li><strong>Check again.</strong> A new mod can need other mods. Repeat until nothing stops the game.</li>
+        <li><strong>Start the game and load a test world.</strong> Make a new world first, and open your real one only after that works.</li>
+        <li><strong>Setting up a server?</strong> Switch to "For a server" and follow the list of mods to leave out.</li>
+      </ol>
+
+      <h2>If it still crashes</h2>
+      <ol class="steps">
+        <li><strong>Read the crash report.</strong> Open the newest file in the crash-reports folder, or logs/latest.log. Search for "Caused by" and look for a mod's name near it.</li>
+        <li><strong>Turn off half of the mods.</strong> Rename them so they end in .disabled, or switch them off in your launcher. Keep the libraries on. Each mod here shows what it needs, so you can keep pairs together.</li>
+        <li><strong>Start the game.</strong> If it loads, the problem is in the half you turned off. If it crashes, it is in the half still on.</li>
+        <li><strong>Split that half again.</strong> A pack of 200 mods takes about eight rounds to get down to one.</li>
+        <li><strong>Update or remove the mod you found.</strong> If it is already the newest, report the crash on its issue page with your log.</li>
+      </ol>
+    </section>
+
+    <section class="wrap faq">
+      <h2>About the check</h2>
+      <div>
+        <details>
+          <summary>Are my files uploaded?</summary>
+          <p>No. Your browser opens the mods on your own device. The Modrinth lookup is the only part that contacts another service, and it runs only when you press its button. Checking a pack by its Modrinth link downloads that pack from Modrinth.</p>
+        </details>
+        <details>
+          <summary>What does it check?</summary>
+          <p>Missing and mismatched mods, duplicates, the wrong loader or Minecraft version, a loader that is too old, files built for a newer Java, damaged downloads, mods that declare a conflict, and two mods that contain the same code. It also looks at mods packed inside other mods.</p>
+        </details>
+        <details>
+          <summary>Does a clean result mean the pack will run?</summary>
+          <p>Not for certain. It means every mod's stated needs are met. Mods can still clash while the game is running, and low memory, old drivers, or a broken config can crash a good pack.</p>
+        </details>
+        <details>
+          <summary>Which packs does it understand?</summary>
+          <p>Java Edition packs for Forge, NeoForge, Fabric, and Quilt, including old Forge packs such as 1.7.10 and 1.12.2. Bedrock add-ons aren't supported.</p>
+        </details>
+        <details>
+          <summary>Why can't it check a CurseForge export?</summary>
+          <p>An export lists most mods by number and leaves the files out. Import it in the CurseForge app, then choose the folder the app made.</p>
+        </details>
+        <details>
+          <summary>Can I use it on a phone?</summary>
+          <p>Yes, with a .zip or .mrpack file, or a Modrinth link. Most phones can't hand a website a whole folder.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="motto">Small enough to trust. Powerful enough to matter. Clean enough to keep installed.</p>
+      <p><a href="https://github.com/GOGLEOX/gxfoundry/issues">Report a problem on GitHub</a></p>
+      <p>GOGLEOX Foundry is an independent developer and is not affiliated with Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge unless explicitly stated.</p>
+      <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+      <p>© 2026 GOGLEOX Foundry</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/nav.js?v=1"></script>
+  <script src="assets/js/site.js?v=4"></script>
+  <script src="assets/js/checker-known.js?v=1"></script>
+  <script src="assets/js/checker-rules.js?v=1"></script>
+  <script src="assets/js/modpack-checker.js?v=1"></script>
+</body>
+</html>

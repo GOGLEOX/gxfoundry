@@ -42,6 +42,7 @@ Mods are in active development for Forge 1.20.1 and NeoForge 1.21.1 (essential),
 ├─ tools.html
 ├─ seed-map.html
 ├─ seed-finder.html
+├─ modpack-checker.html
 ├─ roadmap.html
 ├─ versions.html
 ├─ 404.html
@@ -85,7 +86,7 @@ This allows the catalog, roadmap, and version outlook systems to remain maintain
 - Mod Packs
 - Showcases, opened from the mod and mod pack cards
 - Tools
-- Seed Map and Seed Finder, opened from Tools
+- Seed Map, Seed Finder, and Modpack Checker, opened from Tools
 - Roadmap
 - Version Outlook
 
@@ -100,6 +101,10 @@ The seed map on `seed-map.html` runs [cubiomes](https://github.com/xpple/cubiome
 ## Seed Finder
 
 The seed finder on `seed-finder.html` uses the same engine. The search itself is in `tools-src/seed-map/seedfind.c`, and the quick starts are at the top of `assets/js/seed-finder.js`.
+
+## Modpack Checker
+
+The checker on `modpack-checker.html` runs in the browser. `assets/js/checker-read.js` opens the mod files in a worker, `checker-rules.js` decides what is wrong, and `modpack-checker.js` runs the page. Mod names, client-only mods, libraries, and known conflicts are in `checker-known.js`. Modrinth is only contacted when someone presses a button for it.
 
 ## Internal Documentation
 
