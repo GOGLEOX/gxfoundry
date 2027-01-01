@@ -1,0 +1,130 @@
+name: Issue or Question
+description: Report a problem or ask about a GOGLEOX Foundry mod, modpack or game.
+title: "[Issue]: "
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Choose the game first, then the project. The more detail you give, the faster it can be sorted out.
+
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      description: Which game is this about?
+      options:
+        - Minecraft
+        - Roblox
+        - Not about a game
+    validations:
+      required: true
+
+  - type: dropdown
+    id: project
+    attributes:
+      label: Mod, Modpack or Project
+      description: Each option starts with its game. Pick one that matches the game you chose above.
+      options:
+        - "Minecraft mod: AutoLatch"
+        - "Minecraft mod: Chunk Lock"
+        - "Minecraft mod: Encumbrance"
+        - "Minecraft mod: Handback"
+        - "Minecraft mod: Living Pick"
+        - "Minecraft mod: Nightshift"
+        - "Minecraft mod: P.U.P - Passive Until Provoked"
+        - "Minecraft mod: Pocket Filter"
+        - "Minecraft mod: Server Medic"
+        - "Minecraft mod: Stacksmith"
+        - "Minecraft mod: TorchRedux"
+        - "Minecraft mod: Other"
+        - "Minecraft modpack: The Cartographer's Oath"
+        - "Minecraft modpack: Overburden"
+        - "Minecraft modpack: Other"
+        - "Roblox game: Splash! a waterpark tycoon"
+        - "Roblox plugin: Swoop Fence"
+        - "Roblox: Other"
+        - "Foundry website"
+        - "Something else"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: What do you need?
+      description: Pick the closest one.
+      options:
+        - Report a crash
+        - Report a bug
+        - Report lag or poor performance
+        - Report a conflict with another mod
+        - Get help installing or setting up
+        - Ask a question
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: For a problem, say what happened and what you expected instead. For a question, ask it here. Screenshots help.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: For problems only.
+      placeholder: |
+        1. What you did first.
+        2. What you did next.
+        3. What went wrong.
+
+  - type: input
+    id: project_version
+    attributes:
+      label: Mod, Modpack or Plugin Version
+      description: Skip this for Roblox games.
+      placeholder: "Example: 1.0.0"
+
+  - type: input
+    id: platform
+    attributes:
+      label: Minecraft Version and Loader, or Roblox Device
+      placeholder: "Example: 1.20.1 with Forge 47.4.20, or Roblox on a phone"
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did it happen?
+      options:
+        - Minecraft singleplayer
+        - Minecraft LAN world
+        - Minecraft dedicated server
+        - Roblox public server
+        - Roblox private server
+        - Roblox Studio
+        - Does not apply
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log or Crash Report
+      description: For Minecraft, drag in `latest.log` from the `logs` folder, or the newest file from `crash-reports`. If the game crashed, please don't skip this one.
+
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other Mods and Shaders
+      description: For Minecraft, list them or link the modpack.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before You Send It
+      options:
+        - label: I checked that nobody has posted this already.
+          required: true

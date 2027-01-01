@@ -1,0 +1,68 @@
+name: Suggestion
+description: Suggest a change or a new idea for a GOGLEOX Foundry mod, modpack or game.
+title: "[Suggestion]: "
+labels: ["enhancement"]
+
+body:
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      description: Which game is this about?
+      options:
+        - Minecraft
+        - Roblox
+        - Not about a game
+    validations:
+      required: true
+
+  - type: dropdown
+    id: project
+    attributes:
+      label: Mod, Modpack or Project
+      description: Each option starts with its game. Pick one that matches the game you chose above.
+      options:
+        - "Minecraft mod: AutoLatch"
+        - "Minecraft mod: Chunk Lock"
+        - "Minecraft mod: Encumbrance"
+        - "Minecraft mod: Handback"
+        - "Minecraft mod: Living Pick"
+        - "Minecraft mod: Nightshift"
+        - "Minecraft mod: P.U.P - Passive Until Provoked"
+        - "Minecraft mod: Pocket Filter"
+        - "Minecraft mod: Server Medic"
+        - "Minecraft mod: Stacksmith"
+        - "Minecraft mod: TorchRedux"
+        - "Minecraft mod: Other"
+        - "Minecraft modpack: The Cartographer's Oath"
+        - "Minecraft modpack: Overburden"
+        - "Minecraft modpack: Other"
+        - "Roblox game: Splash! a waterpark tycoon"
+        - "Roblox plugin: Swoop Fence"
+        - "Roblox: Other"
+        - "Foundry website"
+        - "Something else"
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your Idea
+      description: What should it do, and what would it make better?
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything Else
+      description: Optional. Links, pictures or how something similar handles it.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before You Send It
+      options:
+        - label: I checked that nobody has suggested this already.
+          required: true
