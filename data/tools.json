@@ -11,5 +11,18 @@
       "The best level to mine for each ore, with vein coordinates",
       "Java 1.7 to 26.4, plus ten picked seeds to explore"
     ]
+  },
+  {
+    "slug": "seed-finder",
+    "name": "Seed Finder",
+    "page": "seed-finder.html",
+    "icon": "assets/img/tools/seed-finder.svg",
+    "image": "assets/img/tools/seed-finder.webp",
+    "tagline": "Describe your perfect start and get seeds that match.",
+    "features": [
+      "Rules for structures, biomes, terrain, ores, the Nether, and the End",
+      "Checks thousands of seeds a second in your browser",
+      "Every match comes with a map, distances, and coordinates"
+    ]
   }
 ]

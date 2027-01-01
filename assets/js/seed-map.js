@@ -41,7 +41,7 @@ class Pool {
   }
 
   add() {
-    const worker = new Worker("assets/js/seed-worker.js?v=1");
+    const worker = new Worker("assets/js/seed-worker.js?v=2");
     worker.onmessage = ({ data }) => {
       const { resolve, reject } = this.waiting.get(data.id);
       this.waiting.delete(data.id);
@@ -109,12 +109,6 @@ const cells = new Map();
 const pending = new Set();
 let wanted = [];
 
-const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
-const biomeRGB = Object.fromEntries(Object.entries(SEED_BIOMES).map(([id, [, colour]]) => [id, rgb(colour)]));
-const WATER = rgb("#3f78b8");
-
-const biomeName = id => (SEED_BIOMES[id] || ["Unknown"])[0];
-
 function fineSteps() {
   return state.dim === 0 && state.version.engine >= ENGINE.V1_18;
 }
@@ -126,55 +120,6 @@ function stepFor(zoom) {
 
 function tileKey(step, tx, tz) {
   return `${state.dim}|${state.level}|${step}|${tx},${tz}`;
-}
-
-function clamp(value, low, high) {
-  return Math.min(high, Math.max(low, value));
-}
-
-function renderTile({ biomes, heights }, step, shaded) {
-  const tile = document.createElement("canvas");
-  tile.width = tile.height = TILE;
-  const context = tile.getContext("2d");
-  const image = context.createImageData(TILE, TILE);
-  const wide = TILE + 2;
-
-  for (let j = 0; j < TILE; j++) {
-    for (let i = 0; i < TILE; i++) {
-      const at = (j + 1) * wide + i + 1;
-      const biome = biomes[at];
-      let [r, g, b] = biomeRGB[biome] || [40, 40, 40];
-      let light = 1;
-
-      if (heights && shaded) {
-        const height = heights[at];
-        const slope = (heights[at + 1] + heights[at + wide] - heights[at - 1] - heights[at - wide]) / (step * 2);
-        light = clamp(1 + slope * 0.42, 0.66, 1.34);
-
-        if (SEED_OCEANS.has(biome)) {
-          light = clamp(1 + slope * 0.12, 0.9, 1.1) * clamp(1.04 - (60 - height) / 130, 0.7, 1.06);
-        } else if (height < 60) {
-          r = (r + WATER[0]) / 2;
-          g = (g + WATER[1]) / 2;
-          b = (b + WATER[2]) / 2;
-          light = 1;
-        } else {
-          light *= clamp(1 + (height - 75) / 700, 0.97, 1.14);
-        }
-      }
-
-      if (biomes[at - 1] !== biome || biomes[at - wide] !== biome) light *= shaded ? 0.94 : 0.82;
-
-      const out = (j * TILE + i) * 4;
-      image.data[out] = r * light;
-      image.data[out + 1] = g * light;
-      image.data[out + 2] = b * light;
-      image.data[out + 3] = 255;
-    }
-  }
-
-  context.putImageData(image, 0, 0);
-  return tile;
 }
 
 function view() {
@@ -288,29 +233,6 @@ function moved() {
 }
 
 // Icons
-
-const icons = {};
-
-function iconImage(key) {
-  if (icons[key]) return icons[key];
-  const image = document.createElement("canvas");
-  image.width = image.height = 11;
-  const context = image.getContext("2d");
-  SEED_ICONS[key].forEach((row, y) => {
-    [...row].forEach((letter, x) => {
-      if (!ICON_COLOURS[letter]) return;
-      context.fillStyle = ICON_COLOURS[letter];
-      context.fillRect(x, y, 1, 1);
-    });
-  });
-  return icons[key] = image;
-}
-
-function fillIcons(root) {
-  root.querySelectorAll("canvas[data-icon]").forEach(image => {
-    image.getContext("2d").drawImage(iconImage(image.dataset.icon), 0, 0);
-  });
-}
 
 function toScreen(x, z) {
   return [(x - state.x) / state.zoom + canvas.clientWidth / 2, (z - state.z) / state.zoom + canvas.clientHeight / 2];
@@ -618,13 +540,6 @@ new ResizeObserver(moved).observe(canvas);
 
 // Words
 
-const blocksText = value => `${Math.round(value).toLocaleString("en-US")} blocks`;
-
-function direction(dx, dz) {
-  const names = ["east", "southeast", "south", "southwest", "west", "northwest", "north", "northeast"];
-  return names[(Math.round(Math.atan2(dz, dx) / (Math.PI / 4)) + 8) % 8];
-}
-
 function awayText(x, z) {
   const dx = x - state.home.x;
   const dz = z - state.home.z;
@@ -635,10 +550,6 @@ function awayText(x, z) {
 function fromStart(x, z) {
   const text = awayText(x, z);
   return text === "right here" ? `At ${startName()}` : `${text} of ${startName()}`;
-}
-
-function villageStyle(biome) {
-  return { 1: "plains", 2: "desert", 35: "savanna", 5: "taiga", 12: "snowy", 177: "plains", 30: "taiga" }[biome] || "";
 }
 
 function placeName({ item, biome, flags }) {
@@ -703,20 +614,6 @@ $("seed-pop").addEventListener("click", event => {
     survey(state.place.x, state.place.z);
     $("seed-under").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth" });
   }
-});
-
-document.addEventListener("click", async event => {
-  const button = event.target.closest("[data-copy]");
-  if (!button) return;
-  const label = button.textContent;
-  if (label === "Copied") return;
-  try {
-    await navigator.clipboard.writeText(button.dataset.copy);
-    button.textContent = "Copied";
-  } catch {
-    button.textContent = button.dataset.copy;
-  }
-  setTimeout(() => { button.textContent = label; }, 1800);
 });
 
 // Closest places
@@ -884,22 +781,6 @@ async function openDimension() {
   } catch (error) {
     if (mine === run) showError(`${error.message} Try refreshing the page.`);
   }
-}
-
-// Same rule as the game: whole numbers are used as they are, anything else is hashed.
-function readSeed(text) {
-  const value = text.trim();
-  if (/^[+-]?\d{1,20}$/.test(value)) {
-    const number = BigInt(value.replace("+", ""));
-    if (number === BigInt.asIntN(64, number)) return String(number);
-  }
-  let hash = 0;
-  for (let i = 0; i < value.length; i++) hash = (Math.imul(hash, 31) + value.charCodeAt(i)) | 0;
-  return String(hash);
-}
-
-function randomSeed() {
-  return String(crypto.getRandomValues(new BigInt64Array(1))[0]);
 }
 
 function openSeed(text, versionId, name) {
@@ -1237,16 +1118,8 @@ new ResizeObserver(([entry]) => {
 
 // Start
 
-const own = ["1.20.1", "1.21.1", "1.19.2", "1.16.5", "1.12.2"];
 const choice = $("seed-version");
-const group = (label, versions, exact) => {
-  const box = document.createElement("optgroup");
-  box.label = label;
-  versions.forEach(version => box.append(new Option(exact ? version.id : version.label, version.id)));
-  choice.append(box);
-};
-group("Foundry mod versions", own.map(id => SEED_VERSIONS.find(version => version.id === id)), true);
-group("Other Java versions", SEED_VERSIONS.filter(version => !own.includes(version.id)));
+fillVersions(choice, ["1.20.1", "1.21.1", "1.19.2", "1.16.5", "1.12.2"]);
 fillIcons(document);
 
 const asked = new URLSearchParams(location.search);

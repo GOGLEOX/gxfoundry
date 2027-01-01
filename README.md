@@ -41,6 +41,7 @@ Mods are in active development for Forge 1.20.1 and NeoForge 1.21.1 (essential),
 ├─ showcase.html
 ├─ tools.html
 ├─ seed-map.html
+├─ seed-finder.html
 ├─ roadmap.html
 ├─ versions.html
 ├─ 404.html
@@ -84,7 +85,7 @@ This allows the catalog, roadmap, and version outlook systems to remain maintain
 - Mod Packs
 - Showcases, opened from the mod and mod pack cards
 - Tools
-- Seed Map, opened from Tools
+- Seed Map and Seed Finder, opened from Tools
 - Roadmap
 - Version Outlook
 
@@ -95,6 +96,10 @@ Each entry in `data/tools.json` adds a card to `tools.html` and a row to the Too
 ## Seed Map
 
 The seed map on `seed-map.html` runs [cubiomes](https://github.com/xpple/cubiomes) (MIT) in the browser. `tools-src/seed-map/build.sh` rebuilds `assets/wasm/seedmap.wasm` after a change to `seedmap.c` or a newer cubiomes commit. The picked seeds are in `data/seeds.json`.
+
+## Seed Finder
+
+The seed finder on `seed-finder.html` uses the same engine. The search itself is in `tools-src/seed-map/seedfind.c`, and the quick starts are at the top of `assets/js/seed-finder.js`.
 
 ## Internal Documentation
 

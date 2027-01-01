@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seed Finder | GOGLEOX Foundry</title>
+  <meta name="description" content="Free Minecraft seed finder for Java Edition. Search millions of seeds for the biomes, villages, structures, ores, and terrain you want.">
+  <meta name="theme-color" content="#121212">
+
+  <meta property="og:title" content="GOGLEOX Foundry seed finder">
+  <meta property="og:description" content="Describe your perfect Minecraft start and get seeds that match it.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gogleox.github.io/gxfoundry/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.png?v=2">
+  <link rel="preload" href="assets/fonts/quantico-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <link rel="stylesheet" href="assets/css/tools.css?v=3">
+  <link rel="stylesheet" href="assets/css/finder.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/header-logo.png?v=2" alt="" width="40" height="40">GOGLEOX Foundry</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="mods.html">Mods</a>
+        <a href="modpacks.html">Mod Packs</a>
+        <a href="tools.html" aria-current="true">Tools</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="versions.html">Version Outlook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-head seed-tool">
+      <p class="back"><a href="tools.html">All tools</a></p>
+      <h1>Seed Finder</h1>
+      <p class="lead">Describe the start you want and get Java Edition seeds that match it.</p>
+      <noscript><p class="seed-intro">The seed finder needs JavaScript.</p></noscript>
+
+      <h2 class="seed-sub" id="presets-heading">Quick starts</h2>
+      <ul class="find-presets" id="find-presets" aria-labelledby="presets-heading"></ul>
+
+      <div class="find-head">
+        <h2 class="seed-sub" id="rules-heading">Your rules</h2>
+        <label class="seed-level">Minecraft version<select id="find-version"></select></label>
+      </div>
+      <ul class="find-rules" id="find-rules" aria-labelledby="rules-heading"></ul>
+
+      <details class="find-add" id="find-add">
+        <summary id="find-add-button">Add a rule</summary>
+        <div id="find-add-list"></div>
+      </details>
+
+      <details class="find-options" id="find-options">
+        <summary>Search options</summary>
+        <div class="option-grid">
+          <label>Measure from<select id="find-from">
+            <option value="spawn">World spawn</option>
+            <option value="point">A point I choose</option>
+          </select></label>
+          <div class="option-pair" id="find-point" hidden>
+            <label>X<input id="find-x" type="number" value="0" step="1"></label>
+            <label>Z<input id="find-z" type="number" value="0" step="1"></label>
+          </div>
+          <label>Seeds to try<select id="find-mode">
+            <option value="random">Random seeds</option>
+            <option value="order">In order from a seed</option>
+            <option value="list">Only my list</option>
+          </select></label>
+          <label id="find-first-box" hidden>First seed<input id="find-first" type="text" value="0" autocomplete="off" spellcheck="false"></label>
+          <label>Pause after<select id="find-goal">
+            <option value="12">12 matches</option>
+            <option value="24" selected>24 matches</option>
+            <option value="60">60 matches</option>
+            <option value="200">200 matches</option>
+          </select></label>
+          <label>Computer power<select id="find-power">
+            <option value="light">Light, one core</option>
+            <option value="half">Half</option>
+            <option value="full" selected>Full speed</option>
+          </select></label>
+          <label class="wide" id="find-list-box" hidden>Seeds to check, one per line<textarea id="find-list" rows="5" spellcheck="false"></textarea></label>
+        </div>
+      </details>
+
+      <div class="find-state" id="find-state">
+        <button type="button" class="btn" id="find-start" disabled>Find seeds</button>
+        <dl>
+          <div><dt>Found</dt><dd id="find-found">0</dd></div>
+          <div><dt>Seeds checked</dt><dd id="find-tried">0</dd></div>
+          <div><dt>Per second</dt><dd id="find-speed">0</dd></div>
+          <div><dt>Time</dt><dd id="find-time">0 s</dd></div>
+        </dl>
+        <p id="find-advice" aria-live="polite"></p>
+      </div>
+      <p class="notice" id="find-problem" role="alert" hidden></p>
+      <div class="find-links">
+        <button type="button" class="link" id="find-share" data-copy="">Copy link to this search</button>
+        <button type="button" class="link" id="find-clear">Clear all rules</button>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="Seeds">
+      <div class="find-bar">
+        <div class="seed-tabs" role="group" aria-label="List">
+          <button type="button" id="tab-results" aria-pressed="true">Results (0)</button>
+          <button type="button" id="tab-saved" aria-pressed="false">Saved (0)</button>
+        </div>
+        <div class="find-list-tools" id="find-list-tools" hidden>
+          <label class="seed-level">Sort by<select id="find-sort">
+            <option value="new">Newest</option>
+            <option value="near">Everything closest</option>
+            <option value="bonus">Most bonus rules</option>
+          </select></label>
+          <button type="button" class="link" id="find-copy-all" data-copy="">Copy all seeds</button>
+          <button type="button" class="link" id="find-download">Download list</button>
+        </div>
+      </div>
+      <p class="seed-intro" id="find-empty"></p>
+      <ul class="find-cards" id="find-cards"></ul>
+    </section>
+
+    <section class="wrap faq">
+      <h2>About the search</h2>
+      <div>
+        <details>
+          <summary>How does it find seeds?</summary>
+          <p>It makes up seeds, works out each world with the same rules the game uses, and keeps the ones that fit. Nothing comes from a list, so your results are your own.</p>
+        </details>
+        <details>
+          <summary>Why is my search slow?</summary>
+          <p>Every rule makes a match rarer. Each rule shows how often it fits, so loosen the rarest one first. Structure rules are quick to check. Ore counts and portal eyes are the slowest.</p>
+        </details>
+        <details>
+          <summary>How exact are the results?</summary>
+          <p>Structures and biomes are very close to exact. Spawn, heights, flat ground, and islands are estimates. Ore counts are the blocks the game tries to place, before caves remove some. Open a seed in the Seed Map for a closer look.</p>
+        </details>
+        <details>
+          <summary>Does it work for Bedrock?</summary>
+          <p>Only partly. From 1.18 on, Bedrock biomes mostly match Java for the same seed, but structures and ores are placed differently.</p>
+        </details>
+        <details>
+          <summary>What happens to my searches?</summary>
+          <p>Everything runs in your browser. Your last search and saved seeds stay on this device, and nothing is sent anywhere.</p>
+        </details>
+        <p>World generation by <a href="https://github.com/xpple/cubiomes">cubiomes</a>, used under the <a href="assets/wasm/LICENSE-cubiomes.txt">MIT License</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="biome-dialog" id="biome-dialog" aria-labelledby="biome-heading">
+    <form method="dialog">
+      <h2 id="biome-heading">Choose biomes</h2>
+      <p class="meta">A seed fits if it has any one of them.</p>
+      <input id="biome-search" type="search" placeholder="Search biomes" aria-label="Search biomes">
+      <div class="biome-groups" id="biome-groups"></div>
+      <div class="biome-list" id="biome-list"></div>
+      <div class="actions"><button class="btn" value="done">Done</button><button type="button" class="link" id="biome-clear">Clear</button></div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="motto">Small enough to trust. Powerful enough to matter. Clean enough to keep installed.</p>
+      <p><a href="https://github.com/GOGLEOX/gxfoundry/issues">Report a problem on GitHub</a></p>
+      <p>GOGLEOX Foundry is an independent developer and is not affiliated with Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge unless explicitly stated.</p>
+      <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+      <p>© 2026 GOGLEOX Foundry</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/nav.js?v=1"></script>
+  <script src="assets/js/site.js?v=4"></script>
+  <script src="assets/js/seed-data.js?v=2"></script>
+  <script src="assets/js/seed-draw.js?v=1"></script>
+  <script src="assets/js/seed-finder.js?v=1"></script>
+</body>
+</html>

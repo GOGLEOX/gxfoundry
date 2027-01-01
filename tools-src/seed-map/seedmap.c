@@ -308,6 +308,48 @@ static void place(const Pos3 *pos, int n, int kind, int buried, int x0, int z0) 
     put(count);
 }
 
+// Ore settings used in a chunk, in the order the game applies them.
+static int chunk_ores(const Generator *gen, int mc, int chunk_x, int chunk_z, OreConfig *list) {
+    int biome = gen->mc >= MC_1_18 ? plains : getBiomeForOreGen(gen, chunk_x, chunk_z, 0);
+    if (gen->dim == DIM_NETHER) biome = getBiomeForOreGen(gen, chunk_x, chunk_z, 0);
+    // From 26.4, ice caves have their own ore settings. A chunk can hold both
+    // kinds of biome, so list both and let the biome check pick by position.
+    int split = gen->mc >= MC_26_4 && gen->dim == DIM_OVERWORLD;
+    int n = 0;
+    for (int t = 0; t < ORE_NUM * (1 + split); t++) {
+        OreConfig c;
+        int from = !split ? biome : t < ORE_NUM ? plains : ice_caves;
+        if (!getOreConfig(t % ORE_NUM, mc, from, &c) || c.dim != gen->dim || !ore_kind(c.oreBlock)) continue;
+        int known = 0;
+        for (int k = 0; k < n; k++) known |= list[k].oreType == c.oreType && list[k].index == c.index && list[k].step == c.step;
+        if (known) continue;
+        int k = n++;
+        while (k && (list[k - 1].step > c.step || (list[k - 1].step == c.step && list[k - 1].index > c.index))) {
+            list[k] = list[k - 1];
+            k--;
+        }
+        list[k] = c;
+    }
+    return n;
+}
+
+// Starts an ore's random sequence in a chunk and returns how many veins it tries.
+static int start_ore(const Generator *gen, const OreConfig *c, int chunk_x, int chunk_z, RandomSource *rnd) {
+    rnd->type = gen->mc <= MC_1_17 ? JAVA_RANDOM : XOROSHIRO_J;
+    absSetSeed(rnd, getPopulationSeed(gen->mc, gen->seed, chunk_x * 16, chunk_z * 16) + c->index + 10000 * c->step);
+    if (c->oreType == LargeDiamondOre) return absNextFloat(rnd) < 1.0F / c->repeatCount;
+    if (c->oreType == LowerGoldOre) return absNextIntBetween(rnd, 0, 1);
+    return c->repeatCount;
+}
+
+static int ore_fits(const Generator *gen, int mc, const OreConfig *c, Pos3 p) {
+    int b = getBiomeAt(gen, 1, p.x, p.y, p.z);
+    if (!isViableOreBiome(gen->mc, c->oreType, b)) return 0;
+    if (gen->mc < MC_26_4) return 1;
+    OreConfig local;
+    return getOreConfig(c->oreType, mc, b, &local) && local.index == c->index && local.step == c->step;
+}
+
 // Surveys 11x11 chunks around a block. Returns the number of veins.
 // ore_counts, slice_pixels, and surface hold the rest of the result.
 int EXPORT(survey)(int bx, int bz) {
@@ -321,43 +363,16 @@ int EXPORT(survey)(int bx, int bz) {
     for (int i = -1; i <= CHUNKS && g.mc >= MC_1_13; i++)
         for (int j = -1; j <= CHUNKS; j++) {
             int chunk_x = cx + i, chunk_z = cz + j;
-            int biome = getBiomeForOreGen(&g, chunk_x, chunk_z, 0);
-            // From 26.4, ice caves have their own ore settings. A chunk can hold both
-            // kinds of biome, so try both and let the check below pick by position.
-            int split = g.mc >= MC_26_4 && g.dim == DIM_OVERWORLD;
             OreConfig list[ORE_NUM * 2];
-            int n = 0;
-            for (int t = 0; t < ORE_NUM * (1 + split); t++) {
-                OreConfig c;
-                int from = !split ? biome : t < ORE_NUM ? plains : ice_caves;
-                if (!getOreConfig(t % ORE_NUM, ore_mc, from, &c) || c.dim != g.dim || !ore_kind(c.oreBlock)) continue;
-                int known = 0;
-                for (int k = 0; k < n; k++) known |= list[k].oreType == c.oreType && list[k].index == c.index && list[k].step == c.step;
-                if (known) continue;
-                int k = n++;
-                while (k && (list[k - 1].step > c.step || (list[k - 1].step == c.step && list[k - 1].index > c.index))) {
-                    list[k] = list[k - 1];
-                    k--;
-                }
-                list[k] = c;
-            }
-            uint64_t population = getPopulationSeed(g.mc, g.seed, chunk_x * 16, chunk_z * 16);
+            int n = chunk_ores(&g, ore_mc, chunk_x, chunk_z, list);
             for (int t = 0; t < n; t++) {
                 const OreConfig *c = &list[t];
+                RandomSource rnd;
                 // Same order of random calls as generateOres, kept apart per vein.
-                RandomSource rnd = {.type = g.mc <= MC_1_17 ? JAVA_RANDOM : XOROSHIRO_J};
-                absSetSeed(&rnd, population + c->index + 10000 * c->step);
-                int repeat = c->repeatCount;
-                if (c->oreType == LargeDiamondOre) repeat = absNextFloat(&rnd) < 1.0F / c->repeatCount;
-                else if (c->oreType == LowerGoldOre) repeat = absNextIntBetween(&rnd, 0, 1);
+                int repeat = start_ore(&g, c, chunk_x, chunk_z, &rnd);
                 for (int r = 0; r < repeat; r++) {
                     Pos3 p = generateBaseOrePosition(g.mc, c, chunk_x, chunk_z, &rnd);
-                    int b = getBiomeAt(&g, 1, p.x, p.y, p.z);
-                    if (!isViableOreBiome(g.mc, c->oreType, b)) continue;
-                    if (g.mc >= MC_26_4) {
-                        OreConfig local;
-                        if (!getOreConfig(c->oreType, g.mc, b, &local) || local.index != c->index || local.step != c->step) continue;
-                    }
+                    if (!ore_fits(&g, ore_mc, c, p)) continue;
                     Pos3List vein;
                     createPos3List(&vein, 64);
                     generateOrePositions(&g, &sn, c, p, &rnd, &vein);
@@ -424,3 +439,5 @@ int EXPORT(giant_veins)(int bx, int bz, int radius) {
 // Biome names and colours for the page's data file (used at build time).
 const char *EXPORT(biome_name)(int version, int id) { return biome2str(VERSIONS[version], id); }
 int EXPORT(slime)(int cx, int cz) { return isSlimeChunk(g.seed, cx, cz); }
+
+#include "seedfind.c"
