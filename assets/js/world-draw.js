@@ -225,7 +225,7 @@ function skyAt(time, place) {
     sunColour: moon ? [0.06, 0.08, 0.14].map(v => v * Math.min(1, -high * 4)) : blend([2.1, 0.85, 0.32], [1.75, 1.6, 1.36], Math.max(0, Math.min(1, high * 2.4))).map(v => v * Math.max(0, Math.min(1, high * 7 + 0.1))),
     skyColour: blend(blend(night.skyColour, noon.skyColour, day), [0.5, 0.4, 0.42], dusk * 0.4),
     haze: blend(blend(night.haze, noon.haze, day), [0.95, 0.5, 0.26], dusk * 0.62), zenith: blend(blend(night.zenith, noon.zenith, day), [0.24, 0.24, 0.5], dusk * 0.45),
-    base: [0.012, 0.014, 0.02], stars: 1 - day, clouds: 1, lamps: 1.5 - day * 0.7, shadows: true
+    base: blend([0.022, 0.025, 0.034], [0.055, 0.056, 0.062], day), stars: 1 - day, clouds: 1, lamps: 1.5 - day * 0.7, shadows: true
   };
 }
 

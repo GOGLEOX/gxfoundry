@@ -198,6 +198,7 @@ const FLAG = { part: 1, glow: 2, water: 4, loose: 8, leaf: 16 };
 let cells = new Uint16Array(0);
 let sky = new Uint8Array(0);
 let lamp = new Uint8Array(0);
+let open = new Uint8Array(0); // spaces someone could see into, even if they're dark
 const NOTHING = 65535; // where no chunk was saved
 
 async function tile({ x, z, cut = 9999 }) {
@@ -225,10 +226,11 @@ async function tile({ x, z, cut = 9999 }) {
   const tall = (high - low + 1) * 16 + 1;
   const layer = WIDE * WIDE;
   const size = layer * tall;
-  if (cells.length < size) { cells = new Uint16Array(size); sky = new Uint8Array(size); lamp = new Uint8Array(size); }
+  if (cells.length < size) { cells = new Uint16Array(size); sky = new Uint8Array(size); lamp = new Uint8Array(size); open = new Uint8Array(size); }
   cells.fill(0, 0, size);
   sky.fill(0, 0, size);
   lamp.fill(0, 0, size);
+  open.fill(0, 0, size);
   const lamps = [];
   let old = false;
 
@@ -314,6 +316,34 @@ async function tile({ x, z, cut = 9999 }) {
   for (const at of lamps) { const glow = infos[cells[at]]?.glow; if (glow) { lamp[at] = glow; glowing.push(at); } }
   spread(lamp, glowing);
 
+  // Sealed caves are left out, but dark rooms are not. A dark space counts if it's above the
+  // ground outside, or if a lit space leads into it.
+  const levels = Int32Array.from(stops).sort();
+  const outside = levels[Math.floor(layer * 0.1)];
+  const DEEP = 40;
+  const edge = [];
+  for (let at = 0; at < size; at++) {
+    if (filter[cells[at]] > 14) continue;
+    if (sky[at] || lamp[at]) {
+      open[at] = DEEP;
+      if (sky[at] < 3 && lamp[at] < 3) edge.push(at);
+    } else if (at >= outside * layer) open[at] = 1;
+  }
+  for (let head = 0; head < edge.length; head++) {
+    const at = edge[head];
+    const now = open[at];
+    if (now < 2) continue;
+    const cx = at % WIDE;
+    const cz = Math.floor(at / WIDE) % WIDE;
+    for (let d = 0; d < 6; d++) {
+      if (d === 0 && cx === WIDE - 1 || d === 1 && cx === 0 || d === 2 && cz === WIDE - 1 || d === 3 && cz === 0) continue;
+      const to = at + steps[d];
+      if (to < 0 || to >= size || filter[cells[to]] > 14 || open[to] >= now - 1) continue;
+      open[to] = now - 1;
+      edge.push(to);
+    }
+  }
+
   // Ground colors, softened where biomes meet
   const spots = WIDE / 4;
   const looks = [];
@@ -390,7 +420,7 @@ async function tile({ x, z, cut = 9999 }) {
         const to = around[side];
         if (to < 0) continue;
         const other = cells[to];
-        if (full[other] || to < size && !sky[to] && !lamp[to]) continue;
+        if (full[other] || to < size && !open[to]) continue;
         if (!info.full && (info.same && other === number || info.leaf && infos[other].leaf)) continue;
         planeFor(side, at, i, y, j);
       }
@@ -455,8 +485,8 @@ async function tile({ x, z, cut = 9999 }) {
     const spot = [at % WIDE, Math.floor(at / layer), Math.floor(at / WIDE) % WIDE];
     const around = [at - layer, at + layer, at - WIDE, at + WIDE, at - 1, at + 1];
     let [ownSky, ownLamp] = [sky[at], lamp[at]];
+    if (!open[at] && !(info.filter > 14 && around.some(to => to >= size || to >= 0 && open[to]))) continue;
     if (info.filter > 14) for (const to of around) if (to >= 0) { if (to >= size) ownSky = 15; else { ownSky = Math.max(ownSky, sky[to]); ownLamp = Math.max(ownLamp, lamp[to]); } }
-    if (!ownSky && !ownLamp) continue;
     if (info.fluid) pour(at, spot, info);
     if (info.cube) continue;
     const mesh = info.clear ? clear : land;
@@ -470,7 +500,7 @@ async function tile({ x, z, cut = 9999 }) {
         const other = cells[to];
         if (full[other]) continue;
         if (info.same && other === number) continue;
-        if (info.filter > 14 && to < size) { s = sky[to]; l = lamp[to]; if (filter[other] > 14) { s = ownSky; l = ownLamp; } else if (!s && !l) continue; }
+        if (info.filter > 14 && to < size) { s = sky[to]; l = lamp[to]; if (filter[other] > 14) { s = ownSky; l = ownLamp; } else if (!open[to]) continue; }
       } else if (info.filter > 14 && square.way < 6) {
         const to = around[square.way];
         if (to >= 0 && to < size && filter[cells[to]] < 15 && sky[to] + lamp[to] > 0) { s = sky[to]; l = lamp[to]; }
@@ -521,10 +551,10 @@ async function tile({ x, z, cut = 9999 }) {
       const other = cells[to];
       if (same(to) || full[other] || other === NOTHING || infos[other]?.same) continue;
       const lit = light(to);
-      if (lit[0] || lit[1]) quad(side, points, lit);
+      if (to >= size || open[to]) quad(side, points, lit);
     }
     const below = at - layer;
-    if (below >= 0 && !same(below) && !full[cells[below]] && (sky[below] || lamp[below])) quad(0, [[0, 0, 16], [0, 0, 0], [16, 0, 0], [16, 0, 16]], light(below));
+    if (below >= 0 && !same(below) && !full[cells[below]] && open[below]) quad(0, [[0, 0, 16], [0, 0, 0], [16, 0, 0], [16, 0, 16]], light(below));
   }
 
   // Calm water in large squares too

@@ -79,7 +79,7 @@ const crewSize = clamp((navigator.hardwareConcurrency || 4) - 1, 1, touch ? 2 : 
 
 function startCrew() {
   while (crew.length < crewSize) {
-    const member = { worker: new Worker("assets/js/world-build.js?v=1"), jobs: new Map(), busy: 0, next: 0 };
+    const member = { worker: new Worker("assets/js/world-build.js?v=2"), jobs: new Map(), busy: 0, next: 0 };
     member.send = (job, options = {}) => new Promise((resolve, reject) => {
       const id = ++member.next;
       member.jobs.set(id, { resolve, reject });
