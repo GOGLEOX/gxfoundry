@@ -25,7 +25,7 @@ async function startShowcase() {
     }
 
     const fresh = document.createElement("template");
-    fresh.innerHTML = showcaseHTML(mod, showcases[slug], { isPack, mods, news });
+    fresh.innerHTML = showcaseHTML(mod, showcases[slug], { isPack, mods, packs, news });
     if (squash(fresh.innerHTML) !== squash(main.innerHTML)) main.replaceChildren(fresh.content);
     document.title = `${mod.name} | GOGLEOX Foundry`;
     setUpViewer(slug, showcases[slug].pictures);
@@ -39,7 +39,7 @@ function squash(html) {
   return html.replace(/\s+/g, " ").trim();
 }
 
-function showcaseHTML(mod, showcase, { isPack, mods, news }) {
+function showcaseHTML(mod, showcase, { isPack, mods, packs, news }) {
   const slug = mod.slug;
   const listPage = `${ROOT}${isPack ? "modpacks.html" : "mods.html"}`;
   const listName = isPack ? "mod packs" : "mods";
@@ -65,23 +65,23 @@ function showcaseHTML(mod, showcase, { isPack, mods, news }) {
     </section>
 
     <section class="wrap showcase-intro">
-      ${picture(slug, cover, 0)}
+      ${cover ? picture(slug, cover, 0) : ""}
       <div class="showcase-copy">${showcase.intro.map(text => `<p>${escapeHTML(text)}</p>`).join("")}</div>
     </section>
 
     ${showcase.video ? video(slug, showcase.video) : ""}
 
-    <section class="wrap">
+    ${pictures.length ? `<section class="wrap">
       <h2>${isPack ? "Places in the pack" : "See it in game"}</h2>
       <div class="gallery">${pictures.map((item, index) => picture(slug, item, index + 1)).join("")}</div>
       <p class="meta gallery-credit">${escapeHTML(showcase.credit)}</p>
-    </section>
+    </section>` : ""}
 
     <section class="wrap showcase-details">
-      <div>
+      ${showcase.steps ? `<div>
         <h2>${isPack ? "Getting started" : "How it works"}</h2>
         <ol>${listItems(showcase.steps)}</ol>
-      </div>
+      </div>` : ""}
       <div>
         <h2>Good to know</h2>
         <ul>${listItems(showcase.notes)}</ul>
@@ -89,8 +89,9 @@ function showcaseHTML(mod, showcase, { isPack, mods, news }) {
     </section>
 
     ${showcase.commands ? table("Commands", ["Command", "What it does"], showcase.commands) : ""}
-    ${table(showcase.settingsTitle || "Main settings", showcase.settingsHead || ["Setting", "Default", "What it does"], showcase.settings)}
-    ${showcase.foundryMods ? foundryMods(mods.filter(item => showcase.foundryMods.includes(item.slug))) : ""}
+    ${!showcase.settings ? "" : table(showcase.settingsTitle || "Main settings", showcase.settingsHead || ["Setting", "Default", "What it does"], showcase.settings)}
+    ${showcase.foundryMods ? projectList("Foundry mods in this pack", mods.filter(item => showcase.foundryMods.includes(item.slug))) : ""}
+    ${showcase.related ? projectList(showcase.relatedTitle || "Goes well with", [...mods, ...packs].filter(item => showcase.related.includes(item.slug)), packs) : ""}
 
     ${!isPack && !inDevelopment(mod) ? installSteps(mod, showcase.side) : ""}
 
@@ -143,14 +144,14 @@ function installSteps(mod, side) {
   `;
 }
 
-function foundryMods(mods) {
+function projectList(title, items, packs = []) {
   return `
     <section class="wrap">
-      <h2>Foundry mods in this pack</h2>
+      <h2>${escapeHTML(title)}</h2>
       <ul class="catalog-list pack-mods">
-        ${mods.map(mod => `
+        ${items.map(mod => `
           <li>
-            <div class="entry-head"><a href="${escapeHTML(projectPage(mod))}">${escapeHTML(mod.name)}</a></div>
+            <div class="entry-head"><a href="${escapeHTML(projectPage(mod, packs.includes(mod)))}">${escapeHTML(mod.name)}</a>${packs.includes(mod) ? ' <span class="meta">Mod pack</span>' : ""}</div>
             <p>${escapeHTML(mod.tagline)}</p>
           </li>
         `).join("")}

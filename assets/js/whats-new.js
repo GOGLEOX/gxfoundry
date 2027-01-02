@@ -17,7 +17,7 @@ Promise.all(["news", "mods", "modpacks"].map(loadData))
       </article>
     `).join("");
 
-    const upcoming = [...projects.values()].filter(inDevelopment);
+    const upcoming = [...projects.values()].filter(project => inDevelopment(project) && project.showcase);
     document.getElementById("upcoming-list").innerHTML = upcoming.map(project => `
       <li>
         <img src="${escapeHTML(project.showcase)}" alt="" width="112" height="63">

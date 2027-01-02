@@ -111,6 +111,7 @@ function modCard(mod, { isPack = false, heading = "h2" } = {}) {
           </div>
         </details>` : ""}
         <div class="actions">
+          ${mod.page && !mod.preview ? `<a class="btn secondary" href="${escapeHTML(projectPage(mod, isPack))}">See details</a>` : ""}
           ${links || `<span class="meta">${inDevelopment(mod) ? "Not released yet" : "No download available"}</span>`}
           ${mod.license ? `<span class="meta">License: ${escapeHTML(mod.license)}</span>` : ""}
         </div>

@@ -434,6 +434,153 @@
     "notice": "Early alpha. There's no release to download yet, and features may change. The pictures use our own shader and texture packs, which aren't released yet."
   },
   {
+    "name": "Company Town",
+    "slug": "company-town",
+    "page": "mod/company-town.html",
+    "showcase": "assets/img/gallery/company-town/card.webp",
+    "preview": "assets/img/gallery/company-town/port-authority-small.webp",
+    "icon": "assets/img/mods/company-town.webp",
+    "iconBackground": "#181818",
+    "status": "Planned Release",
+    "license": "MIT",
+    "tagline": "Run a mining company in any world.",
+    "summary": "Sell on a live market, win contracts, pump oil and found towns. Or play one of five maps, where residents work, marry, gossip and raise children. It needs no other mods.",
+    "loaders": [
+      "Forge"
+    ],
+    "minecraftVersions": [
+      "1.20.1"
+    ],
+    "categories": [
+      "Economy",
+      "World Gen",
+      "Adventure"
+    ],
+    "features": [
+      "A market with more than 50 goods that reacts to what you sell",
+      "Contracts, licences, oil and gas",
+      "Five ready-made maps with residents who have homes, jobs and opinions",
+      "Homes to buy and 21 blueprints for your own land",
+      "Found a town and grow it into a city",
+      "A phone and nine computers"
+    ],
+    "bestFor": "Economy players, builders, co-op companies, and anyone who wants a town that feels lived in.",
+    "links": {
+      "curseforge": "",
+      "github": "",
+      "modrinth": ""
+    },
+    "notice": "Its first release will be a beta. There's no download to link to yet."
+  },
+  {
+    "name": "Curbside",
+    "slug": "curbside",
+    "page": "mod/curbside.html",
+    "showcase": "assets/img/gallery/curbside/card.webp",
+    "preview": "assets/img/gallery/curbside/the-truck-arrives-small.webp",
+    "icon": "assets/img/mods/curbside.webp",
+    "iconBackground": "#181818",
+    "status": "Planned Release",
+    "license": "MIT",
+    "tagline": "Order it. Then watch it arrive.",
+    "summary": "Shop from a tablet and a truck brings your order. Couriers carry real parcels to your door, and planes drop crates where no truck can go. Sell your old gear to buyers who haggle.",
+    "loaders": [
+      "Forge"
+    ],
+    "minecraftVersions": [
+      "1.20.1"
+    ],
+    "categories": [
+      "Economy",
+      "Utility",
+      "Multiplayer"
+    ],
+    "features": [
+      "Two stores, with four delivery speeds",
+      "Trucks, couriers and cargo planes that bring real parcels",
+      "A trade counter for ore, metal, crops and mob drops",
+      "Second Shift, where buyers haggle over used gear",
+      "Goods from your other mods in the stores"
+    ],
+    "bestFor": "Economy servers, builders who run out of blocks, and modpacks.",
+    "links": {
+      "curseforge": "",
+      "github": "",
+      "modrinth": ""
+    },
+    "notice": "Its first release will be a beta. There's no download to link to yet."
+  },
+  {
+    "name": "Haul Roads",
+    "slug": "haul-roads",
+    "page": "mod/haul-roads.html",
+    "showcase": "assets/img/gallery/haul-roads/card.webp",
+    "preview": "assets/img/gallery/haul-roads/titan-on-the-bridge-small.webp",
+    "icon": "assets/img/mods/haul-roads.webp",
+    "iconBackground": "#181818",
+    "status": "Planned Release",
+    "license": "MIT",
+    "tagline": "Plan the road. A crew builds it.",
+    "summary": "Stake out a route and a crew builds it, with smooth slopes, cuts, tunnels and four kinds of bridge. Then drive a giant loader and haul truck down it, with every block they carry in plain view.",
+    "loaders": [
+      "Forge"
+    ],
+    "minecraftVersions": [
+      "1.20.1"
+    ],
+    "categories": [
+      "Technology",
+      "Transport",
+      "Building"
+    ],
+    "features": [
+      "Roads that bend through the stakes you set",
+      "Beam, arch, truss and suspension bridges",
+      "Lit tunnels, sealed against water and lava",
+      "Ten slope blocks for a road without bumps",
+      "The Titan Loader and the Titan Haul Truck"
+    ],
+    "bestFor": "Builders, miners, and worlds with a lot of hills.",
+    "links": {
+      "curseforge": "",
+      "github": "",
+      "modrinth": ""
+    },
+    "notice": "Its first release will be a beta. There's no download to link to yet."
+  },
+  {
+    "name": "Overburden Library",
+    "slug": "overburden-library",
+    "page": "mod/overburden-library.html",
+    "icon": "assets/img/mods/overburden-library.webp",
+    "iconBackground": "#181818",
+    "status": "Planned Release",
+    "license": "MIT",
+    "tagline": "The support file for the Overburden mod pack.",
+    "summary": "Holds the pack's title screen, texture pack and key layout. There's no gameplay in it, so you only need it if you play Overburden.",
+    "loaders": [
+      "Forge"
+    ],
+    "minecraftVersions": [
+      "1.20.1"
+    ],
+    "categories": [
+      "Library"
+    ],
+    "features": [
+      "The pack's title art",
+      "Textures for ground, ores, metals and menus",
+      "A key layout where the pack's mods don't clash"
+    ],
+    "bestFor": "The Overburden mod pack only.",
+    "links": {
+      "curseforge": "",
+      "github": "",
+      "modrinth": ""
+    },
+    "notice": "Only needed for the Overburden mod pack. It isn't released yet."
+  },
+  {
     "name": "P.U.P - Passive Until Provoked",
     "slug": "passive-until-provoked",
     "status": "Deprecated",

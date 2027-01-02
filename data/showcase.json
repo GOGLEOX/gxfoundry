@@ -636,6 +636,436 @@
     ],
     "credit": "Shown with GOGLEOX's own shader and texture packs, which aren't released yet."
   },
+  "company-town": {
+    "intro": [
+      "Most economy mods give you a shop menu. Company Town gives you a company, and something to spend the money on. Dig, sell, take contracts, find oil and work your way up from a shack to a mansion.",
+      "It works in any world, old or new. If you'd rather start in a town that's already there, five maps come with it, from a green island to a frozen fjord. The larger ones have over 100 residents."
+    ],
+    "pictures": [
+      {
+        "file": "port-authority",
+        "title": "Port Authority",
+        "text": "Licences, contracts and exports. Most careers start here.",
+        "alt": "A modern office building with a large Port Authority sign and an anchor, next to a cherry tree"
+      },
+      {
+        "file": "market-street",
+        "title": "Market Street",
+        "text": "Shops open on the minute and close at night.",
+        "alt": "A street of shops with a jeweller on the left, a tavern on the right, and a resident walking along the pavement"
+      },
+      {
+        "file": "after-school",
+        "title": "After school",
+        "text": "Children have lessons, then play tag. Their parents have opinions about it.",
+        "alt": "A market square where a carpenter asks a child: Does your mother know you are up there?"
+      },
+      {
+        "file": "highcrest-mansion",
+        "title": "Highcrest Mansion",
+        "text": "Homes go from a $600 shack to a $3,500,000 mansion.",
+        "alt": "A white mansion at the end of a long drive, with a For Sale sign at the gate"
+      },
+      {
+        "file": "inside-the-glasshouse",
+        "title": "Inside the Glasshouse",
+        "text": "Every room is planned and furnished.",
+        "alt": "A living room with wooden floors, sofas, a staircase and a television on the wall"
+      },
+      {
+        "file": "harbour-realty",
+        "title": "Harbour Realty",
+        "text": "Homes for sale are locked, so book a viewing here.",
+        "alt": "A real estate office with a red Harbour Realty sign on a street corner"
+      },
+      {
+        "file": "the-agent-at-her-desk",
+        "title": "The agent at her desk",
+        "text": "She meets you at the home and walks you through each room.",
+        "alt": "A property agent sitting at a desk with a computer inside the real estate office"
+      },
+      {
+        "file": "the-low-lamp",
+        "title": "The Low Lamp",
+        "text": "The tavern fills up after work. Buy a round.",
+        "alt": "A candlelit tavern full of residents, with the tavern keeper and a cook in front"
+      },
+      {
+        "file": "the-yacht",
+        "title": "The yacht",
+        "text": "Yes, you can buy it. It has an owner's deck.",
+        "alt": "A white yacht with a pool on deck, moored over a coral reef"
+      },
+      {
+        "file": "company-page",
+        "title": "Your company",
+        "text": "Money, licences, staff and activity in one place.",
+        "alt": "The company screen for Azure Mining Co., with its balance, licence upgrade and recent activity"
+      },
+      {
+        "file": "the-phone",
+        "title": "A phone that works",
+        "text": "Message people, take photos, check the weather and your account.",
+        "alt": "A phone screen with the time, the company balance and rows of apps"
+      }
+    ],
+    "steps": [
+      "Found your company and sell what you dig. Flood the market and the price drops, then recovers over the next days.",
+      "Take contracts. They pay above market price, and a better licence opens bigger ones.",
+      "Buy a home, order a finished building from a blueprint, or charter a settlement and grow it from an outpost to a city."
+    ],
+    "settingsTitle": "What's inside",
+    "settingsHead": [
+      "Area",
+      "Includes"
+    ],
+    "settings": [
+      [
+        "Business",
+        "More than 50 goods, contracts with deadlines, five licences and three rival companies"
+      ],
+      [
+        "Oil and gas",
+        "Survey Scanner, pumpjack, refinery and diesel"
+      ],
+      [
+        "Maps",
+        "Island, Frostline, Archipelago, Red Basin and Blank"
+      ],
+      [
+        "Homes",
+        "45 homes and 32 lots on the main island, and 21 blueprints"
+      ],
+      [
+        "People",
+        "Families, friends, rivals, a port board and a tavern"
+      ],
+      [
+        "Towns",
+        "Crews to hire, claims to bid for, relics and a museum"
+      ],
+      [
+        "Hazards",
+        "Cave-ins, floods and gas. You can switch them off"
+      ]
+    ],
+    "notes": [
+      "It's a beta, so back up your world before you update.",
+      "To use one of the maps, press Company maps on the Create World screen.",
+      "In your own worlds, your main menu, controls and textures stay as they are.",
+      "Dedicated servers are supported. Found one company together, or compete.",
+      "It has its own oil, fuel and power, and each of those steps aside when another mod already provides it.",
+      "Modpacks are welcome to use it. Goods, prices, shops, property and blueprints are datapack files."
+    ],
+    "side": "both",
+    "requirements": [
+      [
+        "Version",
+        "0.10.0, not released yet"
+      ],
+      [
+        "Forge",
+        "47.2 or newer, for 1.20.1"
+      ],
+      [
+        "Java",
+        "17"
+      ],
+      [
+        "Install on",
+        "The server and every client"
+      ],
+      [
+        "Optional",
+        "WATERMeDIA and WATERMeDIA: Binaries, for videos on televisions. Earthworks: Construction Fleet"
+      ]
+    ],
+    "related": [
+      "curbside",
+      "haul-roads",
+      "overburden"
+    ],
+    "credit": "In-game screenshots. The residents and shops are on the maps that come with the mod."
+  },
+  "curbside": {
+    "intro": [
+      "No items appear out of thin air. Order from a tablet, and a truck drives up, the crew gets out and the parcels are carried to your door. If it's too far, too steep or an island, a cargo plane drops crates by parachute.",
+      "Curbside brings its own money, and every player starts with $250. Sell ore, metal, crops and mob drops at the trade counter to earn more. Spending unlocks memberships with better goods."
+    ],
+    "pictures": [
+      {
+        "file": "the-truck-arrives",
+        "title": "The truck arrives",
+        "text": "You order it, a truck brings it.",
+        "alt": "A white and green Parcelport delivery truck parked on grass"
+      },
+      {
+        "file": "a-courier-with-a-parcel",
+        "title": "A courier with your parcel",
+        "text": "The crew gets out and carries it to your door or your drop pad.",
+        "alt": "A courier in a green and yellow uniform carrying a parcel in front of the truck"
+      },
+      {
+        "file": "parcelport",
+        "title": "Parcelport",
+        "text": "Tools, building blocks, food, plants, lights and decoration.",
+        "alt": "The Parcelport store, showing tools with prices and Add to cart buttons"
+      },
+      {
+        "file": "cart-and-delivery-speeds",
+        "title": "Pick a speed",
+        "text": "Freight, standard, express, or free pickup at the depot.",
+        "alt": "A cart with one iron shovel and four delivery choices, from free pickup to a $75 express delivery"
+      },
+      {
+        "file": "parts-for-a-whole-machine",
+        "title": "Parts for a whole machine",
+        "text": "Pick a machine at Torque Depot and order its whole parts list with one button.",
+        "alt": "The Torque Depot store, showing a list of machines to order parts for"
+      },
+      {
+        "file": "trade-counter",
+        "title": "Trade counter",
+        "text": "Sell ore, metal, crops and mob drops. Prices slip as you sell and recover over the next days.",
+        "alt": "The trade counter screen, listing prices for raw copper, cobblestone, gravel and other goods"
+      },
+      {
+        "file": "second-shift",
+        "title": "Second Shift",
+        "text": "Put your used gear up for sale and wait for someone to haggle.",
+        "alt": "The Second Shift app, offering a used diamond chestplate for sale for $583 to $894"
+      }
+    ],
+    "steps": [
+      "Craft a Curbside Tablet or an Order Terminal and open the stores.",
+      "Fill your cart and pick a delivery speed.",
+      "When the parcel arrives, right-click it to open it."
+    ],
+    "commands": [
+      [
+        "/curbside invite",
+        "Invites someone to share your account"
+      ],
+      [
+        "/curbside join",
+        "Joins an account you were invited to"
+      ],
+      [
+        "/curbside pay",
+        "Sends money to another player"
+      ],
+      [
+        "/curbside depot",
+        "Operators: moves the depot"
+      ]
+    ],
+    "settingsTitle": "The stores",
+    "settingsHead": [
+      "Place",
+      "What it does"
+    ],
+    "settings": [
+      [
+        "Parcelport",
+        "Tools, building blocks, food, plants, lights and decoration"
+      ],
+      [
+        "Torque Depot",
+        "Metals, redstone and parts, with whole parts lists for machines"
+      ],
+      [
+        "Second Shift",
+        "Sells your used gear to buyers who haggle"
+      ],
+      [
+        "Trade counter",
+        "Buys your ore, metal, crops and mob drops"
+      ]
+    ],
+    "notes": [
+      "It's a beta, so back up your world before you update.",
+      "Trucks don't need roads. They pick level ground to park on.",
+      "With Company Town installed, it uses your company's account, addresses and streets.",
+      "Prices, delivery times, starting money and every item can be changed in config/curbside-common.toml.",
+      "If you used the earlier Supply test builds, remove that jar first. Open orders and accounts don't carry over."
+    ],
+    "side": "both",
+    "requirements": [
+      [
+        "Version",
+        "1.0.0, not released yet"
+      ],
+      [
+        "Forge",
+        "47.2 or newer, for 1.20.1"
+      ],
+      [
+        "Java",
+        "17"
+      ],
+      [
+        "Install on",
+        "The server and every client"
+      ],
+      [
+        "Optional",
+        "Company Town 0.10.0 or newer"
+      ]
+    ],
+    "related": [
+      "company-town",
+      "haul-roads",
+      "overburden"
+    ],
+    "credit": "In-game screenshots. Prices in the pictures can be changed in the config."
+  },
+  "haul-roads": {
+    "intro": [
+      "Building a road by hand means a lot of stairs. With Haul Roads you set a few stakes, look at the plan, and a crew builds it over time from a chest you link.",
+      "Then there's something to drive on it. The Titan Loader digs real blocks with its bucket, and the Titan Haul Truck carries them where everyone can see them."
+    ],
+    "pictures": [
+      {
+        "file": "titan-on-the-bridge",
+        "title": "Titan on the bridge",
+        "text": "A loaded haul truck on a road the crew built.",
+        "alt": "A giant yellow haul truck full of blocks crossing a red suspension bridge between snowy cliffs"
+      },
+      {
+        "file": "the-plan-before-building",
+        "title": "See it first",
+        "text": "Blue is road, orange is bridge and red gets dug up.",
+        "alt": "A see-through plan of a road and bridge in blue and orange across a frozen valley"
+      },
+      {
+        "file": "a-full-load",
+        "title": "A full load",
+        "text": "You see the blocks it carries, heaped as high as it is full.",
+        "alt": "The back of a haul truck loaded with blocks, driving between red bridge cables"
+      },
+      {
+        "file": "titan-haul-truck",
+        "title": "Titan Haul Truck",
+        "text": "216 slots and a tipping bed.",
+        "alt": "The front of the yellow Titan haul truck on the bridge"
+      },
+      {
+        "file": "smooth-road-deck",
+        "title": "No bumps",
+        "text": "The road stays smooth from one end to the other.",
+        "alt": "A dark, flat road running across a red suspension bridge"
+      },
+      {
+        "file": "suspension-bridge",
+        "title": "Suspension bridge",
+        "text": "One of four bridge styles. The others are beam, arch and truss.",
+        "alt": "A red suspension bridge with a yellow truck on it, over a frozen river"
+      }
+    ],
+    "steps": [
+      "Right-click the ground with the Route Planner to set stakes. With three or more, the road bends smoothly through all of them.",
+      "Open the plan. It lists length, steepness and materials, and you choose the width, surface, lights and bridge style.",
+      "Link a chest with materials and the crew starts. Everything they dig goes back in the chest."
+    ],
+    "settingsTitle": "What's in it",
+    "settingsHead": [
+      "Part",
+      "What it does"
+    ],
+    "settings": [
+      [
+        "Auto mode",
+        "Bridges drops that are too deep to fill and tunnels through hills that are too tall to cut"
+      ],
+      [
+        "Slopes",
+        "Ten blocks that bend to meet their neighbors, in gravel, concrete, stone brick, deepslate, smooth stone, oak and spruce"
+      ],
+      [
+        "Titan Loader",
+        "Lower the bucket and drive into the bank. It digs real blocks"
+      ],
+      [
+        "Titan Haul Truck",
+        "216 slots and a tipping bed. Hoppers and pipes can fill and empty it"
+      ]
+    ],
+    "notes": [
+      "It's a beta, so back up your world before you update.",
+      "Crews skip ground you couldn't change by hand.",
+      "The keys show beside the hotbar while you drive. Change them under Controls.",
+      "With Earthworks: Construction Fleet installed, its trucks show their loads too, and asphalt slopes appear. With Company Town, the dealer sells the equipment.",
+      "If you used the earlier Heavy Haul or Right of Way test builds, remove those jars. Their blocks and machines don't carry over."
+    ],
+    "side": "both",
+    "requirements": [
+      [
+        "Version",
+        "1.0.0, not released yet"
+      ],
+      [
+        "Forge",
+        "47.2 or newer, for 1.20.1"
+      ],
+      [
+        "Java",
+        "17"
+      ],
+      [
+        "Install on",
+        "The server and every client"
+      ],
+      [
+        "Optional",
+        "Earthworks: Construction Fleet, Company Town"
+      ]
+    ],
+    "related": [
+      "company-town",
+      "curbside",
+      "overburden"
+    ],
+    "credit": "In-game screenshots."
+  },
+  "overburden-library": {
+    "intro": [
+      "This is the support file for the Overburden mod pack. It holds the pack's title screen, its textures for ground, ores, metals and menus, and a key layout where the pack's mods don't clash.",
+      "There's no gameplay in it. If you aren't playing Overburden, you don't need it."
+    ],
+    "pictures": [],
+    "notes": [
+      "Looking for the company, the town or the trucks? Those are in Company Town, Haul Roads and Curbside. Each of them works without this file.",
+      "It also tells Company Town to show its full-screen menus."
+    ],
+    "side": "both",
+    "requirements": [
+      [
+        "Version",
+        "0.0.1, not released yet"
+      ],
+      [
+        "Forge",
+        "47.2 or newer, for 1.20.1"
+      ],
+      [
+        "Java",
+        "17"
+      ],
+      [
+        "Install on",
+        "The server and every client"
+      ],
+      [
+        "Needs",
+        "Company Town 0.10.0 or newer"
+      ]
+    ],
+    "relatedTitle": "Made for",
+    "related": [
+      "overburden"
+    ],
+    "credit": ""
+  },
   "cartographers-oath": {
     "intro": [
       "Earlier surveyors mapped this coast, and none of their maps match. Your job is to work out why. The story is told through quests, NPC dialogue, abandoned camps and journal pages.",
@@ -944,6 +1374,7 @@
       "Multiplayer needs more testing before release.",
       "A handbook in the game explains each system."
     ],
+    "foundryMods": ["company-town", "curbside", "haul-roads", "overburden-library"],
     "requirements": [
       [
         "Current build",

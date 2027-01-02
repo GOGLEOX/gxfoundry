@@ -54,13 +54,13 @@ function build(mod, isPack) {
   <meta property="og:image" content="${picture}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${escapeHTML(showcases[mod.slug].pictures[0].alt)}">
+  <meta property="og:image:alt" content="${escapeHTML(showcases[mod.slug].pictures[0]?.alt || mod.name)}">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="canonical" href="${url}">
   <link rel="icon"`);
   page = swap(page, `<a href="../${list}">`, `<a href="../${list}" aria-current="true">`);
-  page = swap(page, /<main id="main">[\s\S]*<\/main>/, `<main id="main" data-kind="${isPack ? "pack" : "mod"}" data-slug="${mod.slug}">${showcaseHTML(mod, showcases[mod.slug], { isPack, mods, news })}</main>`);
+  page = swap(page, /<main id="main">[\s\S]*<\/main>/, `<main id="main" data-kind="${isPack ? "pack" : "mod"}" data-slug="${mod.slug}">${showcaseHTML(mod, showcases[mod.slug], { isPack, mods, packs, news })}</main>`);
 
   fs.mkdirSync(path.dirname(path.join(top, mod.page)), { recursive: true });
   fs.writeFileSync(path.join(top, mod.page), page.replace(/[ \t]+$/gm, ""));
