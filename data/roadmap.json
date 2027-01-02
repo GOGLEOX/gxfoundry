@@ -3,11 +3,10 @@
     "phase": "Now",
     "title": "Finish what is in progress",
     "status": "Active",
-    "focus": "Server Medic, Company Town, Curbside, Haul Roads, Handback, Phosphene and Overburden",
-    "description": "Several mods and a mod pack are being finished, alongside fixes for the mods that are already out.",
+    "focus": "Server Medic, Handback, Phosphene and Overburden",
+    "description": "Three mods and a mod pack are being finished, alongside fixes for the mods that are already out.",
     "items": [
       "Release Server Medic for Forge 1.20.1, planned for January 4th",
-      "Release Company Town, Curbside and Haul Roads for Forge 1.20.1",
       "Test Handback on all five Minecraft versions before its first release",
       "Keep building Phosphene, an early alpha for Forge 1.20.1",
       "Get the Overburden mod pack ready for CurseForge",

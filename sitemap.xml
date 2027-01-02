@@ -124,26 +124,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gogleox.github.io/gxfoundry/mod/company-town.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gogleox.github.io/gxfoundry/mod/curbside.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gogleox.github.io/gxfoundry/mod/haul-roads.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gogleox.github.io/gxfoundry/mod/overburden-library.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://gogleox.github.io/gxfoundry/pack/cartographers-oath.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
