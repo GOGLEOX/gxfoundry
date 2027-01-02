@@ -59,6 +59,7 @@ Mods are in active development for Forge 1.20.1 and NeoForge 1.21.1 (essential),
 │  └─ icons/
 │
 ├─ data/
+│  ├─ discord.json
 │  ├─ modpacks.json
 │  ├─ mods.json
 │  ├─ news.json
@@ -106,6 +107,10 @@ Each mod and mod pack has a page in `mod/` or `pack/`. After a change to `mods.j
 To add a page, set `page` in `mods.json` or `modpacks.json`, add the details to `showcase.json`, and put a 1200 by 630 picture in `assets/img/share/mod/` or `assets/img/share/pack/`. Without `page`, the card opens `showcase.html` instead.
 
 To announce a release, add it to the top of `data/news.json`. It shows on What's New, on the mod's own page and in the feed.
+
+## Discord Card
+
+The home page shows the latest messages from one public Discord channel. `assets/js/discord.js` draws it from the address in `data/discord.json`, which is the Foundry bot's feed. With no address, or while the feed is off, the card stays hidden. The channel is chosen in Discord with the bot's `/setup` command.
 
 ## Preview Pictures
 

@@ -325,6 +325,31 @@ main > section:last-child { padding-bottom: clamp(56px, 7vw, 96px); }
   padding: clamp(24px, 4vw, 48px);
 }
 
+/* Discord card */
+
+.chat { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); background: var(--steel); clip-path: var(--cut); }
+.chat h3 { font-size: 20px; line-height: 28px; }
+.chat-log { display: grid; align-content: start; gap: 8px; padding: clamp(24px, 3vw, 32px); }
+.chat-log ul { padding: 0; list-style: none; }
+.chat-log li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 12px 0; }
+.chat-log li.featured { box-shadow: inset 2px 0 0 var(--amber); padding-left: 14px; }
+.chat-log img { width: 40px; height: 40px; border-radius: 50%; background: var(--black); }
+.chat-log p { font-size: 15px; line-height: 23px; overflow-wrap: anywhere; }
+.chat-log code { padding: 1px 5px; background: var(--black); font-size: 14px; }
+.chat-log .meta { font-size: 14px; line-height: 20px; }
+.chat-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.chat-bot { padding: 0 6px; color: var(--amber); background: var(--black); font-size: 12px; line-height: 20px; }
+.chat-online { color: var(--iron); font-weight: 600; }
+.chat-online::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: var(--orange); }
+
+.chat-side { display: flex; flex-direction: column; gap: 24px; padding: clamp(24px, 3vw, 32px); background: var(--well); }
+.chat-side p { font-size: 15px; line-height: 23px; }
+.chat-side > div:first-child p { margin-top: 8px; color: var(--iron); }
+.heat { display: grid; gap: 10px; }
+.heat > p:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.heat-bar { height: 14px; background: var(--black); }
+.heat-bar span { display: block; height: 100%; min-width: 4px; background: linear-gradient(90deg, var(--ember), var(--orange) 60%, var(--amber)); }
+
 .points {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -618,7 +643,7 @@ figcaption strong { display: block; color: var(--white); font: 700 20px/28px var
 
 /* Windows high contrast mode drops background colors, so draw the edges */
 @media (forced-colors: active) {
-  .btn, .badge, .nav-menu ul, .mod-card, .tool-card, .version, .phase.current, .feature { border: 1px solid; clip-path: none; }
+  .btn, .badge, .nav-menu ul, .mod-card, .tool-card, .version, .phase.current, .feature, .chat, .heat-bar { border: 1px solid; clip-path: none; }
   .site-header nav a[aria-current] { border-bottom: 2px solid; }
 }
 
@@ -631,6 +656,7 @@ figcaption strong { display: block; color: var(--white); font: 700 20px/28px var
 @media (max-width: 760px) {
   .hero .wrap,
   .feature,
+  .chat,
   .points,
   .catalog-list,
   .faq,
