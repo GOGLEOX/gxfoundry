@@ -15,26 +15,27 @@
     "steps": [
       "Leave something smelting, cooking or growing near your bed. The default range is two chunks around whoever is sleeping.",
       "Sleep through the night as usual. Nothing new to craft or place.",
-      "In the morning, each furnace has moved up to 200 ticks further, which is one normal smelt. Campfires get 40 ticks, and up to 32 crops get one chance to grow."
+      "In the morning, each furnace has moved up to 200 ticks further, which is one normal smelt. Campfires get 600 ticks, enough to cook food from raw to done, and up to 32 crops get one chance to grow."
     ],
     "settings": [
       ["processingRadius", "2", "Chunks around each sleeper that get the push"],
       ["furnaceBonusTicks", "200", "Extra progress per furnace"],
-      ["campfireBonusTicks", "40", "Extra cooking time per campfire"],
+      ["campfireBonusTicks", "600", "Extra cooking time per campfire"],
       ["cropGrowthAttempts", "1", "Chances to grow for each chosen crop"],
       ["maxCropOperations", "32", "Crops that can be chosen per sleep"],
       ["maxTotalOperationsPerSleep", "128", "Furnaces, campfires and crops handled per sleep, combined"]
     ],
     "notes": [
-      "This is an alpha. Some modded machines don't respond correctly yet, and multiplayer balance still needs work.",
-      "Furnaces still need fuel. Empty ones and ones without fuel are skipped.",
-      "Restart after editing the config. Changes may not apply while the game is running.",
-      "Version 0.0.2-alpha can show a server as incompatible to players who don't have the mod. That's fixed for the next version.",
+      "Most modded crops grow too. Crops with their own growth code, like Farmer's Delight tomatoes, don't. Neither do modded machines that aren't built on the vanilla furnace.",
+      "Furnaces still need fuel. Empty ones, full ones and ones without fuel are skipped.",
+      "Config changes apply at the next sleep, without a restart.",
+      "When several players sleep, they take turns, so one big base doesn't use up the night.",
+      "Updating from an alpha keeps your campfire setting. Set campfireBonusTicks to 600 to get the new default.",
       "Coming from Blink, the mod's old name? The mod ID changed, so old config files may need renaming or regenerating."
     ],
     "side": "server only",
     "requirements": [
-      ["Version", "0.0.2-alpha"],
+      ["Version", "1.0.0"],
       ["Forge", "47 or newer, for 1.20.1"],
       ["Java", "17"],
       ["Install on", "The server. Players don't need it to join"],
@@ -92,7 +93,7 @@
   "chunk-lock": {
     "intro": [
       "Chunk Lock is land protection for servers that don't want factions, economies, taxes or menus to go with it. Claim the chunk you're standing in, trust the people you build with, and get back to playing.",
-      "Inside a claim, strangers can't break or place blocks, open containers or use buckets. Explosions from TNT, creepers and withers stop at the border too. If you use JourneyMap, claims show up on your map."
+      "Inside a claim, strangers can't break or place blocks, open containers, use buckets, hurt animals or trample crops. Explosions from TNT, creepers and withers stop at the border too. If you use JourneyMap, claims show up on your map."
     ],
     "pictures": [
       { "file": "claim-outline", "title": "See your land", "text": "/chunklock show draws one outline around all your connected chunks.", "alt": "Bright blue vertical lines marking the edge of a claimed homestead" },
@@ -108,7 +109,7 @@
     "steps": [
       "Hold an empty map, sneak and right-click. The chunk you're in is yours. Do it again to give it up. You can also type /chunklock claim.",
       "A map is good for five uses. Hold paper in your other hand to repair it.",
-      "Stand in your chunk and type /chunklock trust with a friend's name. Trust is set per chunk."
+      "Stand in your chunk and type /chunklock trust with a friend's name. Add all at the end to trust them in every chunk you own."
     ],
     "commands": [
       ["/chunklock claim", "Claims the chunk you're in"],
@@ -117,6 +118,7 @@
       ["/chunklock show", "Draws the outline of your connected claims"],
       ["/chunklock trust <player>", "Lets someone build and open containers there"],
       ["/chunklock untrust <player>", "Takes that back"],
+      ["/chunklock trust <player> all", "Trusts someone in every claim you have now. untrust works the same way"],
       ["/chunklock list", "Lists your claims"],
       ["/chunklock inspect", "Admins: shows the owner of each chunk you enter"],
       ["/chunklock admin", "Admins: claim, unclaim, transfer, list and clear claims for other players"]
@@ -128,16 +130,18 @@
       ["allow_claiming_in_nether", "false", "Claims in the Nether. The End has its own setting"],
       ["protect_against_tnt", "true", "Creepers, withers and other explosions have their own settings"],
       ["show_other_player_claims", "true", "Other players' claims on JourneyMap"],
+      ["enable_animal_protection", "true", "Animals and villagers. Trading stays open to everyone"],
+      ["protect_doors_and_switches", "false", "Turn it on to keep strangers from using doors, buttons and levers"],
       ["claim_map_radius", "8", "How far away claims show on JourneyMap, in chunks, from 1 to 32"]
     ],
     "notes": [
       "JourneyMap shows claims up to 8 chunks away, not every claim on the server. Lower claim_map_radius to keep distant bases private.",
       "Out of the box, claiming only works in the Overworld.",
-      "Claims and config files from older versions carry over to 1.1.0."
+      "Claims and config files from older versions carry over to 1.2.0."
     ],
     "side": "both",
     "requirements": [
-      ["Version", "1.1.0"],
+      ["Version", "1.2.0"],
       ["Forge", "47.4.20 or newer, for 1.20.1"],
       ["Java", "17"],
       ["Install on", "The server and every client"],
@@ -169,18 +173,19 @@
       ["maxToolStackSize", "16", "Tools per slot, from 2 to 64"],
       ["enablePickaxes", "true", "Axes, shovels, hoes and swords have their own switches"],
       ["enableModdedTools", "true", "Lets supported modded tools stack too"],
-      ["moddedToolBlacklist", "", "Tools that should never stack"],
+      ["moddedToolBlacklist", "", "Tools that should never stack. Use othermod:* for a whole mod"],
       ["enableAutoRefillOnBreak", "true", "Puts a spare in your hand when a tool breaks"]
     ],
     "notes": [
       "Identical means the same damage, enchantments, name and repair cost.",
       "Mending and most anvil work need a single tool, so split one off first. Renaming a whole stack in an anvil works.",
       "Bows, shears, fishing rods and tridents don't stack.",
+      "On a server, the server's stacking settings apply to everyone. Both sides need 1.1.0 for that, and players with 1.0.0 can still connect.",
       "Tested together with Create, Applied Energistics 2, Mekanism, Sophisticated Backpacks and Storage, Iron Chests, Functional Storage and Farmer's Delight."
     ],
     "side": "both",
     "requirements": [
-      ["Version", "1.0.0"],
+      ["Version", "1.1.0"],
       ["Forge", "47.x, for 1.20.1"],
       ["Java", "17"],
       ["Install on", "The server and every client"]
@@ -206,7 +211,8 @@
     "steps": [
       "Open your inventory and click the paper button. There's also a keybind, unbound at first, that works in creative too.",
       "Pick Whitelist or Blacklist, then shift-click items to add them. Click a filled slot with an empty hand to clear it.",
-      "The Msg button turns the \"ignored\" message on or off."
+      "The Msg button turns the \"ignored\" message on or off.",
+      "Need something on the list? Right-click the paper button to turn the filter off, and again to turn it back on. Your list stays as it was."
     ],
     "settings": [
       ["defaultMode", "BLACKLIST", "Mode for players who haven't set up a filter yet"],
@@ -223,7 +229,7 @@
     ],
     "side": "both",
     "requirements": [
-      ["Version", "1.0.0"],
+      ["Version", "1.1.0"],
       ["Forge", "47.1.3 or newer, for 1.20.1"],
       ["Install on", "The server and every client"]
     ],
@@ -345,13 +351,14 @@
     ],
     "notes": [
       "The blocks keep their Torcherino names in the game.",
-      "Running a dedicated server? Use 1.0.1. Version 1.0.0 crashed servers on startup.",
+      "Running a dedicated server? Use 1.0.2. It checks who may change a torch, and 1.0.0 crashed servers on startup.",
+      "Settings are in config/sci4me/Torcherino.cfg. Restart after changing them.",
       "The torches give off light, so spawners that need darkness won't run next to them. Blaze spawners do.",
       "TorchRedux continues Torcherino and Torcherino (Unofficial). Full credit to their creators and maintainers."
     ],
     "side": "both",
     "requirements": [
-      ["Version", "1.0.1"],
+      ["Version", "1.0.2"],
       ["NeoForge", "20.4.239 or newer, for 1.20.4"],
       ["Install on", "The server and every client, same version on both"]
     ],

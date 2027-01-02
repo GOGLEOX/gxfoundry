@@ -3,10 +3,9 @@
     "phase": "Now",
     "title": "Finish what is in progress",
     "status": "Active",
-    "focus": "Nightshift, Server Medic, Handback and Overburden",
-    "description": "Three mods and a mod pack are being finished, alongside fixes for the mods that are already out.",
+    "focus": "Server Medic, Handback and Overburden",
+    "description": "Two mods and a mod pack are being finished, alongside fixes for the mods that are already out.",
     "items": [
-      "Take Nightshift from alpha to a v1.0.0 release",
       "Release Server Medic for Forge 1.20.1, planned for January 4th",
       "Test Handback on all five Minecraft versions before its first release",
       "Get the Overburden mod pack ready for CurseForge",

@@ -56,7 +56,7 @@
 
     <div class="badges">
       <span class="badge">Forge</span><span class="badge">1.20.1</span>
-      <span class="badge status">Alpha</span>
+      <span class="badge status">Stable</span>
     </div>
 
 
@@ -123,11 +123,11 @@
     <section class="wrap showcase-details">
       <div>
         <h2>How it works</h2>
-        <ol><li>Leave something smelting, cooking or growing near your bed. The default range is two chunks around whoever is sleeping.</li><li>Sleep through the night as usual. Nothing new to craft or place.</li><li>In the morning, each furnace has moved up to 200 ticks further, which is one normal smelt. Campfires get 40 ticks, and up to 32 crops get one chance to grow.</li></ol>
+        <ol><li>Leave something smelting, cooking or growing near your bed. The default range is two chunks around whoever is sleeping.</li><li>Sleep through the night as usual. Nothing new to craft or place.</li><li>In the morning, each furnace has moved up to 200 ticks further, which is one normal smelt. Campfires get 600 ticks, enough to cook food from raw to done, and up to 32 crops get one chance to grow.</li></ol>
       </div>
       <div>
         <h2>Good to know</h2>
-        <ul><li>This is an alpha. Some modded machines don&#039;t respond correctly yet, and multiplayer balance still needs work.</li><li>Furnaces still need fuel. Empty ones and ones without fuel are skipped.</li><li>Restart after editing the config. Changes may not apply while the game is running.</li><li>Version 0.0.2-alpha can show a server as incompatible to players who don&#039;t have the mod. That&#039;s fixed for the next version.</li><li>Coming from Blink, the mod&#039;s old name? The mod ID changed, so old config files may need renaming or regenerating.</li></ul>
+        <ul><li>Most modded crops grow too. Crops with their own growth code, like Farmer&#039;s Delight tomatoes, don&#039;t. Neither do modded machines that aren&#039;t built on the vanilla furnace.</li><li>Furnaces still need fuel. Empty ones, full ones and ones without fuel are skipped.</li><li>Config changes apply at the next sleep, without a restart.</li><li>When several players sleep, they take turns, so one big base doesn&#039;t use up the night.</li><li>Updating from an alpha keeps your campfire setting. Set campfireBonusTicks to 600 to get the new default.</li><li>Coming from Blink, the mod&#039;s old name? The mod ID changed, so old config files may need renaming or regenerating.</li></ul>
       </div>
     </section>
 
@@ -143,7 +143,7 @@
 
             <tr><th scope="row">furnaceBonusTicks</th><td data-label="Default">200</td><td data-label="What it does">Extra progress per furnace</td></tr>
 
-            <tr><th scope="row">campfireBonusTicks</th><td data-label="Default">40</td><td data-label="What it does">Extra cooking time per campfire</td></tr>
+            <tr><th scope="row">campfireBonusTicks</th><td data-label="Default">600</td><td data-label="What it does">Extra cooking time per campfire</td></tr>
 
             <tr><th scope="row">cropGrowthAttempts</th><td data-label="Default">1</td><td data-label="What it does">Chances to grow for each chosen crop</td></tr>
 
@@ -173,7 +173,7 @@
       <h2>What you need</h2>
       <dl class="targets">
         <div><dt>Minecraft</dt><dd>1.20.1</dd></div>
-        <div><dt>Version</dt><dd>0.0.2-alpha</dd></div><div><dt>Forge</dt><dd>47 or newer, for 1.20.1</dd></div><div><dt>Java</dt><dd>17</dd></div><div><dt>Install on</dt><dd>The server. Players don&#039;t need it to join</dd></div><div><dt>Optional</dt><dd>Configured 2.2.3 or newer</dd></div>
+        <div><dt>Version</dt><dd>1.0.0</dd></div><div><dt>Forge</dt><dd>47 or newer, for 1.20.1</dd></div><div><dt>Java</dt><dd>17</dd></div><div><dt>Install on</dt><dd>The server. Players don&#039;t need it to join</dd></div><div><dt>Optional</dt><dd>Configured 2.2.3 or newer</dd></div>
         <div><dt>License</dt><dd>MIT</dd></div>
       </dl>
     </section>
@@ -181,7 +181,7 @@
 
       <section class="wrap">
         <h2>What's changed</h2>
-        <dl class="targets"><div><dt>Nightshift 0.0.2-alpha</dt><dd>December 2026. Fixes for crops, furnaces and campfires.<ul><li>Crops in open fields grow overnight</li><li>One furnace no longer uses up the whole sleep budget</li><li>Furnaces without fuel or anything to smelt are skipped</li><li>Furnaces and campfires on every side of the bed are found</li></ul></dd></div><div><dt>Nightshift 0.0.1-alpha</dt><dd>May 2026. First alpha under the Nightshift name. It was called Blink before.</dd></div></dl>
+        <dl class="targets"><div><dt>Nightshift 1.0.0</dt><dd>January 2027. First full release.<ul><li>Furnaces and campfires nearest the beds go first</li><li>Players who sleep at the same time take turns, so one big base no longer uses up the night</li><li>Small fields and crops under a roof or underground are found</li><li>Most modded crops grow too</li><li>Config changes apply at the next sleep, without a restart</li><li>Campfires cook food all the way in one sleep on new configs</li><li>Players without the mod no longer see the server marked as incompatible</li></ul></dd></div><div><dt>Nightshift 0.0.2-alpha</dt><dd>December 2026. Fixes for crops, furnaces and campfires.<ul><li>Crops in open fields grow overnight</li><li>One furnace no longer uses up the whole sleep budget</li><li>Furnaces without fuel or anything to smelt are skipped</li><li>Furnaces and campfires on every side of the bed are found</li></ul></dd></div><div><dt>Nightshift 0.0.1-alpha</dt><dd>May 2026. First alpha under the Nightshift name. It was called Blink before.</dd></div></dl>
       </section>
 
 

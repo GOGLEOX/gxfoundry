@@ -9,6 +9,41 @@
   <updated>2027-01-02T12:00:00Z</updated>
   <author><name>GOGLEOX Foundry</name></author>
   <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#nightshift-1-0-0</id>
+    <title>Nightshift 1.0.0</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/nightshift.html"/>
+    <updated>2027-01-02T12:00:00Z</updated>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Released January 2027</p><p>First full release.</p><ul><li>Furnaces and campfires nearest the beds go first</li><li>Players who sleep at the same time take turns, so one big base no longer uses up the night</li><li>Small fields and crops under a roof or underground are found</li><li>Most modded crops grow too</li><li>Config changes apply at the next sleep, without a restart</li><li>Campfires cook food all the way in one sleep on new configs</li><li>Players without the mod no longer see the server marked as incompatible</li></ul><p><a href="https://gogleox.github.io/gxfoundry/mod/nightshift.html">See Nightshift</a></p></div></content>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#chunk-lock-1-2-0</id>
+    <title>Chunk Lock 1.2.0</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/chunk-lock.html"/>
+    <updated>2027-01-02T12:00:00Z</updated>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Released January 2027</p><p>Claims protect more than blocks.</p><ul><li>Animals, villagers, armor stands, item frames and crops are protected</li><li>Trust or untrust a player in all your claims at once</li><li>Remove players from a claim while they are offline</li><li>The Claim Stake works without changing the config</li></ul><p><a href="https://gogleox.github.io/gxfoundry/mod/chunk-lock.html">See Chunk Lock</a></p></div></content>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#stacksmith-1-1-0</id>
+    <title>Stacksmith 1.1.0</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/stacksmith.html"/>
+    <updated>2027-01-02T12:00:00Z</updated>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Released January 2027</p><p>Players now use the server&#039;s stacking settings while they&#039;re on it.</p><ul><li>Turning off modded tools in the config now works. If you had it off, modded tools stop stacking after this update</li><li>The blacklist can block a whole mod at once, with othermod:*</li><li>The log warns about items on your lists that don&#039;t exist</li></ul><p><a href="https://gogleox.github.io/gxfoundry/mod/stacksmith.html">See Stacksmith</a></p></div></content>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#pocket-filter-1-1-0</id>
+    <title>Pocket Filter 1.1.0</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/pocket-filter.html"/>
+    <updated>2027-01-02T12:00:00Z</updated>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Released January 2027</p><p>Adds a switch to turn the filter off and on without losing your list.</p><ul><li>Use the On button, right-click the paper icon, or set a key</li><li>Items from a missing mod stay on your list while there is room</li><li>Tells you when the filter is full</li></ul><p><a href="https://gogleox.github.io/gxfoundry/mod/pocket-filter.html">See Pocket Filter</a></p></div></content>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#torchredux-1-0-2</id>
+    <title>TorchRedux 1.0.2</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/torchredux.html"/>
+    <updated>2027-01-02T12:00:00Z</updated>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Released January 2027</p><p>Fixes for servers and the config file.</p><ul><li>Only players who can reach a torch can change it</li><li>The crop speed setting and the blacklists now work</li><li>A mistake in the config stops the game with a clear message, so custom torch tiers stay in your world</li><li>Online mode runs torches while their owner is online</li></ul><p><a href="https://gogleox.github.io/gxfoundry/mod/torchredux.html">See TorchRedux</a></p></div></content>
+  </entry>
+  <entry>
     <id>https://gogleox.github.io/gxfoundry/whats-new.html#five-free-browser-tools</id>
     <title>Five free browser tools</title>
     <link href="https://gogleox.github.io/gxfoundry/tools.html"/>

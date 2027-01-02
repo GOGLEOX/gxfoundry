@@ -2,6 +2,77 @@
   {
     "month": "2027-01",
     "posted": "2027-01-02",
+    "title": "Nightshift 1.0.0",
+    "kind": "mod",
+    "slug": "nightshift",
+    "text": "First full release.",
+    "items": [
+      "Furnaces and campfires nearest the beds go first",
+      "Players who sleep at the same time take turns, so one big base no longer uses up the night",
+      "Small fields and crops under a roof or underground are found",
+      "Most modded crops grow too",
+      "Config changes apply at the next sleep, without a restart",
+      "Campfires cook food all the way in one sleep on new configs",
+      "Players without the mod no longer see the server marked as incompatible"
+    ]
+  },
+  {
+    "month": "2027-01",
+    "posted": "2027-01-02",
+    "title": "Chunk Lock 1.2.0",
+    "kind": "mod",
+    "slug": "chunk-lock",
+    "text": "Claims protect more than blocks.",
+    "items": [
+      "Animals, villagers, armor stands, item frames and crops are protected",
+      "Trust or untrust a player in all your claims at once",
+      "Remove players from a claim while they are offline",
+      "The Claim Stake works without changing the config"
+    ]
+  },
+  {
+    "month": "2027-01",
+    "posted": "2027-01-02",
+    "title": "Stacksmith 1.1.0",
+    "kind": "mod",
+    "slug": "stacksmith",
+    "text": "Players now use the server's stacking settings while they're on it.",
+    "items": [
+      "Turning off modded tools in the config now works. If you had it off, modded tools stop stacking after this update",
+      "The blacklist can block a whole mod at once, with othermod:*",
+      "The log warns about items on your lists that don't exist"
+    ]
+  },
+  {
+    "month": "2027-01",
+    "posted": "2027-01-02",
+    "title": "Pocket Filter 1.1.0",
+    "kind": "mod",
+    "slug": "pocket-filter",
+    "text": "Adds a switch to turn the filter off and on without losing your list.",
+    "items": [
+      "Use the On button, right-click the paper icon, or set a key",
+      "Items from a missing mod stay on your list while there is room",
+      "Tells you when the filter is full"
+    ]
+  },
+  {
+    "month": "2027-01",
+    "posted": "2027-01-02",
+    "title": "TorchRedux 1.0.2",
+    "kind": "mod",
+    "slug": "torchredux",
+    "text": "Fixes for servers and the config file.",
+    "items": [
+      "Only players who can reach a torch can change it",
+      "The crop speed setting and the blacklists now work",
+      "A mistake in the config stops the game with a clear message, so custom torch tiers stay in your world",
+      "Online mode runs torches while their owner is online"
+    ]
+  },
+  {
+    "month": "2027-01",
+    "posted": "2027-01-02",
     "title": "Five free browser tools",
     "kind": "tools",
     "slug": "",

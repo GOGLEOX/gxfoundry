@@ -76,7 +76,7 @@
       <figcaption><strong>See your land</strong> /chunklock show draws one outline around all your connected chunks.</figcaption>
     </figure>
 
-      <div class="showcase-copy"><p>Chunk Lock is land protection for servers that don&#039;t want factions, economies, taxes or menus to go with it. Claim the chunk you&#039;re standing in, trust the people you build with, and get back to playing.</p><p>Inside a claim, strangers can&#039;t break or place blocks, open containers or use buckets. Explosions from TNT, creepers and withers stop at the border too. If you use JourneyMap, claims show up on your map.</p></div>
+      <div class="showcase-copy"><p>Chunk Lock is land protection for servers that don&#039;t want factions, economies, taxes or menus to go with it. Claim the chunk you&#039;re standing in, trust the people you build with, and get back to playing.</p><p>Inside a claim, strangers can&#039;t break or place blocks, open containers, use buckets, hurt animals or trample crops. Explosions from TNT, creepers and withers stop at the border too. If you use JourneyMap, claims show up on your map.</p></div>
     </section>
 
     <section class="wrap">
@@ -144,11 +144,11 @@
     <section class="wrap showcase-details">
       <div>
         <h2>How it works</h2>
-        <ol><li>Hold an empty map, sneak and right-click. The chunk you&#039;re in is yours. Do it again to give it up. You can also type /chunklock claim.</li><li>A map is good for five uses. Hold paper in your other hand to repair it.</li><li>Stand in your chunk and type /chunklock trust with a friend&#039;s name. Trust is set per chunk.</li></ol>
+        <ol><li>Hold an empty map, sneak and right-click. The chunk you&#039;re in is yours. Do it again to give it up. You can also type /chunklock claim.</li><li>A map is good for five uses. Hold paper in your other hand to repair it.</li><li>Stand in your chunk and type /chunklock trust with a friend&#039;s name. Add all at the end to trust them in every chunk you own.</li></ol>
       </div>
       <div>
         <h2>Good to know</h2>
-        <ul><li>JourneyMap shows claims up to 8 chunks away, not every claim on the server. Lower claim_map_radius to keep distant bases private.</li><li>Out of the box, claiming only works in the Overworld.</li><li>Claims and config files from older versions carry over to 1.1.0.</li></ul>
+        <ul><li>JourneyMap shows claims up to 8 chunks away, not every claim on the server. Lower claim_map_radius to keep distant bases private.</li><li>Out of the box, claiming only works in the Overworld.</li><li>Claims and config files from older versions carry over to 1.2.0.</li></ul>
       </div>
     </section>
 
@@ -170,6 +170,8 @@
             <tr><th scope="row">/chunklock trust &lt;player&gt;</th><td data-label="What it does">Lets someone build and open containers there</td></tr>
 
             <tr><th scope="row">/chunklock untrust &lt;player&gt;</th><td data-label="What it does">Takes that back</td></tr>
+
+            <tr><th scope="row">/chunklock trust &lt;player&gt; all</th><td data-label="What it does">Trusts someone in every claim you have now. untrust works the same way</td></tr>
 
             <tr><th scope="row">/chunklock list</th><td data-label="What it does">Lists your claims</td></tr>
 
@@ -200,6 +202,10 @@
 
             <tr><th scope="row">show_other_player_claims</th><td data-label="Default">true</td><td data-label="What it does">Other players&#039; claims on JourneyMap</td></tr>
 
+            <tr><th scope="row">enable_animal_protection</th><td data-label="Default">true</td><td data-label="What it does">Animals and villagers. Trading stays open to everyone</td></tr>
+
+            <tr><th scope="row">protect_doors_and_switches</th><td data-label="Default">false</td><td data-label="What it does">Turn it on to keep strangers from using doors, buttons and levers</td></tr>
+
             <tr><th scope="row">claim_map_radius</th><td data-label="Default">8</td><td data-label="What it does">How far away claims show on JourneyMap, in chunks, from 1 to 32</td></tr>
 
         </tbody>
@@ -224,7 +230,7 @@
       <h2>What you need</h2>
       <dl class="targets">
         <div><dt>Minecraft</dt><dd>1.20.1</dd></div>
-        <div><dt>Version</dt><dd>1.1.0</dd></div><div><dt>Forge</dt><dd>47.4.20 or newer, for 1.20.1</dd></div><div><dt>Java</dt><dd>17</dd></div><div><dt>Install on</dt><dd>The server and every client</dd></div><div><dt>Optional</dt><dd>JourneyMap 5.10.3 or newer, or 6</dd></div>
+        <div><dt>Version</dt><dd>1.2.0</dd></div><div><dt>Forge</dt><dd>47.4.20 or newer, for 1.20.1</dd></div><div><dt>Java</dt><dd>17</dd></div><div><dt>Install on</dt><dd>The server and every client</dd></div><div><dt>Optional</dt><dd>JourneyMap 5.10.3 or newer, or 6</dd></div>
         <div><dt>License</dt><dd>MIT</dd></div>
       </dl>
     </section>
@@ -232,7 +238,7 @@
 
       <section class="wrap">
         <h2>What's changed</h2>
-        <dl class="targets"><div><dt>Chunk Lock 1.1.0</dt><dd>December 2026. Better claims on JourneyMap.<ul><li>Shows claims up to 8 chunks away</li><li>Draws claims with gaps in the middle correctly</li></ul></dd></div><div><dt>Chunk Lock 1.0.1</dt><dd>December 2026. Small fixes.</dd></div><div><dt>Chunk Lock 1.0.0</dt><dd>May 2026. First full release.</dd></div></dl>
+        <dl class="targets"><div><dt>Chunk Lock 1.2.0</dt><dd>January 2027. Claims protect more than blocks.<ul><li>Animals, villagers, armor stands, item frames and crops are protected</li><li>Trust or untrust a player in all your claims at once</li><li>Remove players from a claim while they are offline</li><li>The Claim Stake works without changing the config</li></ul></dd></div><div><dt>Chunk Lock 1.1.0</dt><dd>December 2026. Better claims on JourneyMap.<ul><li>Shows claims up to 8 chunks away</li><li>Draws claims with gaps in the middle correctly</li></ul></dd></div><div><dt>Chunk Lock 1.0.1</dt><dd>December 2026. Small fixes.</dd></div><div><dt>Chunk Lock 1.0.0</dt><dd>May 2026. First full release.</dd></div></dl>
       </section>
 
 

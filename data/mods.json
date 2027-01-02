@@ -8,7 +8,7 @@
     "icon": "assets/img/mods/nightshift.webp?v=2",
     "iconBackground": "#181818",
     "featured": true,
-    "status": "Alpha",
+    "status": "Stable",
     "license": "MIT",
     "tagline": "Sleep without freezing the world in place.",
     "summary": "Advances select survival systems during skipped nights including furnaces, campfires, and crops without turning beds into automation machines.",
@@ -26,7 +26,8 @@
     "features": [
       "Sleep-time furnace progression",
       "Campfire cooking advancement",
-      "Limited crop growth during sleep"
+      "Limited crop growth during sleep, including most modded crops",
+      "Config changes without a restart"
     ],
     "bestFor": "Survival servers, multiplayer worlds, technical-lite gameplay, and players who regularly skip nights.",
     "links": {
@@ -106,6 +107,7 @@
       "Persistent ownership storage",
       "Basic trust system",
       "Container and block interaction protection",
+      "Protection for animals, decorations and crops",
       "Optional JourneyMap integration",
       "Lightweight multiplayer-safe design",
       "Extreme configuration"
@@ -144,7 +146,8 @@
       "Identical tool stacking",
       "Vanilla durability handling",
       "Automatic refill after tool breakage",
-      "Planned modded-tool compatibility",
+      "Modded tool support, with a whitelist and blacklist",
+      "Server settings apply to everyone who joins",
       "No custom inventory overhaul"
     ],
     "bestFor": "Mining, exploration, long survival sessions, and inventory-heavy modpacks.",
@@ -181,6 +184,7 @@
       "Whitelist mode",
       "Blacklist mode",
       "Compact filter interface",
+      "On/off switch that keeps your list",
       "Per-player filtering behavior",
       "Minimal gameplay intrusion"
     ],
