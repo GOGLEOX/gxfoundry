@@ -110,7 +110,7 @@ To announce a release, add it to the top of `data/news.json`, with the release `
 
 ## Discord Card
 
-The home page shows the latest messages from one public Discord channel. `assets/js/discord.js` draws it from the address in `data/discord.json`, which is the Foundry bot's feed. With no address, or while the feed is off, the card stays hidden. The channel is chosen in Discord with the bot's `/setup` command.
+The home page shows the latest messages from one public Discord channel. `assets/js/discord.js` draws it from the address in `data/discord.json`, which is the Foundry bot's feed. With no address, or while the feed is off, the card stays hidden. The channel is chosen in Discord with the bot's `/setup` command. The bot also posts changes to this project in the server's dev log.
 
 ## Preview Pictures
 
