@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Viewer | GOGLEOX Foundry</title>
+  <meta name="description" content="Free Minecraft world viewer. Open a Java Edition save in your browser, fly through it in 3D, find blocks, and cut it open. Nothing is uploaded.">
+  <meta name="theme-color" content="#121212">
+
+  <meta property="og:title" content="GOGLEOX Foundry world viewer">
+  <meta property="og:description" content="Fly through any Minecraft Java save in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gogleox.github.io/gxfoundry/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.png?v=2">
+  <link rel="preload" href="assets/fonts/quantico-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=7">
+  <link rel="stylesheet" href="assets/css/tools.css?v=4">
+  <link rel="stylesheet" href="assets/css/world.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/header-logo.png?v=2" alt="" width="40" height="40">GOGLEOX Foundry</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="mods.html">Mods</a>
+        <a href="modpacks.html">Mod Packs</a>
+        <a href="tools.html" aria-current="true">Tools</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="versions.html">Version Outlook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-head seed-tool">
+      <p class="back"><a href="tools.html">All tools</a></p>
+      <h1>World Viewer</h1>
+      <p class="lead">Open a Minecraft Java world and fly through it in 3D. It stays on your computer and is never uploaded.</p>
+      <noscript><p class="seed-intro">The world viewer needs JavaScript.</p></noscript>
+
+      <div class="world-open" id="world-drop">
+        <div class="actions">
+          <button type="button" class="btn" id="open-folder">Open a world folder</button>
+          <button type="button" class="btn secondary" id="open-zip">Open a zip</button>
+        </div>
+        <p class="meta">Or drag either one anywhere on this page. Java Edition 1.2 to 26.4.</p>
+        <input type="file" id="folder-input" webkitdirectory multiple hidden>
+        <input type="file" id="zip-input" accept=".zip,.mca,application/zip" multiple hidden>
+      </div>
+      <p class="notice" id="world-error" role="alert" hidden></p>
+      <ul class="world-list" id="world-list" aria-label="Worlds found" hidden></ul>
+    </section>
+
+    <section class="wrap seed-start world-top" aria-live="polite">
+      <h2 id="world-name">Loading the preview world...</h2>
+      <p id="world-about"></p>
+      <div class="actions">
+        <button type="button" class="link" id="world-picture">Save picture</button>
+        <button type="button" class="link" id="world-link" data-copy="">Copy link to this view</button>
+        <a class="link" id="world-seed" href="seed-map.html" hidden>Open this seed in the Seed Map</a>
+        <button type="button" class="link" id="world-preview" hidden>Back to the preview world</button>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="World">
+      <div class="seed-board world-board">
+        <div>
+          <div class="seed-bar">
+            <div class="seed-tabs" role="group" aria-label="Dimension" id="world-dims"></div>
+            <div class="seed-tabs" role="group" aria-label="Movement" id="world-modes">
+              <button type="button" data-mode="orbit" aria-pressed="true">Orbit</button>
+              <button type="button" data-mode="fly" aria-pressed="false">Fly</button>
+            </div>
+          </div>
+          <div class="seed-canvas world-canvas" id="world-box">
+            <canvas id="world-solid" aria-hidden="true"></canvas>
+            <canvas id="world-canvas" tabindex="0" role="application" aria-label="World in 3D. Drag to look around. W, A, S, and D move, Q and E go down and up, plus and minus zoom, and Enter inspects the middle."></canvas>
+            <div class="seed-zoom">
+              <button type="button" id="world-in" aria-label="Zoom in">+</button>
+              <button type="button" id="world-out" aria-label="Zoom out">&minus;</button>
+              <button type="button" id="world-full" aria-label="Full screen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+            </div>
+            <div class="seed-zoom solid-tools" id="world-turn">
+              <button type="button" id="world-north" aria-label="Face north"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#f97316" d="M12 2l5 10H7z"/><path fill="#a1a1aa" d="M12 22l5-10H7z"/></svg></button>
+              <button type="button" data-turn="left" aria-label="Turn left"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M19 17a8 8 0 1 0-13-8M5 3v6h6"/></svg></button>
+              <button type="button" data-turn="right" aria-label="Turn right"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M5 17a8 8 0 1 1 13-8M19 3v6h-6"/></svg></button>
+              <button type="button" data-turn="up" aria-label="Look from higher"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg></button>
+              <button type="button" data-turn="down" aria-label="Look from lower"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M5 9l7 7 7-7"/></svg></button>
+            </div>
+            <div class="world-stick" id="world-stick" hidden><i></i></div>
+            <div class="world-lift" id="world-lift" hidden>
+              <button type="button" data-lift="1" aria-label="Go up"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg></button>
+              <button type="button" data-lift="-1" aria-label="Go down"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M5 9l7 7 7-7"/></svg></button>
+            </div>
+            <div class="seed-pop" id="world-pop" hidden></div>
+            <p class="world-busy" id="world-busy" hidden></p>
+          </div>
+          <p class="seed-read" id="world-read"></p>
+
+          <div class="world-set">
+            <div class="world-time">
+              <label for="set-time">Time of day</label>
+              <div class="seed-tabs" role="group" aria-label="Time of day" id="world-times">
+                <button type="button" data-time="0.06">Morning</button>
+                <button type="button" data-time="0.25">Noon</button>
+                <button type="button" data-time="0.462">Sunset</button>
+                <button type="button" data-time="0.75">Night</button>
+              </div>
+              <input type="range" id="set-time" min="0" max="0.999" step="0.002">
+            </div>
+            <div>
+              <label class="tick"><input type="checkbox" id="set-cut">Cut the world open</label>
+              <div class="world-range"><input type="range" id="cut-height" min="-64" max="319" value="64" aria-label="Cut height" disabled><output id="cut-read">Y 64</output></div>
+              <p class="meta">Hides everything above this height, so you can see rooms and caves.</p>
+            </div>
+            <div>
+              <label for="set-detail">Detail distance</label>
+              <div class="world-range"><input type="range" id="set-detail" min="96" max="512" step="32"><output id="detail-read"></output></div>
+              <p class="meta">Land past this is simpler. Lower it if the view stutters.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="seed-places world-side">
+          <h3>Places</h3>
+          <ul id="world-places"></ul>
+          <h3>Go to</h3>
+          <form class="world-go" id="world-go">
+            <label>X<input name="x" inputmode="numeric" autocomplete="off"></label>
+            <label>Y<input name="y" inputmode="numeric" autocomplete="off" placeholder="Any"></label>
+            <label>Z<input name="z" inputmode="numeric" autocomplete="off"></label>
+            <button type="submit" class="btn secondary">Go</button>
+          </form>
+          <h3>Find a block</h3>
+          <form class="world-find" id="world-find">
+            <label><input name="block" aria-label="Block" list="block-ideas" placeholder="chest, spawner, diamond ore" autocomplete="off"></label>
+            <button type="submit" class="btn secondary">Find</button>
+          </form>
+          <datalist id="block-ideas"></datalist>
+          <p class="meta" id="find-note" role="status">Searches the land around where you are.</p>
+          <ul id="find-list" hidden></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="looks-title">
+      <h2 id="looks-title">Use your own textures</h2>
+      <p class="seed-intro">The viewer draws every vanilla block by itself. For modded blocks or a texture pack, add the files below. They're read in your browser too.</p>
+      <div class="actions">
+        <button type="button" class="btn secondary" id="add-packs">Add packs, mods, or a game file</button>
+        <button type="button" class="link" id="clear-packs" hidden>Go back to the built-in look</button>
+        <input type="file" id="pack-input" accept=".zip,.jar" multiple hidden>
+      </div>
+      <p class="meta" id="pack-note" role="status"></p>
+      <ul class="world-files">
+        <li><strong>Texture pack</strong>The zip from your <code>resourcepacks</code> folder.</li>
+        <li><strong>Modded world</strong>Select every file in that pack's <code>mods</code> folder.</li>
+        <li><strong>Minecraft's own look</strong>The <code>.jar</code> in <code>.minecraft/versions</code>, inside the folder for your version.</li>
+      </ul>
+    </section>
+
+    <section class="wrap faq">
+      <h2>Help</h2>
+      <div>
+        <details open>
+          <summary>Where are my worlds?</summary>
+          <ul class="world-where">
+            <li><strong>Windows:</strong> press Windows + R, type <code>%appdata%\.minecraft\saves</code>, and press Enter.</li>
+            <li><strong>Mac:</strong> in Finder, press Shift + Command + G and go to <code>~/Library/Application Support/minecraft/saves</code>.</li>
+            <li><strong>CurseForge:</strong> open the modpack's page, choose the three dots, then Open Folder, then <code>saves</code>.</li>
+            <li><strong>Server:</strong> the folder is usually called <code>world</code>. Download it, or zip it first.</li>
+          </ul>
+          <p>Open the folder with the world's name, or the whole <code>saves</code> folder to choose from a list. Your browser may say "upload", but the files stay on your computer.</p>
+        </details>
+        <details>
+          <summary>How do I move around?</summary>
+          <p><strong>Orbit:</strong> drag to move, right-drag to turn, and scroll to zoom. <strong>Fly:</strong> drag to look and use W, A, S, and D. Q goes down, E goes up, and Shift is faster. On a phone, use two fingers to turn and zoom, or switch to Fly for an on-screen stick. Select any block to see what it is.</p>
+        </details>
+        <details>
+          <summary>What doesn't it show?</summary>
+          <p>Mobs, item frames, paintings, and text on signs. Caves stay hidden until you cut the world open. Chests, beds, heads, and banners use simple shapes, and banner patterns are left out. Blocks from mods use a best guess from their name until you add the mod files. In modded worlds from 1.12 and older, some mod blocks can show the wrong version of themselves.</p>
+        </details>
+        <details>
+          <summary>Does it change my world?</summary>
+          <p>No. It only reads the files. If the world is open in Minecraft, save and quit first so you see the newest version.</p>
+        </details>
+        <details>
+          <summary>Does it open Bedrock worlds?</summary>
+          <p>No. Bedrock saves worlds in a different way, and this reads Java Edition worlds only.</p>
+        </details>
+        <p class="meta">Block data from <a href="https://github.com/PrismarineJS/minecraft-data">minecraft-data</a>, used under the <a href="assets/js/LICENSE-minecraft-data.txt">MIT License</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="motto">Small enough to trust. Powerful enough to matter. Clean enough to keep installed.</p>
+      <p><a href="https://github.com/GOGLEOX/gxfoundry/issues">Report a problem on GitHub</a></p>
+      <p>GOGLEOX Foundry is an independent developer and is not affiliated with Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge unless explicitly stated.</p>
+      <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+      <p>© 2026 GOGLEOX Foundry</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/nav.js?v=1"></script>
+  <script src="assets/js/site.js?v=4"></script>
+  <script src="assets/js/world-zip.js?v=1"></script>
+  <script src="assets/js/world-read.js?v=1"></script>
+  <script src="assets/js/world-draw.js?v=1"></script>
+  <script src="assets/js/world-viewer.js?v=1"></script>
+</body>
+</html>

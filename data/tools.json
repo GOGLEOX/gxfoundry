@@ -50,5 +50,18 @@
       "Start file, settings, memory plan, and automatic backups",
       "Instructions for your computer, a rented host, or Linux"
     ]
+  },
+  {
+    "slug": "world-viewer",
+    "name": "World Viewer",
+    "page": "world-viewer.html",
+    "icon": "assets/img/tools/world-viewer.svg",
+    "image": "assets/img/tools/world-viewer.webp",
+    "tagline": "Fly through any Java world in your browser.",
+    "features": [
+      "Real builds in 3D with shadows, water, and a day and night sky",
+      "Cut the world open, or find any block near you",
+      "Java 1.2 to 26.4, with support for mods and texture packs"
+    ]
   }
 ]

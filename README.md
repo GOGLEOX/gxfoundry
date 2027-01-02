@@ -87,7 +87,7 @@ This allows the catalog, roadmap, and version outlook systems to remain maintain
 - Mod Packs
 - Showcases, opened from the mod and mod pack cards
 - Tools
-- Seed Map, Seed Finder, Modpack Checker, and Server Setup Builder, opened from Tools
+- Seed Map, Seed Finder, Modpack Checker, Server Setup Builder, and World Viewer, opened from Tools
 - Roadmap
 - Version Outlook
 
@@ -110,6 +110,10 @@ The checker on `modpack-checker.html` runs in the browser. `assets/js/checker-re
 ## Server Setup Builder
 
 The builder on `server-setup.html` makes every file in the browser. `assets/js/server-data.js` lists Minecraft versions, settings, and game rules, with the version each came and went. Add new Minecraft releases there. `server-files.js` writes the files, `server-steps.js` writes the instructions, and `server-setup.js` runs the page.
+
+## World Viewer
+
+The viewer on `world-viewer.html` opens Java saves in the browser. `world-read.js` reads region files, `world-build.js` lights them and makes the blocks in workers, `world-shapes.js` gives each block its shape, `world-looks.js` draws the textures and opens packs and mods, and `world-draw.js` draws with WebGL 2. The preview world is GX Foundry Showcase, packed into `assets/world/showcase/`. Its viewpoints are at the top of `world-viewer.js`.
 
 ## Internal Documentation
 
