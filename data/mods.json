@@ -51,6 +51,10 @@
       "1.20.1",
       "1.21.1"
     ],
+    "targets": [
+      "Forge 1.20.1",
+      "NeoForge 1.21.1"
+    ],
     "categories": [
       "Tools",
       "Survival",
@@ -303,6 +307,13 @@
       "1.16.5",
       "1.12.2"
     ],
+    "targets": [
+      "Forge 1.20.1",
+      "NeoForge 1.21.1",
+      "Forge 1.19.2",
+      "Forge 1.16.5",
+      "Forge 1.12.2"
+    ],
     "categories": [
       "Multiplayer",
       "Tools",
@@ -350,7 +361,7 @@
       "Lag history with chat alerts for admins",
       "Shareable performance reports",
       "No client installation or additional dependencies",
-      "Planned entity cleanup tools",
+      "Cleanup by hand, with a preview before anything is removed",
       "Planned optional automated performance management"
     ],
     "bestFor": "Server owners and admins who want to see when and where a server is lagging.",

@@ -44,6 +44,7 @@ Mods are in active development for Forge 1.20.1 and NeoForge 1.21.1 (essential),
 ├─ seed-finder.html
 ├─ modpack-checker.html
 ├─ server-setup.html
+├─ world-viewer.html
 ├─ roadmap.html
 ├─ versions.html
 ├─ 404.html
@@ -93,7 +94,7 @@ This allows the catalog, roadmap, and version outlook systems to remain maintain
 
 ## Tools
 
-Each entry in `data/tools.json` adds a card to `tools.html` and a row to the Tools menu in the header. Give it a name, page, icon, and a 1120 by 480 image.
+Each entry in `data/tools.json` adds a card to `tools.html` and a row to the Tools menu in the header. Give it a name, page, icon, a 1120 by 480 image, and `covers`, the versions or loaders it works with. The home page and version outlook show that text.
 
 ## Seed Map
 

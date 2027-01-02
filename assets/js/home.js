@@ -8,6 +8,24 @@ loadData("mods")
       "<li>The list didn't load. Try refreshing the page.</li>";
   });
 
+loadData("modpacks")
+  .then(packs => {
+    document.getElementById("pack-list").innerHTML = packs
+      .map(pack => catalogItem(pack, `modpacks.html#${pack.slug}`, [modTarget(pack), pack.status].join(", ")))
+      .join("");
+    document.getElementById("packs").hidden = false;
+  })
+  .catch(() => {});
+
+loadData("tools")
+  .then(tools => {
+    document.getElementById("tool-list").innerHTML = tools
+      .map(tool => catalogItem(tool, tool.page, tool.covers))
+      .join("");
+    document.getElementById("tools").hidden = false;
+  })
+  .catch(() => {});
+
 function renderFeatured(mod) {
   if (!mod) return;
 
@@ -31,14 +49,18 @@ function renderFeatured(mod) {
 
 function renderCatalog(mods) {
   document.getElementById("catalog-list").innerHTML = mods
-    .map(mod => `
-      <li>
-        <div>
-          <a href="mods.html#${escapeHTML(mod.slug)}">${escapeHTML(mod.name)}</a>
-          <span class="meta">${escapeHTML([modTarget(mod), mod.status].filter(Boolean).join(", "))}</span>
-        </div>
-        <p>${escapeHTML(mod.tagline || mod.notice)}</p>
-      </li>
-    `)
+    .map(mod => catalogItem(mod, `mods.html#${mod.slug}`, [modTarget(mod), mod.status].filter(Boolean).join(", ")))
     .join("");
+}
+
+function catalogItem(item, href, meta) {
+  return `
+    <li>
+      <div>
+        <a href="${escapeHTML(href)}">${escapeHTML(item.name)}</a>
+        <span class="meta">${escapeHTML(meta)}</span>
+      </div>
+      <p>${escapeHTML(item.tagline || item.notice)}</p>
+    </li>
+  `;
 }

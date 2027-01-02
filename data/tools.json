@@ -1,6 +1,7 @@
 [
   {
     "slug": "seed-map",
+    "covers": "Java 1.7 to 26.4",
     "name": "Seed Map",
     "page": "seed-map.html",
     "icon": "assets/img/tools/seed-map.svg",
@@ -14,6 +15,7 @@
   },
   {
     "slug": "seed-finder",
+    "covers": "Java 1.7 to 26.4",
     "name": "Seed Finder",
     "page": "seed-finder.html",
     "icon": "assets/img/tools/seed-finder.svg",
@@ -27,6 +29,7 @@
   },
   {
     "slug": "modpack-checker",
+    "covers": "Forge, NeoForge, Fabric and Quilt",
     "name": "Modpack Checker",
     "page": "modpack-checker.html",
     "icon": "assets/img/tools/modpack-checker.svg",
@@ -40,6 +43,7 @@
   },
   {
     "slug": "server-setup",
+    "covers": "Java 1.7.10 to 26.4.1",
     "name": "Server Setup Builder",
     "page": "server-setup.html",
     "icon": "assets/img/tools/server-setup.svg",
@@ -53,6 +57,7 @@
   },
   {
     "slug": "world-viewer",
+    "covers": "Java 1.2 to 26.4",
     "name": "World Viewer",
     "page": "world-viewer.html",
     "icon": "assets/img/tools/world-viewer.svg",

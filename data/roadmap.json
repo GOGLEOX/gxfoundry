@@ -1,17 +1,17 @@
 [
   {
     "phase": "Now",
-    "title": "Stabilize active releases",
+    "title": "Finish what is in progress",
     "status": "Active",
-    "focus": "Polish, consistency, and release quality",
-    "description": "Current development is focused on stabilizing existing projects, improving public presentation, and tightening release consistency across platforms.",
+    "focus": "Nightshift, Server Medic, Handback and Overburden",
+    "description": "Three mods and a mod pack are being finished, alongside fixes for the mods that are already out.",
     "items": [
       "Take Nightshift from alpha to a v1.0.0 release",
-      "Improve CurseForge and GitHub presentation consistency",
-      "Refine screenshots, metadata, and release descriptions",
+      "Release Server Medic for Forge 1.20.1, planned for January 4th",
+      "Test Handback on all five Minecraft versions before its first release",
+      "Get the Overburden mod pack ready for CurseForge",
       "Address high-priority bug reports before feature expansion",
-      "Improve configuration defaults and usability",
-      "Reduce unnecessary maintenance overhead"
+      "Improve configuration defaults and usability"
     ]
   },
   {
@@ -29,6 +29,47 @@
     ]
   },
   {
+    "phase": "Mod Packs",
+    "title": "Build packs around the mods",
+    "status": "In active development",
+    "focus": "Forge 1.20.1 mod packs",
+    "description": "Two mod packs for Forge 1.20.1. One is out as an early release, and the other is still in development.",
+    "items": [
+      "The Cartographer's Oath: early release, out on CurseForge",
+      "Overburden: in development, not released yet"
+    ]
+  },
+  {
+    "phase": "Tools",
+    "title": "Free tools in your browser",
+    "status": "Active",
+    "focus": "Browser tools for players, pack makers and server owners",
+    "description": "Five free tools are on the site. They cover many more Minecraft versions than the mods do.",
+    "items": [
+      "Seed Map and Seed Finder: Java 1.7 to 26.4",
+      "Modpack Checker: Forge, NeoForge, Fabric and Quilt",
+      "Server Setup Builder: Java 1.7.10 to 26.4.1",
+      "World Viewer: Java 1.2 to 26.4"
+    ]
+  },
+  {
+    "phase": "Platform",
+    "title": "Build for five Minecraft versions",
+    "status": "In active development",
+    "focus": "Forge and NeoForge targeting",
+    "description": "Mods are in active development for five loader and version targets, listed by priority. That doesn't mean every mod is out for all five yet.",
+    "items": [
+      "Essential: Forge 1.20.1 and NeoForge 1.21.1",
+      "High: Forge 1.19.2",
+      "Moderate: Forge 1.16.5",
+      "Legacy: Forge 1.12.2",
+      "Handback is the first mod being built for all five",
+      "Avoid supporting every Minecraft release immediately",
+      "Minimize loader fragmentation where possible",
+      "Keep support targets realistic for long-term maintenance"
+    ]
+  },
+  {
     "phase": "Research",
     "title": "Evaluate new project candidates",
     "status": "Watchlist",
@@ -43,30 +84,12 @@
     ]
   },
   {
-    "phase": "Platform",
-    "title": "Build for five Minecraft versions",
-    "status": "In active development",
-    "focus": "Forge and NeoForge targeting",
-    "description": "Mods are in active development for five loader and version targets, listed by priority. That doesn't mean every mod is out for all five yet.",
-    "items": [
-      "Essential: Forge 1.20.1 and NeoForge 1.21.1",
-      "High: Forge 1.19.2",
-      "Moderate: Forge 1.16.5",
-      "Legacy: Forge 1.12.2",
-      "Avoid supporting every Minecraft release immediately",
-      "Minimize loader fragmentation where possible",
-      "Keep support targets realistic for long-term maintenance"
-    ]
-  },
-  {
     "phase": "Website",
     "title": "Improve GOGLEOX Foundry platform",
     "status": "Active",
     "focus": "Catalog structure and presentation",
-    "description": "The Foundry website is being rebuilt around structured JSON-driven content and maintainable static architecture.",
+    "description": "The site keeps growing along with the mods, mod packs and tools.",
     "items": [
-      "Complete JSON-driven mod catalog",
-      "Build roadmap and version outlook systems",
       "Improve responsive layout and accessibility",
       "Expand project preview support",
       "Standardize branding and visual presentation"
