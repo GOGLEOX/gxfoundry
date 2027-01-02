@@ -45,7 +45,7 @@ function cameFromCard() {
 
 function renderShowcase(mod, showcase, mods) {
   const main = document.getElementById("main");
-  const buttons = modLinks(mod, inDevelopment(mod) ? "Follow on GitHub" : `Get ${mod.name}`);
+  const buttons = modLinks(mod);
   const [cover, ...pictures] = showcase.pictures;
 
   document.title = `${mod.name} | GOGLEOX Foundry`;

@@ -98,7 +98,7 @@ Each entry in `data/tools.json` adds a card to `tools.html` and a row to the Too
 
 ## Preview Pictures
 
-`showcase` in `data/mods.json` and `data/modpacks.json` is the small picture on the cards and the home page. Mod packs also have `preview`, the large one. `assets/img/share/` holds the 1200 by 630 pictures that show up when a page is shared. A new page needs its own, plus the `og:` tags in its head.
+`showcase` in `data/mods.json` and `data/modpacks.json` is the small picture on the cards and the home page. `preview` is the large one across the top of a card. `assets/img/share/` holds the 1200 by 630 pictures that show up when a page is shared. A new page needs its own, plus the `og:` tags in its head.
 
 ## Seed Map
 

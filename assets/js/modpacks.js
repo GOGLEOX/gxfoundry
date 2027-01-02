@@ -3,7 +3,7 @@ const packCount = document.getElementById("result-count");
 
 loadData("modpacks")
   .then(packs => {
-    packGrid.innerHTML = packs.map(pack => modCard(pack, true)).join("");
+    packGrid.innerHTML = packs.map(pack => modCard(pack, { isPack: true })).join("");
     packCount.hidden = true;
     openLinkedMod();
   })

@@ -27,6 +27,22 @@ function modTarget(mod) {
   return `${mod.loaders.join(" / ")} ${mod.minecraftVersions.join(", ")}`.trim();
 }
 
+// Each loader and Minecraft version pair. "targets" in the data is for projects
+// where a loader doesn't support every version on the list.
+function modTargets(mod) {
+  return mod.targets || mod.loaders.flatMap(loader => mod.minecraftVersions.map(version => `${loader} ${version}`));
+}
+
+// Released first, then in development, then retired
+function releaseGroup(mod) {
+  if (mod.status === "Deprecated") return 2;
+  return inDevelopment(mod) ? 1 : 0;
+}
+
+function byRelease(mods) {
+  return [...mods].sort((a, b) => releaseGroup(a) - releaseGroup(b));
+}
+
 function inDevelopment(mod) {
   return mod.status === "In development" || mod.status.startsWith("Planned Release");
 }
@@ -41,31 +57,31 @@ function modBadges(mod) {
 }
 
 // The first link becomes the main button. Missing links are left out.
-function modLinks(mod, mainLabel) {
+function modLinks(mod) {
   const links = [
-    ["CurseForge", mod.links.curseforge],
-    ["Modrinth", mod.links.modrinth],
-    ["GitHub", mod.links.github]
+    ["Download on CurseForge", mod.links.curseforge],
+    ["Download on Modrinth", mod.links.modrinth],
+    [inDevelopment(mod) ? "Follow on GitHub" : "Source on GitHub", mod.links.github]
   ].filter(([, href]) => href);
 
   return links
     .map(([label, href], index) => `
-      <a class="btn${index ? " secondary" : ""}" href="${escapeHTML(href)}">${escapeHTML(index || !mainLabel ? label : mainLabel)}</a>
+      <a class="btn${index ? " secondary" : ""}" href="${escapeHTML(href)}">${escapeHTML(label)}</a>
     `)
     .join("");
 }
 
 // Cards on the mods and mod packs pages.
-function modCard(mod, isPack = false) {
-  const links = modLinks(mod, inDevelopment(mod) ? "Follow on GitHub" : "");
+function modCard(mod, { isPack = false, heading = "h2" } = {}) {
+  const links = modLinks(mod);
   const showcase = `showcase.html?${isPack ? "pack" : "mod"}=${encodeURIComponent(mod.slug)}`;
 
   return `
     <article class="mod-card${mod.icon ? "" : " no-logo"}" id="${escapeHTML(mod.slug)}">
       ${mod.preview ? `
-        <a class="showcase-link large" href="${showcase}">
-          <img src="${escapeHTML(mod.preview)}" alt="" width="960" height="540">
-          <span>See inside the pack</span>
+        <a class="showcase-link" href="${showcase}">
+          <img src="${escapeHTML(mod.preview)}" alt="" width="960" height="540" loading="lazy">
+          <span>${isPack ? "See inside the pack" : `See ${escapeHTML(mod.name)} in action`}</span>
         </a>
       ` : ""}
       ${mod.icon ? `
@@ -74,7 +90,7 @@ function modCard(mod, isPack = false) {
         </div>
       ` : ""}
       <div class="mod-body">
-        <h2>${escapeHTML(mod.name)}</h2>
+        <${heading}>${escapeHTML(mod.name)}</${heading}>
         ${mod.tagline ? `<p>${escapeHTML(mod.tagline)}</p>` : ""}
         ${modBadges(mod)}
         ${mod.notice ? `<p class="notice">${escapeHTML(mod.notice)}</p>` : ""}
@@ -87,10 +103,6 @@ function modCard(mod, isPack = false) {
             <p class="meta">Category: ${escapeHTML(mod.categories.join(", "))}</p>
           </div>
         </details>` : ""}
-        ${mod.showcase && !mod.preview ? `<a class="showcase-link" href="${showcase}">
-          <img src="${escapeHTML(mod.showcase)}" alt="" width="128" height="72" loading="lazy">
-          <span>${isPack ? "See inside the pack" : `See ${escapeHTML(mod.name)} in action`}</span>
-        </a>` : ""}
         <div class="actions">
           ${links || `<span class="meta">${inDevelopment(mod) ? "Not released yet" : "No download available"}</span>`}
           ${mod.license ? `<span class="meta">License: ${escapeHTML(mod.license)}</span>` : ""}

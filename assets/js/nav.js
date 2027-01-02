@@ -1,6 +1,21 @@
 // Adds the list of tools from data/tools.json under Tools in the header.
 // It opens on hover or with the arrow button, which works for touch and keyboards too.
 
+// On phones, the Menu button opens the links.
+document.querySelector(".menu-button").addEventListener("click", event => {
+  const open = document.querySelector(".site-header").classList.toggle("menu-open");
+  event.currentTarget.setAttribute("aria-expanded", open);
+});
+
+document.querySelector(".site-header").addEventListener("keydown", event => {
+  const header = event.currentTarget;
+  const button = header.querySelector(".menu-button");
+  if (event.key !== "Escape" || event.defaultPrevented || !header.classList.contains("menu-open")) return;
+  header.classList.remove("menu-open");
+  button.setAttribute("aria-expanded", "false");
+  button.focus();
+});
+
 (() => {
   const root = new URL("../../", document.currentScript.src);
   const link = document.querySelector('.site-header nav a[href$="tools.html"]');
@@ -53,6 +68,7 @@
       // Escape closes the list until the pointer or focus comes back
       menu.addEventListener("keydown", event => {
         if (event.key !== "Escape") return;
+        if (menu.classList.contains("open")) event.preventDefault();
         if (list.contains(document.activeElement)) toggle.focus();
         open(false);
         menu.classList.add("closed");

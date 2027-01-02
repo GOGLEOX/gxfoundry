@@ -13,7 +13,7 @@ loadData("modpacks")
     document.getElementById("pack-list").innerHTML = packs
       .map(pack => `
         <article class="tool-card">
-          <img class="tool-image wide" src="${escapeHTML(pack.preview)}" alt="" width="960" height="540" loading="lazy">
+          <img class="tool-image" src="${escapeHTML(pack.preview)}" alt="" width="960" height="540" loading="lazy">
           <div class="mod-body">
             <h3>${escapeHTML(pack.name)}</h3>
             <p>${escapeHTML(pack.tagline)}</p>
@@ -50,7 +50,7 @@ function renderFeatured(mod) {
         <h2>${escapeHTML(mod.tagline.replace(/\.$/, ""))}</h2>
         <p>${escapeHTML(`${mod.name} ${mod.summary.charAt(0).toLowerCase()}${mod.summary.slice(1)}`)}</p>
         ${modBadges(mod)}
-        <div class="actions">${modLinks(mod, `Get ${mod.name}`)}</div>
+        <div class="actions">${modLinks(mod)}</div>
       </div>
     </div>
   `;
@@ -58,7 +58,7 @@ function renderFeatured(mod) {
 }
 
 function renderCatalog(mods) {
-  document.getElementById("catalog-list").innerHTML = mods
+  document.getElementById("catalog-list").innerHTML = byRelease(mods)
     .map(mod => catalogItem(mod, `mods.html#${mod.slug}`, [modTarget(mod), mod.status].filter(Boolean).join(", "), mod.showcase))
     .join("");
 }

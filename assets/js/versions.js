@@ -20,7 +20,7 @@ projects.then(list => {
   const targets = new Map();
 
   list.filter(project => !inDevelopment(project)).forEach(project => {
-    projectTargets(project).forEach(target => {
+    modTargets(project).forEach(target => {
       targets.set(target, [...(targets.get(target) || []), project]);
     });
   });
@@ -42,11 +42,6 @@ loadData("tools")
   })
   .catch(() => {});
 
-// "targets" in the data is for projects where each loader has its own Minecraft version.
-function projectTargets(project) {
-  return project.targets || [modTarget(project)];
-}
-
 function projectLink(project) {
   const note = project.isPack ? " (mod pack)" : project.status === "Deprecated" ? " (deprecated)" : "";
   return `<a href="${project.page}#${escapeHTML(project.slug)}">${escapeHTML(project.name)}</a>${note}`;
@@ -62,7 +57,7 @@ function targetRow(name, html) {
 }
 
 function versionCard(version, index, list) {
-  const upcoming = list.filter(project => inDevelopment(project) && projectTargets(project).includes(version.target));
+  const upcoming = list.filter(project => inDevelopment(project) && modTargets(project).includes(version.target));
 
   return `
     <article class="version${index ? "" : " primary"}">
