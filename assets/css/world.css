@@ -54,6 +54,8 @@ input[type="range"]:disabled { opacity: 0.4; cursor: default; }
 .world-go .btn, .world-find .btn { min-height: 44px; padding: 0 18px; }
 .world-find { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 
+#looks-title ~ .actions { margin-top: 20px; }
+
 .world-files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; margin-top: 24px; padding: 0; list-style: none; color: var(--iron); }
 .world-files strong { display: block; color: var(--white); }
 code { font-size: 0.92em; }

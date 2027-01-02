@@ -79,9 +79,9 @@ fieldset > .tick { margin-top: 8px; }
 .plan .btn { justify-content: center; }
 .plan .link { justify-self: center; }
 .bar { display: flex; gap: 2px; height: 28px; }
-.bar.over { box-shadow: 0 0 0 2px #ff8a7a; }
+.bar.over { box-shadow: 0 0 0 2px var(--stop); }
 .plan-bar i { background: var(--iron); }
-.plan-bar i.game { background: #7cc4f0; }
+.plan-bar i.game { background: var(--amber); }
 .plan-bar i.server { background: var(--orange); }
 .plan-bar i.free { background: var(--black); }
 .plan-bar ul { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 10px; padding: 0; list-style: none; font-size: 14px; line-height: 22px; }
@@ -89,8 +89,8 @@ fieldset > .tick { margin-top: 8px; }
 .plan-bar li i { width: 12px; height: 12px; }
 .advice { display: grid; gap: 12px; padding: 0; list-style: none; font-size: 15px; line-height: 22px; }
 .advice li { padding-left: 14px; border-left: 3px solid var(--amber); }
-.advice .stop { border-color: #ff8a7a; }
-.advice .good { border-color: #6b8c78; }
+.advice .stop { border-color: var(--stop); }
+.advice .good { border-color: var(--fine); }
 
 /* Instructions and files */
 

@@ -24,6 +24,10 @@
   --white: #f8fafc;
   --iron: #a1a1aa;
 
+  /* Errors and "all good". The palette has no color for these. */
+  --stop: #ff8a7a;
+  --fine: #6b8c78;
+
   /* Behind artwork that has its own dark background */
   --pitch: #000;
   --well: #181818;
@@ -145,6 +149,23 @@ main > section:last-child { padding-bottom: clamp(56px, 7vw, 96px); }
 
 .nav-menu { position: relative; display: inline-flex; }
 
+.nav-toggle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  min-height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  color: var(--iron);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-toggle:hover { color: var(--white); }
+.nav-toggle::before { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"]::before { margin-top: 4px; transform: rotate(225deg); }
+
 .nav-menu ul {
   position: absolute;
   top: 100%;
@@ -174,8 +195,8 @@ main > section:last-child { padding-bottom: clamp(56px, 7vw, 96px); }
   .nav-menu:hover ul { display: block; }
 }
 
-.nav-menu:has(:focus-visible) ul { display: block; }
 .nav-menu.closed ul { display: none; }
+.nav-menu.open ul { display: block; }
 
 @media (max-width: 760px) {
   .nav-menu ul { right: -16px; left: auto; }
@@ -290,9 +311,14 @@ main > section:last-child { padding-bottom: clamp(56px, 7vw, 96px); }
   list-style: none;
 }
 
+/* Lists with a small picture next to each entry */
+.catalog-list.pictures li { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: 0 20px; }
+.catalog-list.pictures li > img { width: 112px; height: 63px; margin-top: 4px; object-fit: cover; }
+.catalog-list.pictures .no-picture { grid-column: 1 / -1; }
+
 .catalog-list li { padding: 18px 0; border-top: 1px solid var(--steel); }
 
-.catalog-list div {
+.catalog-list .entry-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -390,10 +416,19 @@ input::placeholder { color: var(--iron); opacity: 1; }
 .showcase-link img { width: 128px; height: 72px; object-fit: cover; }
 .showcase-link:hover { color: var(--amber); }
 
+/* Mod packs show the picture across the whole card */
+.mod-card:has(> .large) { grid-template-rows: auto 1fr; }
+.showcase-link.large { grid-column: 1 / -1; flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+.showcase-link.large img { width: 100%; height: auto; aspect-ratio: 2 / 1; }
+.showcase-link.large span { padding: 12px 24px; }
+.showcase-link.large:focus-visible { outline-offset: -4px; }
+
 /* Tools */
 
 .tool-card { display: flex; flex-direction: column; background: var(--steel); clip-path: var(--cut); scroll-margin-top: 24px; }
 .tool-image { width: 100%; height: auto; }
+.tool-image.wide { aspect-ratio: 2 / 1; object-fit: cover; }
+.tool-card h3 { overflow-wrap: break-word; }
 .tool-card .mod-body { flex: 1; }
 .tool-name { display: flex; align-items: center; gap: 16px; }
 
@@ -528,6 +563,12 @@ figcaption strong { display: block; color: var(--white); font: 700 20px/28px var
 .site-footer p { max-width: 76ch; }
 .site-footer .motto { color: var(--white); font: 700 20px/28px var(--display); }
 
+/* Windows high contrast mode drops background colors, so draw the edges */
+@media (forced-colors: active) {
+  .btn, .badge, .nav-menu ul, .mod-card, .tool-card, .version, .phase.current, .feature { border: 1px solid; clip-path: none; }
+  .site-header nav a[aria-current] { border-bottom: 2px solid; }
+}
+
 @media (max-width: 1000px) {
   .mod-grid { grid-template-columns: minmax(0, 1fr); }
 }
@@ -560,6 +601,9 @@ figcaption strong { display: block; color: var(--white); font: 700 20px/28px var
 }
 
 @media (max-width: 520px) {
+  .catalog-list.pictures li { grid-template-columns: 80px minmax(0, 1fr); gap: 0 14px; }
+  .catalog-list.pictures li > img { width: 80px; height: 45px; }
+  .mod-card:has(> .large) { grid-template-rows: none; }
   .site-header nav { gap: 0 14px; }
   .mod-card { grid-template-columns: minmax(0, 1fr); }
   .mod-logo { padding: 16px; }

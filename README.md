@@ -96,6 +96,10 @@ This allows the catalog, roadmap, and version outlook systems to remain maintain
 
 Each entry in `data/tools.json` adds a card to `tools.html` and a row to the Tools menu in the header. Give it a name, page, icon, a 1120 by 480 image, and `covers`, the versions or loaders it works with. The home page and version outlook show that text.
 
+## Preview Pictures
+
+`showcase` in `data/mods.json` and `data/modpacks.json` is the small picture on the cards and the home page. Mod packs also have `preview`, the large one. `assets/img/share/` holds the 1200 by 630 pictures that show up when a page is shared. A new page needs its own, plus the `og:` tags in its head.
+
 ## Seed Map
 
 The seed map on `seed-map.html` runs [cubiomes](https://github.com/xpple/cubiomes) (MIT) in the browser. `tools-src/seed-map/build.sh` rebuilds `assets/wasm/seedmap.wasm` after a change to `seedmap.c` or a newer cubiomes commit. The picked seeds are in `data/seeds.json`. In the 3D view, `seed-mesh.js` turns heights and biomes into blocks inside the worker, and `seed-solid.js` draws them with WebGL 2. The buildings are in `seed-models.js`.

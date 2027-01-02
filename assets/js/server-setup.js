@@ -246,7 +246,7 @@ function showSteps(steps) {
       ${step.action === "server" ? '<p class="server-link" id="server-link"></p>' : ""}
       ${step.action === "download" ? '<p><button type="button" class="link" data-zip>Download your files</button></p>' : ""}
       ${step.links ? `<p class="links">${step.links.map(link => `<a href="${escapeHTML(link.url)}" target="_blank" rel="noopener">${escapeHTML(link.name)}</a>`).join("")}</p>` : ""}
-      ${step.code ? `<div class="code"><pre>${escapeHTML(step.code)}</pre><button type="button" class="link" data-copy="${escapeHTML(step.code)}">Copy</button></div>` : ""}
+      ${step.code ? `<div class="code"><pre tabindex="0" role="group" aria-label="Commands to copy">${escapeHTML(step.code)}</pre><button type="button" class="link" data-copy="${escapeHTML(step.code)}">Copy</button></div>` : ""}
     </li>`).join("");
   showServerLink();
 }

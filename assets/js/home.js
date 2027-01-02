@@ -11,7 +11,17 @@ loadData("mods")
 loadData("modpacks")
   .then(packs => {
     document.getElementById("pack-list").innerHTML = packs
-      .map(pack => catalogItem(pack, `modpacks.html#${pack.slug}`, [modTarget(pack), pack.status].join(", ")))
+      .map(pack => `
+        <article class="tool-card">
+          <img class="tool-image wide" src="${escapeHTML(pack.preview)}" alt="" width="960" height="540" loading="lazy">
+          <div class="mod-body">
+            <h3>${escapeHTML(pack.name)}</h3>
+            <p>${escapeHTML(pack.tagline)}</p>
+            ${modBadges(pack)}
+            <div class="actions"><a class="btn secondary" href="modpacks.html#${escapeHTML(pack.slug)}">See ${escapeHTML(pack.name)}</a></div>
+          </div>
+        </article>
+      `)
       .join("");
     document.getElementById("packs").hidden = false;
   })
@@ -20,7 +30,7 @@ loadData("modpacks")
 loadData("tools")
   .then(tools => {
     document.getElementById("tool-list").innerHTML = tools
-      .map(tool => catalogItem(tool, tool.page, tool.covers))
+      .map(tool => catalogItem(tool, tool.page, tool.covers, tool.image))
       .join("");
     document.getElementById("tools").hidden = false;
   })
@@ -49,18 +59,21 @@ function renderFeatured(mod) {
 
 function renderCatalog(mods) {
   document.getElementById("catalog-list").innerHTML = mods
-    .map(mod => catalogItem(mod, `mods.html#${mod.slug}`, [modTarget(mod), mod.status].filter(Boolean).join(", ")))
+    .map(mod => catalogItem(mod, `mods.html#${mod.slug}`, [modTarget(mod), mod.status].filter(Boolean).join(", "), mod.showcase))
     .join("");
 }
 
-function catalogItem(item, href, meta) {
+function catalogItem(item, href, meta, picture) {
   return `
     <li>
-      <div>
+      ${picture ? `<img src="${escapeHTML(picture)}" alt="" width="112" height="63" loading="lazy">` : ""}
+      <div${picture ? "" : ' class="no-picture"'}>
+      <div class="entry-head">
         <a href="${escapeHTML(href)}">${escapeHTML(item.name)}</a>
         <span class="meta">${escapeHTML(meta)}</span>
       </div>
       <p>${escapeHTML(item.tagline || item.notice)}</p>
+      </div>
     </li>
   `;
 }

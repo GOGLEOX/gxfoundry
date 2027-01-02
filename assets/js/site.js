@@ -58,9 +58,16 @@ function modLinks(mod, mainLabel) {
 // Cards on the mods and mod packs pages.
 function modCard(mod, isPack = false) {
   const links = modLinks(mod, inDevelopment(mod) ? "Follow on GitHub" : "");
+  const showcase = `showcase.html?${isPack ? "pack" : "mod"}=${encodeURIComponent(mod.slug)}`;
 
   return `
     <article class="mod-card${mod.icon ? "" : " no-logo"}" id="${escapeHTML(mod.slug)}">
+      ${mod.preview ? `
+        <a class="showcase-link large" href="${showcase}">
+          <img src="${escapeHTML(mod.preview)}" alt="" width="960" height="540">
+          <span>See inside the pack</span>
+        </a>
+      ` : ""}
       ${mod.icon ? `
         <div class="mod-logo" style="background: ${escapeHTML(mod.iconBackground)}">
           <img src="${escapeHTML(mod.icon)}" alt="${escapeHTML(mod.name)} logo" width="160" height="160">
@@ -80,7 +87,7 @@ function modCard(mod, isPack = false) {
             <p class="meta">Category: ${escapeHTML(mod.categories.join(", "))}</p>
           </div>
         </details>` : ""}
-        ${mod.showcase ? `<a class="showcase-link" href="showcase.html?${isPack ? "pack" : "mod"}=${encodeURIComponent(mod.slug)}">
+        ${mod.showcase && !mod.preview ? `<a class="showcase-link" href="${showcase}">
           <img src="${escapeHTML(mod.showcase)}" alt="" width="128" height="72" loading="lazy">
           <span>${isPack ? "See inside the pack" : `See ${escapeHTML(mod.name)} in action`}</span>
         </a>` : ""}

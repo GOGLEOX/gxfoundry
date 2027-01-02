@@ -86,13 +86,13 @@
   {
     "phase": "Website",
     "title": "Improve GOGLEOX Foundry platform",
-    "status": "Active",
+    "status": "Done",
     "focus": "Catalog structure and presentation",
-    "description": "The site keeps growing along with the mods, mod packs and tools.",
+    "description": "This round of website work is finished. New mods, mod packs and tools get added as they come.",
     "items": [
-      "Improve responsive layout and accessibility",
-      "Expand project preview support",
-      "Standardize branding and visual presentation"
+      "Layout and accessibility checked on every page, from small phones to desktop",
+      "Pictures for every active mod, mod pack and tool, on the site and in shared links",
+      "Same colors, type and page titles across the whole site"
     ]
   }
 ]

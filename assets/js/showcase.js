@@ -114,7 +114,7 @@ function foundryMods(mods) {
       <ul class="catalog-list pack-mods">
         ${mods.map(mod => `
           <li>
-            <div><a href="mods.html#${escapeHTML(mod.slug)}">${escapeHTML(mod.name)}</a></div>
+            <div class="entry-head"><a href="mods.html#${escapeHTML(mod.slug)}">${escapeHTML(mod.name)}</a></div>
             <p>${escapeHTML(mod.tagline)}</p>
           </li>
         `).join("")}

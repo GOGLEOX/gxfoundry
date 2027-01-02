@@ -38,7 +38,7 @@ progress::-moz-progress-bar { background: var(--orange); }
 
 /* The answer */
 
-.check-results { --stop: #ff8a7a; --check: var(--amber); --server: #7cc4f0; --fine: #6b8c78; --off: #3a3a3a; }
+.check-results { --check: var(--amber); --server: var(--white); --off: #3a3a3a; }
 
 .verdict { padding: clamp(24px, 4vw, 40px); background: var(--steel); clip-path: var(--cut); box-shadow: inset 6px 0 0 var(--tone); }
 .verdict h2:focus { outline: 0; }

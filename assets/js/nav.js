@@ -1,5 +1,5 @@
 // Adds the list of tools from data/tools.json under Tools in the header.
-// It opens on hover or keyboard focus. On touch screens, Tools opens its page.
+// It opens on hover or with the arrow button, which works for touch and keyboards too.
 
 (() => {
   const root = new URL("../../", document.currentScript.src);
@@ -29,18 +29,39 @@
 
       const focused = document.activeElement === link;
       link.replaceWith(menu);
-      menu.append(link, list);
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "nav-toggle";
+      toggle.setAttribute("aria-label", "List of tools");
+      list.id = "tools-menu";
+      toggle.setAttribute("aria-controls", list.id);
+      const open = on => {
+        menu.classList.toggle("open", on);
+        toggle.setAttribute("aria-expanded", on);
+      };
+      open(false);
+      toggle.addEventListener("click", () => {
+        menu.classList.remove("closed");
+        open(!menu.classList.contains("open"));
+      });
+      document.addEventListener("click", event => {
+        if (!menu.contains(event.target)) open(false);
+      });
+      menu.append(link, toggle, list);
       if (focused) link.focus();
 
       // Escape closes the list until the pointer or focus comes back
       menu.addEventListener("keydown", event => {
         if (event.key !== "Escape") return;
-        link.focus();
+        if (list.contains(document.activeElement)) toggle.focus();
+        open(false);
         menu.classList.add("closed");
       });
       for (const type of ["mouseleave", "mouseenter"]) menu.addEventListener(type, () => menu.classList.remove("closed"));
       menu.addEventListener("focusout", event => {
-        if (!menu.contains(event.relatedTarget)) menu.classList.remove("closed");
+        if (!event.relatedTarget || menu.contains(event.relatedTarget)) return;
+        open(false);
+        menu.classList.remove("closed");
       });
     })
     .catch(() => {}); // The Tools link still works on its own

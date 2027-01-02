@@ -23,7 +23,7 @@
 
 /* Rules */
 
-.find-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0 24px; margin-bottom: 16px; }
+.find-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
 .find-head .seed-sub { margin-bottom: 0; }
 #rules-heading { scroll-margin-top: 16px; }
 
@@ -41,7 +41,7 @@
 .rule-words b { font-weight: 600; }
 .rule-words p { flex-basis: 100%; font-variant-numeric: tabular-nums; }
 .rule.nice [data-field="want"] { border-color: var(--amber); color: var(--amber); }
-.rule.avoid [data-field="want"] { border-color: #ff8a7a; color: #ff8a7a; }
+.rule.avoid [data-field="want"] { border-color: var(--stop); color: var(--stop); }
 .rule.wrong p { color: var(--amber); }
 .tick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .rule-remove { width: 44px; height: 44px; padding: 0; color: var(--iron); background: none; border: 0; font-size: 26px; line-height: 1; }
