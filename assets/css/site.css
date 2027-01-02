@@ -241,6 +241,7 @@ main > section:last-child { padding-bottom: clamp(56px, 7vw, 96px); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
 .btn {
+  font-family: inherit;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -584,6 +585,9 @@ figcaption strong { display: block; color: var(--white); font: 700 20px/28px var
 .install code { padding: 2px 6px; background: var(--steel); }
 
 /* What's new */
+
+.feed-address { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.feed-address code { padding: 11px 16px; background: var(--steel); overflow-wrap: anywhere; user-select: all; }
 
 .news { display: grid; gap: 28px; padding: 0; list-style: none; }
 .news > li { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: 0 20px; }

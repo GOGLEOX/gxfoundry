@@ -131,6 +131,6 @@ function openLinkedMod() {
 }
 
 // Releases are listed by month
-function newsMonth(date) {
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+function newsMonth(month) {
+  return new Date(`${month}-01T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 }

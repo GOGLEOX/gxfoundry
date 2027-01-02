@@ -6,7 +6,7 @@ Promise.all(["news", "mods", "modpacks"].map(loadData))
     const months = new Map();
 
     for (const item of news) {
-      const month = newsMonth(item.date);
+      const month = newsMonth(item.month);
       months.set(month, [...(months.get(month) || []), item]);
     }
 
@@ -31,10 +31,24 @@ Promise.all(["news", "mods", "modpacks"].map(loadData))
       </li>
     `).join("");
     document.getElementById("upcoming").hidden = !upcoming.length;
+
+    // The list pushes these sections down as it loads, so go back to them.
+    if (["#rss", "#follow"].includes(location.hash)) document.querySelector(location.hash).scrollIntoView();
   })
   .catch(() => {
     newsList.innerHTML = "<p>The list didn't load. Try refreshing the page.</p>";
   });
+
+document.getElementById("copy-feed").addEventListener("click", async () => {
+  const result = document.getElementById("copy-result");
+
+  try {
+    await navigator.clipboard.writeText(document.getElementById("feed-url").textContent);
+    result.textContent = "Copied. Paste it into your feed reader.";
+  } catch {
+    result.textContent = "Couldn't copy. Select the address and copy it yourself.";
+  }
+});
 
 function newsRow(item, project) {
   const href = project ? projectPage(project, project.isPack) : "tools.html";

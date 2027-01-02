@@ -1,20 +1,23 @@
 [
   {
-    "date": "2027-01-01",
+    "month": "2027-01",
+    "posted": "2027-01-02",
     "title": "Five free browser tools",
     "kind": "tools",
     "slug": "",
     "text": "Seed Map, Seed Finder, Modpack Checker, Server Setup Builder and World Viewer. They run in your browser, with nothing to install."
   },
   {
-    "date": "2026-12-31",
+    "month": "2026-12",
+    "posted": "2027-01-02",
     "title": "The Cartographer's Oath 0.1.0",
     "kind": "pack",
     "slug": "cartographers-oath",
     "text": "Early release of the first Foundry mod pack, for Forge 1.20.1."
   },
   {
-    "date": "2026-12-30",
+    "month": "2026-12",
+    "posted": "2027-01-02",
     "title": "Chunk Lock 1.1.0",
     "kind": "mod",
     "slug": "chunk-lock",
@@ -25,14 +28,16 @@
     ]
   },
   {
-    "date": "2026-12-27",
+    "month": "2026-12",
+    "posted": "2027-01-02",
     "title": "Living Pick 1.0.0",
     "kind": "mod",
     "slug": "living-pick",
     "text": "First release, as a beta, for Forge 1.20.1 and NeoForge 1.21.1. Both versions have the same features."
   },
   {
-    "date": "2026-12-27",
+    "month": "2026-12",
+    "posted": "2027-01-02",
     "title": "Nightshift 0.0.2-alpha",
     "kind": "mod",
     "slug": "nightshift",
@@ -45,14 +50,16 @@
     ]
   },
   {
-    "date": "2026-12-27",
+    "month": "2026-12",
+    "posted": "2027-01-02",
     "title": "Chunk Lock 1.0.1",
     "kind": "mod",
     "slug": "chunk-lock",
     "text": "Small fixes."
   },
   {
-    "date": "2026-12-27",
+    "month": "2026-12",
+    "posted": "2027-01-02",
     "title": "Stacksmith 1.0.0",
     "kind": "mod",
     "slug": "stacksmith",
@@ -64,70 +71,80 @@
     ]
   },
   {
-    "date": "2026-12-27",
+    "month": "2026-12",
+    "posted": "2027-01-02",
     "title": "Pocket Filter 1.0.0",
     "kind": "mod",
     "slug": "pocket-filter",
     "text": "First full release."
   },
   {
-    "date": "2026-12-27",
+    "month": "2026-12",
+    "posted": "2027-01-02",
     "title": "Encumbrance 0.1.1",
     "kind": "mod",
     "slug": "encumbrance",
     "text": "The jump penalty in realism mode now works."
   },
   {
-    "date": "2026-12-26",
+    "month": "2026-12",
+    "posted": "2027-01-02",
     "title": "TorchRedux 1.0.1",
     "kind": "mod",
     "slug": "torchredux",
     "text": "Fixes a crash when starting a dedicated server."
   },
   {
-    "date": "2026-05-24",
+    "month": "2026-05",
+    "posted": "2027-01-02",
     "title": "Nightshift 0.0.1-alpha",
     "kind": "mod",
     "slug": "nightshift",
     "text": "First alpha under the Nightshift name. It was called Blink before."
   },
   {
-    "date": "2026-05-23",
+    "month": "2026-05",
+    "posted": "2027-01-02",
     "title": "Chunk Lock 1.0.0",
     "kind": "mod",
     "slug": "chunk-lock",
     "text": "First full release."
   },
   {
-    "date": "2026-05-21",
+    "month": "2026-05",
+    "posted": "2027-01-02",
     "title": "Encumbrance",
     "kind": "mod",
     "slug": "encumbrance",
     "text": "First release."
   },
   {
-    "date": "2026-05-16",
+    "month": "2026-05",
+    "posted": "2027-01-02",
     "title": "Stacksmith 0.1.0-alpha",
     "kind": "mod",
     "slug": "stacksmith",
     "text": "First alpha."
   },
   {
-    "date": "2026-05-09",
+    "month": "2026-05",
+    "posted": "2027-01-02",
     "title": "TorchRedux 1.0.0",
     "kind": "mod",
     "slug": "torchredux",
     "text": "First release, for NeoForge 1.20.4."
   },
   {
-    "date": "2026-05-01",
+    "month": "2026-05",
+    "posted": "2027-01-02",
     "title": "Pocket Filter alpha",
     "kind": "mod",
     "slug": "pocket-filter",
     "text": "First alpha."
   },
   {
-    "date": "2026-04-26",
+    "month": "2026-04",
+    "posted": "2027-01-02",
     "title": "AutoLatch 1.0.0",
     "kind": "mod",
     "slug": "autolatch",

@@ -70,29 +70,34 @@ const pages = [...mods.filter(mod => mod.page), ...packs.filter(pack => pack.pag
 mods.filter(mod => mod.page).forEach(mod => build(mod, false));
 packs.filter(pack => pack.page).forEach(pack => build(pack, true));
 
-// Feed
+// Feed. Every entry needs a full date, so it gets the day it was posted on the site.
+// The release month is in the text. assets/css/feed.css styles it for browsers.
+const xhtml = 'type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">';
+
 const entries = news.map(item => {
   const project = [...mods, ...packs].find(entry => entry.slug === item.slug);
-  const link = site + (project ? project.page || `mods.html#${project.slug}` : "tools.html");
-  const text = [item.text, ...(item.items || []).map(line => `- ${line}`)].join("\n");
+  const link = escapeHTML(site + (project ? project.page || `mods.html#${project.slug}` : "tools.html"));
+  const items = item.items ? `<ul>${item.items.map(line => `<li>${escapeHTML(line)}</li>`).join("")}</ul>` : "";
 
   return `  <entry>
-    <id>${site}whats-new.html#${item.date}-${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}</id>
+    <id>${site}whats-new.html#${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}</id>
     <title>${escapeHTML(item.title)}</title>
-    <link href="${escapeHTML(link)}"/>
-    <updated>${item.date}T12:00:00Z</updated>
-    <summary>${escapeHTML(text)}</summary>
+    <link href="${link}"/>
+    <updated>${item.posted}T12:00:00Z</updated>
+    <content ${xhtml}<p>Released ${shared.newsMonth(item.month)}</p><p>${escapeHTML(item.text)}</p>${items}<p><a href="${link}">See ${escapeHTML(project ? project.name : "the tools")}</a></p></div></content>
   </entry>
 `;
 }).join("");
 
 fs.writeFileSync(path.join(top, "feed.xml"), `<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
+<?xml-stylesheet type="text/css" href="assets/css/feed.css?v=1"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>${site}</id>
   <title>GOGLEOX Foundry updates</title>
+  <subtitle ${xhtml}<p>New releases from the Foundry. This is an RSS feed: add its address to a feed reader to follow along.</p><p><a href="${site}whats-new.html">Back to What's New</a></p></div></subtitle>
   <link href="${site}whats-new.html"/>
   <link rel="self" href="${site}feed.xml"/>
-  <updated>${news[0].date}T12:00:00Z</updated>
+  <updated>${news[0].posted}T12:00:00Z</updated>
   <author><name>GOGLEOX Foundry</name></author>
 ${entries}</feed>
 `);

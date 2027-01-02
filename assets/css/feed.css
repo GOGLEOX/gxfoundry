@@ -1,0 +1,37 @@
+/* How feed.xml looks when it's opened in a browser. Feed readers ignore this. */
+
+@font-face { font-family: "Inter"; src: url("../fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Quantico"; src: url("../fonts/quantico-latin-700.woff2") format("woff2"); font-weight: 700; }
+
+feed {
+  display: block;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 64px max(24px, calc(50vw - 380px));
+  border-top: 6px solid #f97316;
+  background: #121212;
+  color: #f8fafc;
+  font: 16px/26px "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+id, updated, author, link { display: none; }
+title, subtitle, entry, content { display: block; }
+
+title { font: 700 22px/30px "Quantico", "Arial Black", sans-serif; }
+feed > title { font-size: 44px; line-height: 52px; }
+subtitle { margin: 16px 0 48px; font-size: 18px; line-height: 28px; }
+entry { padding: 28px 0; border-top: 1px solid #2a2a2a; }
+
+p { margin: 8px 0 0; }
+ul { margin: 8px 0 0; padding-left: 20px; }
+li::marker { color: #f97316; }
+a { color: #f97316; }
+a:hover { color: #fdba74; }
+a:focus-visible { outline: 2px solid #fdba74; outline-offset: 4px; }
+content, li { color: #a1a1aa; }
+content p:first-child { margin-top: 2px; color: #fdba74; font-size: 14px; }
+
+/* Phones show XML files at desktop width, so the text needs to be larger. */
+@media (pointer: coarse) and (orientation: portrait) and (min-width: 900px) {
+  feed { padding: 64px 48px; zoom: 2; }
+}

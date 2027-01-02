@@ -104,7 +104,7 @@ function showcaseHTML(mod, showcase, { isPack, mods, news }) {
     ${changes.length ? `
       <section class="wrap">
         <h2>What's changed</h2>
-        <dl class="targets">${changes.map(item => `<div><dt>${escapeHTML(item.title)}</dt><dd>${escapeHTML(newsMonth(item.date))}. ${escapeHTML(item.text)}${item.items ? `<ul>${listItems(item.items)}</ul>` : ""}</dd></div>`).join("")}</dl>
+        <dl class="targets">${changes.map(item => `<div><dt>${escapeHTML(item.title)}</dt><dd>${escapeHTML(newsMonth(item.month))}. ${escapeHTML(item.text)}${item.items ? `<ul>${listItems(item.items)}</ul>` : ""}</dd></div>`).join("")}</dl>
       </section>
     ` : ""}
 
