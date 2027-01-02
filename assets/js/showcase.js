@@ -51,9 +51,9 @@ function showcaseHTML(mod, showcase, { isPack, mods, news }) {
     <section class="wrap page-head showcase-head">
       <a class="back" href="${listPage}#${escapeHTML(slug)}">All ${listName}</a>
       <div class="showcase-title">
-        <div class="showcase-logo" style="background: ${escapeHTML(mod.iconBackground)}">
+        ${mod.icon ? `<div class="showcase-logo" style="background: ${escapeHTML(mod.iconBackground)}">
           <img src="${ROOT}${escapeHTML(mod.icon)}" alt="" width="120" height="120">
-        </div>
+        </div>` : ""}
         <div>
           <h1>${escapeHTML(mod.name)}</h1>
           <p class="lead">${escapeHTML(mod.tagline)}</p>
@@ -68,6 +68,8 @@ function showcaseHTML(mod, showcase, { isPack, mods, news }) {
       ${picture(slug, cover, 0)}
       <div class="showcase-copy">${showcase.intro.map(text => `<p>${escapeHTML(text)}</p>`).join("")}</div>
     </section>
+
+    ${showcase.video ? video(slug, showcase.video) : ""}
 
     <section class="wrap">
       <h2>${isPack ? "Places in the pack" : "See it in game"}</h2>
@@ -175,6 +177,20 @@ function picture(slug, item, index) {
       </a>
       <figcaption><strong>${escapeHTML(item.title)}</strong> ${escapeHTML(item.text)}</figcaption>
     </figure>
+  `;
+}
+
+// Nothing downloads until someone presses play
+function video(slug, item) {
+  return `
+    <section class="wrap">
+      <h2>${escapeHTML(item.title)}</h2>
+      <p class="section-note">${escapeHTML(item.text)}</p>
+      <video class="showcase-video" controls preload="none" playsinline width="1280" height="720" poster="${pictureFile(slug, "video")}" aria-label="${escapeHTML(item.title)}">
+        <source src="${ROOT}assets/video/${encodeURIComponent(item.file)}" type="video/mp4">
+      </video>
+      <p class="section-note">${escapeHTML(item.note)}</p>
+    </section>
   `;
 }
 

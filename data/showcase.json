@@ -534,6 +534,108 @@
     ],
     "credit": "The buildings, item piles and mobs were set up for the pictures."
   },
+  "phosphene": {
+    "intro": [
+      "Phosphene handles the visuals in one mod. It swaps Minecraft's chunk renderer for its own, built to draw chunks faster, and runs OptiFine-style shader packs without another rendering mod.",
+      "Every block gets PBR lighting, so stone, metal and glass react to light differently. You don't need a PBR resource pack for that, and you can change how any block looks while you play."
+    ],
+    "video": {
+      "file": "phosphene.mp4",
+      "title": "Watch the showcase",
+      "text": "Two minutes, with music. Nobody speaks, and short labels name each scene.",
+      "note": "The video and pictures were made with our own shader and texture packs, which aren't released yet. Phosphene alone won't look like this."
+    },
+    "pictures": [
+      {
+        "file": "river-village",
+        "title": "Morning by the river",
+        "text": "Low sun over the water, with our shader and texture packs on.",
+        "alt": "A village with a clock tower beside a river at sunrise, with a castle and snowy mountains behind it"
+      },
+      {
+        "file": "what-adds-what",
+        "title": "What adds what",
+        "text": "Vanilla on the left, our textures in the middle, textures and shaders on the right.",
+        "alt": "The same village fountain three times, labeled Default, plus Textures and plus Shaders. The last one has clear water, warm light and real clouds"
+      },
+      {
+        "file": "stone-with-depth",
+        "title": "Stone with some depth",
+        "text": "Light catches the edges of every cobble.",
+        "alt": "Close view of a stone wall and rounded cobblestones with shadows between them"
+      },
+      {
+        "file": "colored-light",
+        "title": "Colored light",
+        "text": "Fires and lamps tint the walls around them. This needs a shader pack that supports it.",
+        "alt": "A throne room lit orange by fire and purple by a stained glass window"
+      },
+      {
+        "file": "crystal-grotto",
+        "title": "The crystal grotto",
+        "text": "Lava on one side, amethyst on the other.",
+        "alt": "A cave lake with glowing purple crystals, green water and orange lava light"
+      },
+      {
+        "file": "northern-lights",
+        "title": "After dark",
+        "text": "Northern lights over a cabin, with the chimney going.",
+        "alt": "A cabin at night under green northern lights, with lanterns along a snowy path"
+      },
+      {
+        "file": "black-hole",
+        "title": "The End, with a view",
+        "text": "A black hole over the obsidian pillars.",
+        "alt": "A glowing black hole with a bright ring above the obsidian pillars of the End"
+      }
+    ],
+    "steps": [
+      "Pick a shader pack and change its settings in the full options menu, or play without one.",
+      "Look at a block and press K to open the Material Painter. Change its gloss, glow, metal and depth and watch it update, then export the result as a resource pack.",
+      "Press J for the Split Lens, which shows vanilla and Phosphene side by side."
+    ],
+    "settingsTitle": "Controls",
+    "settingsHead": [
+      "Control",
+      "What it does"
+    ],
+    "settings": [
+      [
+        "K",
+        "Opens the Material Painter for the block you're looking at"
+      ],
+      [
+        "J",
+        "Turns on the Split Lens"
+      ],
+      [
+        "Color controls",
+        "Exposure, contrast, saturation, warmth, tint and vignette"
+      ]
+    ],
+    "notes": [
+      "This is an early alpha, and it hasn't been tested on many PCs yet. How fast it runs will depend on yours.",
+      "Don't use it with Embeddium, Rubidium, Oculus or OptiFine. They aren't compatible.",
+      "Shader support is for OptiFine-style packs. Only a few have been tested so far, and some features made for Iris are still missing.",
+      "Colored block lighting only works in shader packs that support it.",
+      "NeoForge 1.21.1 is planned next, then Forge 1.19.2 and Forge 1.18.2. None of those are built yet."
+    ],
+    "requirements": [
+      [
+        "Stage",
+        "Early alpha, not released yet"
+      ],
+      [
+        "Forge",
+        "47, for 1.20.1. Tested on 47.4.0 and 47.4.32"
+      ],
+      [
+        "Not compatible with",
+        "Embeddium, Rubidium, Oculus and OptiFine"
+      ]
+    ],
+    "credit": "Shown with GOGLEOX's own shader and texture packs, which aren't released yet."
+  },
   "cartographers-oath": {
     "intro": [
       "Earlier surveyors mapped this coast, and none of their maps match. Your job is to work out why. The story is told through quests, NPC dialogue, abandoned camps and journal pages.",

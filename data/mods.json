@@ -397,6 +397,43 @@
     "notice": "Still being built. There's no release to download yet, and features may change."
   },
   {
+    "name": "Phosphene",
+    "slug": "phosphene",
+    "page": "mod/phosphene.html",
+    "showcase": "assets/img/gallery/phosphene/card.webp",
+    "preview": "assets/img/gallery/phosphene/river-village-small.webp",
+    "status": "In development",
+    "license": "MIT",
+    "tagline": "Chunk rendering, shader packs and PBR lighting in one mod.",
+    "summary": "A standalone visual mod. It replaces Minecraft's chunk renderer with its own, runs OptiFine-style shader packs, and adds PBR lighting to every block, even without a PBR resource pack. You don't need another rendering mod.",
+    "loaders": [
+      "Forge"
+    ],
+    "minecraftVersions": [
+      "1.20.1"
+    ],
+    "categories": [
+      "Rendering",
+      "Shaders",
+      "Visuals"
+    ],
+    "features": [
+      "Its own chunk renderer, built to draw chunks faster",
+      "OptiFine-style shader packs, with their options menus",
+      "PBR lighting on every block",
+      "Material Painter for changing blocks in the game",
+      "Split Lens for comparing with vanilla",
+      "Color controls"
+    ],
+    "bestFor": "Players who want shaders and better lighting from one mod.",
+    "links": {
+      "curseforge": "",
+      "github": "",
+      "modrinth": ""
+    },
+    "notice": "Early alpha. There's no release to download yet, and features may change. The pictures use our own shader and texture packs, which aren't released yet."
+  },
+  {
     "name": "P.U.P - Passive Until Provoked",
     "slug": "passive-until-provoked",
     "status": "Deprecated",

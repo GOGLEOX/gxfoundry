@@ -104,7 +104,9 @@ Each entry in `data/tools.json` adds a card to `tools.html` and a row to the Too
 
 Each mod and mod pack has a page in `mod/` or `pack/`. After a change to `mods.json`, `modpacks.json`, `showcase.json` or `news.json`, run `node tools-src/pages/build.js`. It writes those pages, `feed.xml` and the sitemap.
 
-To add a page, set `page` in `mods.json` or `modpacks.json`, add the details to `showcase.json`, and put a 1200 by 630 picture in `assets/img/share/mod/` or `assets/img/share/pack/`. Without `page`, the card opens `showcase.html` instead.
+To add a page, set `page` in `mods.json` or `modpacks.json`, add the details to `showcase.json`, and put a 1200 by 630 picture in `assets/img/share/mod/` or `assets/img/share/pack/`. To show a video, put an MP4 in `assets/video/` and add `video` to the entry in `showcase.json`, with a 1280 by 720 `video.webp` in its gallery folder. Keep it under 30 MB.
+
+Without `page`, the card opens `showcase.html` instead.
 
 To announce a release, add it to the top of `data/news.json`, with the release `month` and the day you `posted` it. It shows on What's New, on the mod's own page and in the feed.
 

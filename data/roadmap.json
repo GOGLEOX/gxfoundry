@@ -3,11 +3,12 @@
     "phase": "Now",
     "title": "Finish what is in progress",
     "status": "Active",
-    "focus": "Server Medic, Handback and Overburden",
-    "description": "Two mods and a mod pack are being finished, alongside fixes for the mods that are already out.",
+    "focus": "Server Medic, Handback, Phosphene and Overburden",
+    "description": "Three mods and a mod pack are being finished, alongside fixes for the mods that are already out.",
     "items": [
       "Release Server Medic for Forge 1.20.1, planned for January 4th",
       "Test Handback on all five Minecraft versions before its first release",
+      "Keep building Phosphene, an early alpha for Forge 1.20.1",
       "Get the Overburden mod pack ready for CurseForge",
       "Address high-priority bug reports before feature expansion",
       "Improve configuration defaults and usability"
@@ -24,7 +25,8 @@
       "Improve Pocket Filter workflow and usability",
       "Expand Chunk Lock compatibility and server tooling",
       "Improve Encumbrance balancing and configurability",
-      "Refine multiplayer-safe behavior across projects"
+      "Refine multiplayer-safe behavior across projects",
+      "Bring Phosphene to NeoForge 1.21.1, then Forge 1.19.2 and 1.18.2"
     ]
   },
   {
