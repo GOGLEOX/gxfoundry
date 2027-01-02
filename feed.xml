@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://gogleox.github.io/gxfoundry/</id>
+  <title>GOGLEOX Foundry updates</title>
+  <link href="https://gogleox.github.io/gxfoundry/whats-new.html"/>
+  <link rel="self" href="https://gogleox.github.io/gxfoundry/feed.xml"/>
+  <updated>2027-01-01T12:00:00Z</updated>
+  <author><name>GOGLEOX Foundry</name></author>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2027-01-01-five-free-browser-tools</id>
+    <title>Five free browser tools</title>
+    <link href="https://gogleox.github.io/gxfoundry/tools.html"/>
+    <updated>2027-01-01T12:00:00Z</updated>
+    <summary>Seed Map, Seed Finder, Modpack Checker, Server Setup Builder and World Viewer. They run in your browser, with nothing to install.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-12-31-the-cartographer-s-oath-0-1-0</id>
+    <title>The Cartographer&#039;s Oath 0.1.0</title>
+    <link href="https://gogleox.github.io/gxfoundry/pack/cartographers-oath.html"/>
+    <updated>2026-12-31T12:00:00Z</updated>
+    <summary>Early release of the first Foundry mod pack, for Forge 1.20.1.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-12-30-chunk-lock-1-1-0</id>
+    <title>Chunk Lock 1.1.0</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/chunk-lock.html"/>
+    <updated>2026-12-30T12:00:00Z</updated>
+    <summary>Better claims on JourneyMap.
+- Shows claims up to 8 chunks away
+- Draws claims with gaps in the middle correctly</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-12-27-living-pick-1-0-0</id>
+    <title>Living Pick 1.0.0</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/living-pick.html"/>
+    <updated>2026-12-27T12:00:00Z</updated>
+    <summary>First release, as a beta, for Forge 1.20.1 and NeoForge 1.21.1. Both versions have the same features.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-12-27-nightshift-0-0-2-alpha</id>
+    <title>Nightshift 0.0.2-alpha</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/nightshift.html"/>
+    <updated>2026-12-27T12:00:00Z</updated>
+    <summary>Fixes for crops, furnaces and campfires.
+- Crops in open fields grow overnight
+- One furnace no longer uses up the whole sleep budget
+- Furnaces without fuel or anything to smelt are skipped
+- Furnaces and campfires on every side of the bed are found</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-12-27-chunk-lock-1-0-1</id>
+    <title>Chunk Lock 1.0.1</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/chunk-lock.html"/>
+    <updated>2026-12-27T12:00:00Z</updated>
+    <summary>Small fixes.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-12-27-stacksmith-1-0-0</id>
+    <title>Stacksmith 1.0.0</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/stacksmith.html"/>
+    <updated>2026-12-27T12:00:00Z</updated>
+    <summary>First full release.
+- Tools only split off when they are about to lose durability
+- Leftover tools drop at your feet when your inventory is full
+- Anvils and Mending no longer repair a whole stack for the price of one tool</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-12-27-pocket-filter-1-0-0</id>
+    <title>Pocket Filter 1.0.0</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/pocket-filter.html"/>
+    <updated>2026-12-27T12:00:00Z</updated>
+    <summary>First full release.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-12-27-encumbrance-0-1-1</id>
+    <title>Encumbrance 0.1.1</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/encumbrance.html"/>
+    <updated>2026-12-27T12:00:00Z</updated>
+    <summary>The jump penalty in realism mode now works.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-12-26-torchredux-1-0-1</id>
+    <title>TorchRedux 1.0.1</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/torchredux.html"/>
+    <updated>2026-12-26T12:00:00Z</updated>
+    <summary>Fixes a crash when starting a dedicated server.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-05-24-nightshift-0-0-1-alpha</id>
+    <title>Nightshift 0.0.1-alpha</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/nightshift.html"/>
+    <updated>2026-05-24T12:00:00Z</updated>
+    <summary>First alpha under the Nightshift name. It was called Blink before.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-05-23-chunk-lock-1-0-0</id>
+    <title>Chunk Lock 1.0.0</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/chunk-lock.html"/>
+    <updated>2026-05-23T12:00:00Z</updated>
+    <summary>First full release.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-05-21-encumbrance</id>
+    <title>Encumbrance</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/encumbrance.html"/>
+    <updated>2026-05-21T12:00:00Z</updated>
+    <summary>First release.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-05-16-stacksmith-0-1-0-alpha</id>
+    <title>Stacksmith 0.1.0-alpha</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/stacksmith.html"/>
+    <updated>2026-05-16T12:00:00Z</updated>
+    <summary>First alpha.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-05-09-torchredux-1-0-0</id>
+    <title>TorchRedux 1.0.0</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/torchredux.html"/>
+    <updated>2026-05-09T12:00:00Z</updated>
+    <summary>First release, for NeoForge 1.20.4.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-05-01-pocket-filter-alpha</id>
+    <title>Pocket Filter alpha</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/pocket-filter.html"/>
+    <updated>2026-05-01T12:00:00Z</updated>
+    <summary>First alpha.</summary>
+  </entry>
+  <entry>
+    <id>https://gogleox.github.io/gxfoundry/whats-new.html#2026-04-26-autolatch-1-0-0</id>
+    <title>AutoLatch 1.0.0</title>
+    <link href="https://gogleox.github.io/gxfoundry/mod/autolatch.html"/>
+    <updated>2026-04-26T12:00:00Z</updated>
+    <summary>First release.</summary>
+  </entry>
+</feed>

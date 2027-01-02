@@ -2,6 +2,7 @@
   {
     "name": "Nightshift",
     "slug": "nightshift",
+    "page": "mod/nightshift.html",
     "showcase": "assets/img/gallery/nightshift/card.webp",
     "preview": "assets/img/gallery/nightshift/you-sleep-they-work-small.webp",
     "icon": "assets/img/mods/nightshift.webp?v=2",
@@ -37,6 +38,7 @@
   {
     "name": "Living Pick",
     "slug": "living-pick",
+    "page": "mod/living-pick.html",
     "showcase": "assets/img/gallery/living-pick/card.webp",
     "preview": "assets/img/gallery/living-pick/the-pick-in-the-stone-small.webp",
     "icon": "assets/img/mods/living-pick.webp",
@@ -79,6 +81,7 @@
   {
     "name": "Chunk Lock",
     "slug": "chunk-lock",
+    "page": "mod/chunk-lock.html",
     "showcase": "assets/img/gallery/chunk-lock/card.webp",
     "preview": "assets/img/gallery/chunk-lock/claim-outline-small.webp",
     "icon": "assets/img/mods/chunk-lock.webp?v=2",
@@ -117,6 +120,7 @@
   {
     "name": "Stacksmith",
     "slug": "stacksmith",
+    "page": "mod/stacksmith.html",
     "showcase": "assets/img/gallery/stacksmith/card.webp",
     "preview": "assets/img/gallery/stacksmith/sixteen-in-one-slot-small.webp",
     "icon": "assets/img/mods/stacksmith.webp?v=2",
@@ -153,6 +157,7 @@
   {
     "name": "Pocket Filter",
     "slug": "pocket-filter",
+    "page": "mod/pocket-filter.html",
     "showcase": "assets/img/gallery/pocket-filter/card.webp",
     "preview": "assets/img/gallery/pocket-filter/junk-creeper-small.webp",
     "icon": "assets/img/mods/pocket-filter.webp?v=3",
@@ -189,6 +194,7 @@
   {
     "name": "AutoLatch",
     "slug": "autolatch",
+    "page": "mod/autolatch.html",
     "showcase": "assets/img/gallery/autolatch/card.webp",
     "preview": "assets/img/gallery/autolatch/without-with-small.webp",
     "icon": "assets/img/mods/autolatch.webp?v=2",
@@ -225,6 +231,7 @@
   {
     "name": "Encumbrance",
     "slug": "encumbrance",
+    "page": "mod/encumbrance.html",
     "showcase": "assets/img/gallery/encumbrance/card.webp",
     "preview": "assets/img/gallery/encumbrance/giant-scale-small.webp",
     "icon": "assets/img/mods/encumbrance.webp?v=3",
@@ -261,6 +268,7 @@
   {
     "name": "TorchRedux",
     "slug": "torchredux",
+    "page": "mod/torchredux.html",
     "showcase": "assets/img/gallery/torchredux/card.webp",
     "preview": "assets/img/gallery/torchredux/time-flies-small.webp",
     "icon": "assets/img/mods/torchredux.webp?v=2",
@@ -297,6 +305,7 @@
   {
     "name": "Handback",
     "slug": "handback",
+    "page": "mod/handback.html",
     "showcase": "assets/img/gallery/handback/card.webp",
     "preview": "assets/img/gallery/handback/here-take-mine-small.webp",
     "icon": "assets/img/mods/handback.webp?v=2",
@@ -346,6 +355,7 @@
   {
     "name": "Server Medic",
     "slug": "server-medic",
+    "page": "mod/server-medic.html",
     "showcase": "assets/img/gallery/server-medic/card.webp",
     "preview": "assets/img/gallery/server-medic/before-after-small.webp",
     "icon": "assets/img/mods/server-medic.webp",

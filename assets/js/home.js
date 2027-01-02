@@ -18,7 +18,7 @@ loadData("modpacks")
             <h3>${escapeHTML(pack.name)}</h3>
             <p>${escapeHTML(pack.tagline)}</p>
             ${modBadges(pack)}
-            <div class="actions"><a class="btn secondary" href="modpacks.html#${escapeHTML(pack.slug)}">See ${escapeHTML(pack.name)}</a></div>
+            <div class="actions"><a class="btn secondary" href="${escapeHTML(projectPage(pack, true))}">See ${escapeHTML(pack.name)}</a></div>
           </div>
         </article>
       `)
@@ -58,8 +58,11 @@ function renderFeatured(mod) {
 }
 
 function renderCatalog(mods) {
-  document.getElementById("catalog-list").innerHTML = byRelease(mods)
-    .map(mod => catalogItem(mod, `mods.html#${mod.slug}`, [modTarget(mod), mod.status].filter(Boolean).join(", "), mod.showcase))
+  document.getElementById("all-mods").textContent = `See all ${mods.length} mods`;
+  document.getElementById("catalog-list").innerHTML = mods
+    .filter(mod => !mod.featured && releaseGroup(mod) === 0)
+    .slice(0, 6)
+    .map(mod => catalogItem(mod, projectPage(mod), [modTarget(mod), mod.status].filter(Boolean).join(", "), mod.showcase))
     .join("");
 }
 

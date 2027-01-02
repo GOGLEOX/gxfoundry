@@ -1,5 +1,8 @@
 // Shared by every page that shows content from /data.
 
+// Pages in a folder set data-root, so links and data still start from the top.
+const ROOT = typeof document === "undefined" ? "../" : document.documentElement.dataset.root || "";
+
 function escapeHTML(value) {
   return String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -10,7 +13,7 @@ function escapeHTML(value) {
 }
 
 async function loadData(name) {
-  const response = await fetch(`data/${name}.json`, { cache: "no-cache" });
+  const response = await fetch(`${ROOT}data/${name}.json`, { cache: "no-cache" });
 
   if (!response.ok) {
     throw new Error(`Could not load ${name}.json`);
@@ -47,6 +50,11 @@ function inDevelopment(mod) {
   return mod.status === "In development" || mod.status.startsWith("Planned Release");
 }
 
+// Mods and mod packs without their own page yet use the shared one.
+function projectPage(mod, isPack = false) {
+  return ROOT + (mod.page || (mod.showcase ? `showcase.html?${isPack ? "pack" : "mod"}=${encodeURIComponent(mod.slug)}` : `mods.html#${mod.slug}`));
+}
+
 function modBadges(mod) {
   return `
     <div class="badges">
@@ -74,14 +82,13 @@ function modLinks(mod) {
 // Cards on the mods and mod packs pages.
 function modCard(mod, { isPack = false, heading = "h2" } = {}) {
   const links = modLinks(mod);
-  const showcase = `showcase.html?${isPack ? "pack" : "mod"}=${encodeURIComponent(mod.slug)}`;
 
   return `
     <article class="mod-card${mod.icon ? "" : " no-logo"}" id="${escapeHTML(mod.slug)}">
       ${mod.preview ? `
-        <a class="showcase-link" href="${showcase}">
+        <a class="showcase-link" href="${escapeHTML(projectPage(mod, isPack))}">
           <img src="${escapeHTML(mod.preview)}" alt="" width="960" height="540" loading="lazy">
-          <span>${isPack ? "See inside the pack" : `See ${escapeHTML(mod.name)} in action`}</span>
+          <span>${isPack ? "See inside the pack" : `Pictures, setup and details`}</span>
         </a>
       ` : ""}
       ${mod.icon ? `
@@ -123,14 +130,7 @@ function openLinkedMod() {
   }
 }
 
-// Showcase pages only open from a card. This covers browsers that hide the referrer.
-document.addEventListener("click", event => {
-  const link = event.target.closest(".mod-card .showcase-link");
-  if (!link) return;
-
-  try {
-    sessionStorage.setItem(`showcase-${link.closest(".mod-card").id}`, "1");
-  } catch {
-    // Storage is blocked, so the referrer has to do
-  }
-});
+// Releases are listed by month
+function newsMonth(date) {
+  return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+}

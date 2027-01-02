@@ -550,7 +550,25 @@ figcaption strong { display: block; color: var(--white); font: 700 20px/28px var
 
 /* Versions */
 
+.section-note { max-width: 76ch; margin-top: 12px; }
+.versions + .section-note { margin-top: 24px; }
 .targets { margin-top: 32px; }
+.targets dd ul { margin-top: 4px; padding-left: 18px; color: var(--iron); }
+
+.install { display: grid; gap: 12px; max-width: 76ch; margin: 24px 0 0; padding-left: 22px; }
+.install code { padding: 2px 6px; background: var(--steel); }
+
+/* What's new */
+
+.news { display: grid; gap: 28px; padding: 0; list-style: none; }
+.news > li { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: 0 20px; }
+.news > li > img { width: 112px; height: 63px; margin-top: 4px; object-fit: cover; }
+.news h3 { font-size: 20px; }
+.news h3 a { color: var(--white); text-decoration: none; }
+.news h3 a:hover { color: var(--orange); text-decoration: underline; }
+.news p, .news li li { color: var(--iron); }
+.phase .news > li ul { margin-top: 4px; }
+#news-list > .phase:first-child { border-top: 0; padding-top: 0; }
 
 .targets > div {
   display: grid;
@@ -594,6 +612,8 @@ figcaption strong { display: block; color: var(--white); font: 700 20px/28px var
 .site-footer { border-top: 1px solid var(--steel); color: var(--iron); font-size: 14px; line-height: 22px; }
 .site-footer .wrap { display: grid; gap: 12px; padding-block: 40px 48px; }
 .site-footer p { max-width: 76ch; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.footer-links a { padding-block: 4px; }
 .site-footer .motto { color: var(--white); font: 700 20px/28px var(--display); }
 
 /* Windows high contrast mode drops background colors, so draw the edges */
@@ -635,6 +655,8 @@ figcaption strong { display: block; color: var(--white); font: 700 20px/28px var
 }
 
 @media (max-width: 520px) {
+  .news > li { grid-template-columns: 80px minmax(0, 1fr); gap: 0 14px; }
+  .news > li > img { width: 80px; height: 45px; }
   .catalog-list.pictures li { grid-template-columns: 80px minmax(0, 1fr); gap: 0 14px; }
   .catalog-list.pictures li > img { width: 80px; height: 45px; }
   .site-header nav { gap: 0 14px; }

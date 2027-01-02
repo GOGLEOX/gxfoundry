@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roadmap | GOGLEOX Foundry</title>
-  <meta name="description" content="What GOGLEOX Foundry is working on now, what comes next, and what is being researched.">
+  <title>Roadmap and Versions | GOGLEOX Foundry</title>
+  <meta name="description" content="What GOGLEOX Foundry is working on, and which Minecraft versions and loaders its mods, mod packs and tools support.">
   <meta name="theme-color" content="#121212">
 
-  <meta property="og:title" content="Roadmap | GOGLEOX Foundry">
-  <meta property="og:description" content="What is being worked on now, what comes next, and what is being researched.">
+  <meta property="og:title" content="Roadmap and Versions | GOGLEOX Foundry">
+  <meta property="og:description" content="What is being worked on, and which Minecraft versions it is for.">
   <meta property="og:site_name" content="GOGLEOX Foundry">
   <meta property="og:url" content="https://gogleox.github.io/gxfoundry/roadmap.html">
   <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
   <link rel="canonical" href="https://gogleox.github.io/gxfoundry/roadmap.html">
   <link rel="icon" href="assets/img/favicon.png?v=2">
   <link rel="preload" href="assets/fonts/quantico-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=9">
+  <link rel="stylesheet" href="assets/css/site.css?v=10">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,8 +32,8 @@
         <a href="mods.html">Mods</a>
         <a href="modpacks.html">Mod Packs</a>
         <a href="tools.html">Tools</a>
+        <a href="whats-new.html">What's New</a>
         <a href="roadmap.html" aria-current="page">Roadmap</a>
-        <a href="versions.html">Version Outlook</a>
       </nav>
     </div>
   </header>
@@ -41,7 +41,8 @@
   <main id="main">
     <section class="wrap page-head">
       <h1>Focused growth.<br>Controlled scope.</h1>
-      <p class="lead">What's being worked on now, what comes next, and what is still only an idea. Plans can change.</p>
+      <p class="lead">What's being worked on, and which Minecraft versions it's for. Plans can change.</p>
+      <div class="actions"><a class="btn secondary" href="#versions">Minecraft versions</a></div>
     </section>
 
     <section class="wrap">
@@ -49,17 +50,36 @@
       <noscript><p>The roadmap needs JavaScript.</p></noscript>
     </section>
 
+    <section class="wrap" id="versions">
+      <h2>Minecraft versions</h2>
+      <p class="section-note">In active development means mods are being built for that version. It doesn't mean every mod is out for it yet.</p>
+      <div class="versions" id="versions-grid" aria-live="polite"><p>Loading versions...</p></div>
+      <p class="section-note" id="also-out" hidden></p>
+      <noscript><p>This list needs JavaScript.</p></noscript>
+    </section>
+
+    <section class="wrap">
+      <h2>How versions get picked</h2>
+      <div class="versions" id="version-rules"></div>
+    </section>
+
+    <section class="wrap" id="tool-versions" hidden>
+      <h2>What the tools cover</h2>
+      <p class="section-note">The browser tools aren't tied to the mods, so they work with many more versions.</p>
+      <dl class="targets" id="tool-targets"></dl>
+    </section>
+
     <section class="wrap closing">
       <h2>How features get picked</h2>
       <p>Every proposed feature is weighed against maintenance work, compatibility risk, and what it adds to the game. If it doesn't earn its place, it doesn't go in.</p>
-      <div class="actions"><a class="btn" href="mods.html">Browse the mods</a><a class="btn secondary" href="versions.html">Version outlook</a></div>
+      <div class="actions"><a class="btn" href="mods.html">Browse the mods</a><a class="btn secondary" href="whats-new.html">What's new</a></div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p class="motto">Small enough to trust. Powerful enough to matter. Clean enough to keep installed.</p>
-      <p><a href="https://github.com/GOGLEOX/gxfoundry/issues">Report a problem on GitHub</a></p>
+      <p class="footer-links"><a href="whats-new.html">What's new</a> <a href="https://www.curseforge.com/members/gogleox/projects">CurseForge</a> <a href="https://github.com/GOGLEOX">GitHub</a> <a href="feed.xml">RSS feed</a> <a href="https://github.com/GOGLEOX/gxfoundry/issues">Report a problem</a></p>
       <p>GOGLEOX Foundry is an independent developer and is not affiliated with Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge unless explicitly stated.</p>
       <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
       <p>© 2026-2027 GOGLEOX Foundry</p>
@@ -67,7 +87,7 @@
   </footer>
 
   <script src="assets/js/nav.js?v=3"></script>
-  <script src="assets/js/site.js?v=6"></script>
-  <script src="assets/js/roadmap.js?v=3"></script>
+  <script src="assets/js/site.js?v=7"></script>
+  <script src="assets/js/roadmap.js?v=4"></script>
 </body>
 </html>

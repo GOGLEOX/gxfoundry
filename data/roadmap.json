@@ -29,47 +29,6 @@
     ]
   },
   {
-    "phase": "Mod Packs",
-    "title": "Build packs around the mods",
-    "status": "In active development",
-    "focus": "Forge 1.20.1 mod packs",
-    "description": "Two mod packs for Forge 1.20.1. One is out as an early release, and the other is still in development.",
-    "items": [
-      "The Cartographer's Oath: early release, out on CurseForge",
-      "Overburden: in development, not released yet"
-    ]
-  },
-  {
-    "phase": "Tools",
-    "title": "Free tools in your browser",
-    "status": "Active",
-    "focus": "Browser tools for players, pack makers and server owners",
-    "description": "Five free tools are on the site. They cover many more Minecraft versions than the mods do.",
-    "items": [
-      "Seed Map and Seed Finder: Java 1.7 to 26.4",
-      "Modpack Checker: Forge, NeoForge, Fabric and Quilt",
-      "Server Setup Builder: Java 1.7.10 to 26.4.1",
-      "World Viewer: Java 1.2 to 26.4"
-    ]
-  },
-  {
-    "phase": "Platform",
-    "title": "Build for five Minecraft versions",
-    "status": "In active development",
-    "focus": "Forge and NeoForge targeting",
-    "description": "Mods are in active development for five loader and version targets, listed by priority. That doesn't mean every mod is out for all five yet.",
-    "items": [
-      "Essential: Forge 1.20.1 and NeoForge 1.21.1",
-      "High: Forge 1.19.2",
-      "Moderate: Forge 1.16.5",
-      "Legacy: Forge 1.12.2",
-      "Handback is the first mod being built for all five",
-      "Avoid supporting every Minecraft release immediately",
-      "Minimize loader fragmentation where possible",
-      "Keep support targets realistic for long-term maintenance"
-    ]
-  },
-  {
     "phase": "Research",
     "title": "Evaluate new project candidates",
     "status": "Watchlist",
@@ -81,18 +40,6 @@
       "Avoid economy-heavy or GUI-heavy systems",
       "Avoid large-scale automation overhauls",
       "Reject concepts that require excessive balancing"
-    ]
-  },
-  {
-    "phase": "Website",
-    "title": "Improve GOGLEOX Foundry platform",
-    "status": "Done",
-    "focus": "Catalog structure and presentation",
-    "description": "This round of website work is finished. New mods, mod packs and tools get added as they come.",
-    "items": [
-      "Layout and accessibility checked on every page, from small phones to desktop",
-      "Pictures for every active mod, mod pack and tool, on the site and in shared links",
-      "Same colors, type and page titles across the whole site"
     ]
   }
 ]

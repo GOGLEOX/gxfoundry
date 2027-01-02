@@ -2,6 +2,7 @@
   {
     "name": "The Cartographer's Oath",
     "slug": "cartographers-oath",
+    "page": "pack/cartographers-oath.html",
     "showcase": "assets/img/gallery/cartographers-oath/card.webp",
     "preview": "assets/img/gallery/cartographers-oath/tidemark-small.webp",
     "icon": "assets/img/packs/cartographers-oath.webp",
@@ -39,6 +40,7 @@
   {
     "name": "Overburden",
     "slug": "overburden",
+    "page": "pack/overburden.html",
     "showcase": "assets/img/gallery/overburden/card.webp",
     "preview": "assets/img/gallery/overburden/port-authority-small.webp",
     "icon": "assets/img/packs/overburden.webp",

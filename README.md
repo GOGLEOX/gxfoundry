@@ -46,7 +46,9 @@ Mods are in active development for Forge 1.20.1 and NeoForge 1.21.1 (essential),
 ├─ server-setup.html
 ├─ world-viewer.html
 ├─ roadmap.html
-├─ versions.html
+├─ whats-new.html
+├─ feed.xml
+├─ mod/, pack/
 ├─ 404.html
 │
 ├─ assets/
@@ -59,6 +61,7 @@ Mods are in active development for Forge 1.20.1 and NeoForge 1.21.1 (essential),
 ├─ data/
 │  ├─ modpacks.json
 │  ├─ mods.json
+│  ├─ news.json
 │  ├─ roadmap.json
 │  ├─ seeds.json
 │  ├─ showcase.json
@@ -79,22 +82,30 @@ The website uses a lightweight static architecture:
 - JavaScript for rendering and interactivity
 - JSON for content management
 
-This allows the catalog, roadmap, and version outlook systems to remain maintainable without requiring backend infrastructure or framework dependencies.
+This allows the catalog, roadmap, and updates to remain maintainable without requiring backend infrastructure or framework dependencies.
 
 ## Public Pages
 
 - Home
 - Mod Catalog
 - Mod Packs
-- Showcases, opened from the mod and mod pack cards
+- A page for each mod and mod pack
 - Tools
 - Seed Map, Seed Finder, Modpack Checker, Server Setup Builder, and World Viewer, opened from Tools
-- Roadmap
-- Version Outlook
+- Roadmap and Minecraft versions
+- What's New
 
 ## Tools
 
-Each entry in `data/tools.json` adds a card to `tools.html` and a row to the Tools menu in the header. Give it a name, page, icon, a 1120 by 480 image, and `covers`, the versions or loaders it works with. The home page and version outlook show that text.
+Each entry in `data/tools.json` adds a card to `tools.html` and a row to the Tools menu in the header. Give it a name, page, icon, a 1120 by 480 image, and `covers`, the versions or loaders it works with. The home page and roadmap show that text.
+
+## Mod Pages and Updates
+
+Each mod and mod pack has a page in `mod/` or `pack/`. After a change to `mods.json`, `modpacks.json`, `showcase.json` or `news.json`, run `node tools-src/pages/build.js`. It writes those pages, `feed.xml` and the sitemap.
+
+To add a page, set `page` in `mods.json` or `modpacks.json`, add the details to `showcase.json`, and put a 1200 by 630 picture in `assets/img/share/mod/` or `assets/img/share/pack/`. Without `page`, the card opens `showcase.html` instead.
+
+To announce a release, add it to the top of `data/news.json`. It shows on What's New, on the mod's own page and in the feed.
 
 ## Preview Pictures
 
