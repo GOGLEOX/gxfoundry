@@ -151,7 +151,7 @@ main > section:last-child { padding-bottom: clamp(56px, 7vw, 96px); }
   left: -16px;
   z-index: 5;
   display: none;
-  min-width: 210px;
+  min-width: 230px;
   padding: 8px 0;
   background: var(--steel);
   list-style: none;

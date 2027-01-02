@@ -43,6 +43,7 @@ Mods are in active development for Forge 1.20.1 and NeoForge 1.21.1 (essential),
 ├─ seed-map.html
 ├─ seed-finder.html
 ├─ modpack-checker.html
+├─ server-setup.html
 ├─ roadmap.html
 ├─ versions.html
 ├─ 404.html
@@ -86,7 +87,7 @@ This allows the catalog, roadmap, and version outlook systems to remain maintain
 - Mod Packs
 - Showcases, opened from the mod and mod pack cards
 - Tools
-- Seed Map, Seed Finder, and Modpack Checker, opened from Tools
+- Seed Map, Seed Finder, Modpack Checker, and Server Setup Builder, opened from Tools
 - Roadmap
 - Version Outlook
 
@@ -105,6 +106,10 @@ The seed finder on `seed-finder.html` uses the same engine. The search itself is
 ## Modpack Checker
 
 The checker on `modpack-checker.html` runs in the browser. `assets/js/checker-read.js` opens the mod files in a worker, `checker-rules.js` decides what is wrong, and `modpack-checker.js` runs the page. Mod names, client-only mods, libraries, and known conflicts are in `checker-known.js`. Modrinth is only contacted when someone presses a button for it.
+
+## Server Setup Builder
+
+The builder on `server-setup.html` makes every file in the browser. `assets/js/server-data.js` lists Minecraft versions, settings, and game rules, with the version each came and went. Add new Minecraft releases there. `server-files.js` writes the files, `server-steps.js` writes the instructions, and `server-setup.js` runs the page.
 
 ## Internal Documentation
 

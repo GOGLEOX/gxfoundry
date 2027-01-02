@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server Setup Builder | GOGLEOX Foundry</title>
+  <meta name="description" content="Free Minecraft server setup tool. Answer a few questions to get a start file, server.properties, backups, and step-by-step instructions for your exact server.">
+  <meta name="theme-color" content="#121212">
+
+  <meta property="og:title" content="GOGLEOX Foundry server setup builder">
+  <meta property="og:description" content="Get the files and the steps for your own Minecraft server.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gogleox.github.io/gxfoundry/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.png?v=2">
+  <link rel="preload" href="assets/fonts/quantico-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=7">
+  <link rel="stylesheet" href="assets/css/tools.css?v=3">
+  <link rel="stylesheet" href="assets/css/server.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/img/header-logo.png?v=2" alt="" width="40" height="40">GOGLEOX Foundry</a>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="mods.html">Mods</a>
+        <a href="modpacks.html">Mod Packs</a>
+        <a href="tools.html" aria-current="true">Tools</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="versions.html">Version Outlook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-head seed-tool">
+      <p class="back"><a href="tools.html">All tools</a></p>
+      <h1>Server Setup Builder</h1>
+      <p class="lead">Answer a few questions. Get the files and the exact steps for your own Minecraft server.</p>
+      <noscript><p class="seed-intro">The server setup builder needs JavaScript.</p></noscript>
+
+      <div class="entry">
+        <div class="entry-icon" id="entry-icon"></div>
+        <div class="entry-text">
+          <p class="entry-name" id="entry-name"></p>
+          <div id="entry-lines"></div>
+        </div>
+        <p class="entry-players"><span id="entry-players"></span><i></i><i></i><i></i><i></i><i></i></p>
+      </div>
+      <p class="meta entry-note">How your server looks to players. It changes as you type.</p>
+
+      <h2 class="seed-sub">Start from</h2>
+      <ul class="presets" id="presets"></ul>
+      <div class="actions server-open">
+        <button type="button" class="link" id="open-file">Open a server.properties file</button>
+        <button type="button" class="link" id="start-over">Start over</button>
+        <input type="file" id="prop-file" accept=".properties,text/plain" hidden>
+      </div>
+      <p class="meta" id="open-note" role="status"></p>
+    </section>
+
+    <section class="wrap server-build" aria-label="Your server">
+      <form id="server-form" autocomplete="off">
+        <fieldset>
+          <legend>The basics</legend>
+          <div class="picks" role="group" aria-label="Server type">
+            <label><input type="radio" name="type" value="paper"><span>Paper</span></label>
+            <label><input type="radio" name="type" value="vanilla"><span>Vanilla</span></label>
+            <label><input type="radio" name="type" value="fabric"><span>Fabric</span></label>
+            <label><input type="radio" name="type" value="neoforge"><span>NeoForge</span></label>
+            <label><input type="radio" name="type" value="forge"><span>Forge</span></label>
+          </div>
+          <p class="meta" id="type-about"></p>
+          <div class="fields">
+            <label>Minecraft version<select name="mc" id="set-mc"></select></label>
+            <label>Where it runs<select name="place">
+              <option value="home">A computer at home</option>
+              <option value="host">A Minecraft host I rent</option>
+              <option value="vps">A Linux server I rent</option>
+            </select></label>
+            <label data-only="osPick">System<select name="os">
+              <option value="windows">Windows</option>
+              <option value="mac">Mac</option>
+              <option value="linux">Linux</option>
+            </select></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Players</legend>
+          <div class="fields">
+            <label data-only="internet">Who joins<select name="friends">
+              <option value="home">People on my home network</option>
+              <option value="internet">Friends over the internet</option>
+              <option value="public">Anyone</option>
+            </select></label>
+            <label>Most players at once<input type="number" name="players" min="1" max="500" inputmode="numeric"></label>
+          </div>
+          <label class="tick"><input type="checkbox" name="whitelist">Whitelist: only people I add can join</label>
+          <div class="fields two">
+            <label>Operators<input name="ops" placeholder="Your game name" spellcheck="false"><small>They can use every command.</small></label>
+            <label>Friends<input name="friendNames" placeholder="Name1, Name2" spellcheck="false"><small>Separate names with commas.</small></label>
+          </div>
+          <p class="meta warn" id="names-note" role="status"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Server list</legend>
+          <div class="fields two">
+            <label>Name<input name="name" maxlength="40"></label>
+            <div class="icon-field">
+              <span>Icon</span>
+              <div class="actions">
+                <button type="button" class="btn secondary" id="icon-pick">Choose a picture</button>
+                <button type="button" class="link" id="icon-clear" hidden>Remove</button>
+              </div>
+              <input type="file" id="icon-file" accept="image/*" hidden>
+            </div>
+            <label>Message, line 1<input name="line1" maxlength="120"></label>
+            <label>Message, line 2<input name="line2" maxlength="120"></label>
+          </div>
+          <div class="codes" id="motd-codes" role="group" aria-label="Color and style for the message"></div>
+          <p class="meta warn" id="motd-note" role="status"></p>
+          <p class="meta warn" id="icon-note" role="status"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>World</legend>
+          <div class="fields">
+            <label>Seed<input name="seed" placeholder="Random" maxlength="64" spellcheck="false"></label>
+            <label>World type<select name="shape">
+              <option value="normal">Normal</option>
+              <option value="flat">Superflat</option>
+              <option value="large">Large biomes</option>
+              <option value="amplified">Amplified</option>
+            </select></label>
+            <label>World folder<input name="world" maxlength="40" spellcheck="false"></label>
+            <label>Game mode<select name="mode">
+              <option value="survival">Survival</option>
+              <option value="creative">Creative</option>
+              <option value="adventure">Adventure</option>
+              <option value="spectator">Spectator</option>
+            </select></label>
+            <label>Difficulty<select name="difficulty">
+              <option value="peaceful">Peaceful</option>
+              <option value="easy">Easy</option>
+              <option value="normal">Normal</option>
+              <option value="hard">Hard</option>
+            </select></label>
+          </div>
+          <p class="actions seed-links"><a id="seed-link" href="seed-map.html" target="_blank" hidden>See this seed on the map</a><a href="seed-finder.html" target="_blank">Find a seed</a></p>
+          <div class="ticks">
+            <label class="tick"><input type="checkbox" name="structures">Villages and structures</label>
+            <label class="tick"><input type="checkbox" name="nether">The Nether</label>
+            <label class="tick"><input type="checkbox" name="hardcore">Hardcore: one life each</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>House rules</legend>
+          <div class="ticks">
+            <label class="tick"><input type="checkbox" name="pvp">Players can hurt each other</label>
+            <label class="tick"><input type="checkbox" name="keep">Keep items after death</label>
+            <label class="tick"><input type="checkbox" name="griefing">Creepers and mobs can break blocks</label>
+            <label class="tick"><input type="checkbox" name="phantoms">Phantoms spawn</label>
+            <label class="tick"><input type="checkbox" name="fire">Fire spreads</label>
+            <label class="tick"><input type="checkbox" name="flight">Allow flight, needed by many mods</label>
+            <label class="tick"><input type="checkbox" name="blocks">Command blocks work</label>
+          </div>
+          <div class="fields">
+            <label>To skip the night<select name="sleep">
+              <option value="100">Everyone sleeps</option>
+              <option value="50">Half of the players sleep</option>
+              <option value="1">One player sleeps</option>
+              <option value="101">Never skip it</option>
+            </select></label>
+            <label>Spawn protection<input type="number" name="spawn" min="0" max="1000" inputmode="numeric"><small>Blocks around spawn only operators can change.</small></label>
+            <label>Kick after standing still<input type="number" name="idle" min="0" max="1440" inputmode="numeric"><small>Minutes. 0 never kicks.</small></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Speed and memory</legend>
+          <div class="fields">
+            <label data-only="own">Computer's memory<select name="ram"><option value="4">4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="24">24 GB</option><option value="32">32 GB</option><option value="48">48 GB</option><option value="64">64 GB</option><option value="128">128 GB</option></select></label>
+            <label data-only="own">Memory for the server, in GB<input type="number" name="memory" min="1" max="64" inputmode="numeric"></label>
+            <label data-only="modded">Number of mods<input type="number" name="mods" min="0" max="1000" inputmode="numeric"></label>
+            <label>View distance<input type="number" name="view" min="3" max="32" inputmode="numeric"><small>Chunks sent to each player.</small></label>
+            <label>Simulation distance<input type="number" name="simulation" min="3" max="32" inputmode="numeric"><small>Chunks where things move and grow.</small></label>
+            <label data-only="own">Port<input type="number" name="port" min="1" max="65535" inputmode="numeric"><small>25565 is the standard one.</small></label>
+          </div>
+          <div class="ticks" data-only="own">
+            <label class="tick" data-only="home"><input type="checkbox" name="playing">I also play on this computer</label>
+            <label class="tick"><input type="checkbox" name="restart">Restart after a crash</label>
+            <label class="tick"><input type="checkbox" name="backup">Back up the world at each start</label>
+            <label class="tick"><input type="checkbox" name="tuned">Use tuned Java options for busy servers</label>
+          </div>
+        </fieldset>
+
+        <details class="all-settings" id="all-settings">
+          <summary>Every other setting</summary>
+          <label>Search<input type="search" id="prop-search" placeholder="Name or description"></label>
+          <p class="count" id="prop-count"></p>
+          <ul class="prop-rows" id="prop-rows"></ul>
+        </details>
+
+        <label class="tick eula" data-only="own"><input type="checkbox" name="eula"><span>I have read and agree to the <a href="https://www.minecraft.net/en-us/eula" target="_blank" rel="noopener">Minecraft EULA</a>. This adds an accepted eula.txt to your files.</span></label>
+      </form>
+
+      <aside class="plan" aria-label="Your plan">
+        <p class="plan-memory" id="plan-memory"></p>
+        <p class="meta" id="plan-java"></p>
+        <div class="plan-bar" id="plan-bar"></div>
+        <ul class="advice" id="advice"></ul>
+        <button type="button" class="btn" data-zip>Download your files</button>
+        <button type="button" class="link" id="copy-link" data-copy="">Copy link to this setup</button>
+      </aside>
+    </section>
+
+    <section class="wrap server-result" aria-labelledby="result-title">
+      <h2 id="result-title"></h2>
+      <div class="seed-tabs server-tabs" role="group" aria-label="Show">
+        <button type="button" data-view="steps" aria-pressed="true">Instructions</button>
+        <button type="button" data-view="files" aria-pressed="false">Files</button>
+      </div>
+      <div id="view-steps"><ol class="steps" id="server-steps"></ol></div>
+      <div id="view-files" hidden>
+        <div class="seed-tabs file-tabs" id="file-tabs" role="group" aria-label="File"></div>
+        <div class="code file"><pre id="file-body" tabindex="0"></pre><button type="button" class="link" id="copy-file" data-copy="">Copy</button></div>
+      </div>
+    </section>
+
+    <section class="wrap faq">
+      <h2>About the builder</h2>
+      <div>
+        <details>
+          <summary>Which server type should I pick?</summary>
+          <p>Pick Paper for survival with friends. It runs faster and takes plugins, and players join with the normal game. Pick the loader your modpack uses if you want mods. Pick Vanilla if you rely on exact redstone or farm behavior, because Paper changes some of it.</p>
+        </details>
+        <details>
+          <summary>How much memory do I need?</summary>
+          <p>The number shown is an estimate from your player count, mods, and view distance. Big modpacks and players who explore in different directions need more. If the server falls behind, lower the view and simulation distance before you add memory.</p>
+        </details>
+        <details>
+          <summary>Why can't my friends join?</summary>
+          <p>Check four things: the whitelist has their exact names, they use the same Minecraft version, they have the same mods, and the port is open. From Minecraft 26.3 on, new servers have the whitelist turned on by default.</p>
+        </details>
+        <details>
+          <summary>Can Bedrock players join?</summary>
+          <p>Not by default. These are Java Edition servers. Plugins such as Geyser can let Bedrock players into a Paper server.</p>
+        </details>
+        <details>
+          <summary>Is anything uploaded?</summary>
+          <p>No. Your files are made in your browser. The page asks Mojang, PaperMC, Fabric, or NeoForge for their newest download, and sends them only the version you picked. Your settings are remembered on this device. Links you share leave out player names, the icon, and remote console settings.</p>
+        </details>
+        <details>
+          <summary>Do I have to keep my computer on?</summary>
+          <p>Yes, if the server runs at home. Players can only join while the server window is open and the computer is awake. Turn off sleep while people are playing, or rent a server.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="motto">Small enough to trust. Powerful enough to matter. Clean enough to keep installed.</p>
+      <p><a href="https://github.com/GOGLEOX/gxfoundry/issues">Report a problem on GitHub</a></p>
+      <p>GOGLEOX Foundry is an independent developer and is not affiliated with Mojang, Microsoft, Minecraft, CurseForge, Modrinth, Forge, or NeoForge unless explicitly stated.</p>
+      <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+      <p>© 2026 GOGLEOX Foundry</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/nav.js?v=1"></script>
+  <script src="assets/js/site.js?v=4"></script>
+  <script src="assets/js/server-data.js?v=1"></script>
+  <script src="assets/js/server-files.js?v=1"></script>
+  <script src="assets/js/server-steps.js?v=1"></script>
+  <script src="assets/js/server-setup.js?v=1"></script>
+</body>
+</html>

@@ -37,5 +37,18 @@
       "Step-by-step fixes, server file lists, and changelogs",
       "Opens your mods in the browser and never uploads them"
     ]
+  },
+  {
+    "slug": "server-setup",
+    "name": "Server Setup Builder",
+    "page": "server-setup.html",
+    "icon": "assets/img/tools/server-setup.svg",
+    "image": "assets/img/tools/server-setup.webp",
+    "tagline": "Get the files and the steps for your own server.",
+    "features": [
+      "Paper, Vanilla, Fabric, NeoForge, and Forge, from 1.7.10 to 26.4.1",
+      "Start file, settings, memory plan, and automatic backups",
+      "Instructions for your computer, a rented host, or Linux"
+    ]
   }
 ]
