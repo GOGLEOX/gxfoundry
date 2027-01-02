@@ -2,7 +2,7 @@
 // In:  { start: { version, rules, mode, seed, step, from, x, z, list } }, { go: true }, { stop: true }
 // Out: { match }, { progress }, { done: true }, { error }
 
-importScripts("seed-engine.js?v=1");
+importScripts("seed-engine.js?v=2");
 
 let going = false;
 let setup = null;

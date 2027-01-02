@@ -2,7 +2,7 @@
 
 let engine;
 
-const ready = fetch(`../wasm/seedmap.wasm?v=2`)
+const ready = fetch(`../wasm/seedmap.wasm?v=3`)
   .then(response => {
     if (!response.ok) throw new Error("The seed engine didn't load.");
     return response.arrayBuffer();

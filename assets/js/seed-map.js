@@ -24,6 +24,11 @@ const state = {
   survey: null
 };
 
+// The 3D view lies under the map canvas, which keeps the markers and the pointer
+const solid = new SolidMap($("seed-solid"));
+let wantSolid = false;
+const inSolid = () => wantSolid && solid.ready && state.dim !== -1;
+
 let run = 0; // goes up whenever the world changes, so late answers are dropped
 
 function placeId(item) {
@@ -41,7 +46,7 @@ class Pool {
   }
 
   add() {
-    const worker = new Worker("assets/js/seed-worker.js?v=2");
+    const worker = new Worker("assets/js/seed-worker.js?v=3");
     worker.onmessage = ({ data }) => {
       const { resolve, reject } = this.waiting.get(data.id);
       this.waiting.delete(data.id);
@@ -125,6 +130,11 @@ function tileKey(step, tx, tz) {
 function view() {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
+  if (inSolid()) {
+    // Markers this close are worth loading. Beyond that they would only crowd the horizon.
+    const reach = Math.max(width, height) * 1.5 * state.zoom;
+    return { width, height, left: state.x - reach, top: state.z - reach, right: state.x + reach, bottom: state.z + reach };
+  }
   return {
     width,
     height,
@@ -153,7 +163,18 @@ function planMap() {
   const size = TILE * step;
   wanted = [];
 
-  for (let tz = Math.floor(area.top / size); tz * size < area.bottom; tz++) {
+  if (inSolid()) {
+    solid.aim(solidLook());
+    for (const node of solid.plan()) {
+      const key = `mesh|${node.key}`;
+      if (pending.has(key)) continue;
+      wanted.push({
+        key, job: "mesh", far: node.far,
+        options: { x: node.x, z: node.z, size: SOLID_TILE, step: node.step },
+        done: result => { if (result) solid.add(node.key, result, node.x, node.z, node.step); }
+      });
+    }
+  } else for (let tz = Math.floor(area.top / size); tz * size < area.bottom; tz++) {
     for (let tx = Math.floor(area.left / size); tx * size < area.right; tx++) {
       const key = tileKey(step, tx, tz);
       if (tiles.has(key) || pending.has(key)) continue;
@@ -215,6 +236,7 @@ function fillMap() {
         if (started !== run) return;
         keys.forEach(item => pending.delete(item));
         done(result);
+        if (job === "mesh" && inSolid()) planMap();
         redraw();
       })
       .catch(error => { if (started === run) showError(error.message); });
@@ -234,13 +256,27 @@ function moved() {
 
 // Icons
 
+const solidLook = () => ({ x: state.x, z: state.z, zoom: state.zoom, width: canvas.clientWidth, height: canvas.clientHeight, dim: state.dim });
+
+const markerAt = (key, x, z) => inSolid() ? solid.markerAt(key, x, z) || [-9999, -9999, 0] : toScreen(x, z);
+
 function toScreen(x, z) {
+  if (inSolid()) return solid.toScreen(x, z) || [-9999, -9999, 0];
   return [(x - state.x) / state.zoom + canvas.clientWidth / 2, (z - state.z) / state.zoom + canvas.clientHeight / 2];
 }
 
 function drawIcon(key, x, z, chosen) {
-  const [sx, sy] = toScreen(x, z);
-  const size = state.zoom <= 4.5 || chosen ? 22 : 11;
+  let [sx, sy, near = 1] = markerAt(key, x, z);
+  const size = state.zoom <= 4.5 && near > 0.45 || chosen ? 22 : 11;
+  if (inSolid() && sx > -50) {
+    // Markers stand on a pin, so they don't cover what they point at
+    const pin = size === 22 ? 26 : 12;
+    paint.fillStyle = "#121212";
+    paint.fillRect(Math.round(sx) - 2, sy - pin, 4, pin);
+    paint.fillStyle = chosen ? "#f97316" : "#f8fafc";
+    paint.fillRect(Math.round(sx) - 1, sy - pin, 2, pin);
+    sy -= pin + size / 2;
+  }
   const half = size / 2 + 4;
   const cut = 5;
   if (sx < -half || sy < -half || sx > canvas.clientWidth + half || sy > canvas.clientHeight + half) return;
@@ -304,14 +340,27 @@ function drawMap() {
   }
   paint.setTransform(ratio, 0, 0, ratio, 0, 0);
   paint.imageSmoothingEnabled = false;
-  paint.fillStyle = "#181818";
-  paint.fillRect(0, 0, width, height);
+  const deep = inSolid();
+  if (deep) {
+    solid.aim(solidLook());
+    if (solid.settle(reduceMotion.matches)) redraw();
+    solid.aim(solidLook());
+    solid.plan();
+    solid.stand(state.version && state.zoom < 5 ? visiblePlaces().map(({ item, x, z, biome, flags }) => ({
+      key: item.key, x, z, options: { style: villageStyle(biome), old: Boolean(flags & 1), giant: Boolean(flags & 4) }
+    })) : []);
+    solid.draw();
+    paint.clearRect(0, 0, width, height);
+  } else {
+    paint.fillStyle = "#181818";
+    paint.fillRect(0, 0, width, height);
+  }
   if (!state.version) return;
 
   // Coarser tiles stay underneath until the sharp ones arrive
   const current = stepFor(state.zoom);
   for (const step of [64, 32, 16, 8, 4]) {
-    if (step < current) break;
+    if (deep || step < current) break;
     const size = TILE * step;
     for (let tz = Math.floor(top / size); tz * size < bottom; tz++) {
       for (let tx = Math.floor(left / size); tx * size < right; tx++) {
@@ -329,6 +378,11 @@ function drawMap() {
     for (const [key, list] of cells) {
       if (!key.startsWith("slime")) continue;
       for (let i = 0; i < list.length; i += 2) {
+        if (deep) {
+          outline(list[i], list[i + 1], 16, 1);
+          paint.fill();
+          continue;
+        }
         const [x, y] = toScreen(list[i], list[i + 1]);
         const size = 16 / state.zoom;
         if (x > -size && y > -size && x < width && y < height) paint.fillRect(x, y, size - 0.5, size - 0.5);
@@ -336,16 +390,15 @@ function drawMap() {
     }
   }
 
-  if (state.survey && state.survey.dim === state.dim) {
+  if (state.survey && state.survey.dim === state.dim && !(deep && state.zoom > 3)) {
     const { x, z, best } = state.survey;
-    const from = toScreen(Math.floor(x / 16) * 16 - 80, Math.floor(z / 16) * 16 - 80);
-    const size = 176 / state.zoom;
+    outline(Math.floor(x / 16) * 16 - 80, Math.floor(z / 16) * 16 - 80, 176, deep ? 22 : 1);
     paint.lineWidth = 4;
     paint.strokeStyle = "#121212";
-    paint.strokeRect(...from, size, size);
+    paint.stroke();
     paint.lineWidth = 2;
     paint.strokeStyle = "#f97316";
-    paint.strokeRect(...from, size, size);
+    paint.stroke();
 
     if (state.zoom <= 1.5 && best) {
       const ore = SEED_ORES.find(item => item.key === state.ore);
@@ -359,7 +412,8 @@ function drawMap() {
     }
   }
 
-  const places = visiblePlaces();
+  let places = visiblePlaces();
+  if (deep) places = spread(places, width, height);
   places.filter(place => place.item.every).concat(places.filter(place => !place.item.every))
     .forEach(place => drawIcon(place.item.key, place.x, place.z));
   if (state.home) drawIcon("spawn", state.home.x, state.home.z);
@@ -376,7 +430,57 @@ function drawMap() {
     }
   }
 
-  // Scale bar
+  if (deep) $("compass").firstElementChild.style.transform = `rotate(${-solid.yaw}rad)`;
+  else drawScale(width, height);
+
+  const far = state.zoom > 16 ? " Zoom in to see structures." : "";
+  const layers = !far && state.zoom > 3.2 && SEED_STRUCTURES.some(item => item.every && item.dim === state.dim && !state.hidden.has(placeId(item)))
+    ? " Zoom in to see treasure, mineshafts, and geodes."
+    : "";
+  const mouse = matchMedia("(hover: hover)").matches;
+  const turn = mouse ? " Drag to move. Right-drag to turn and tilt." : " Use two fingers to turn, tilt, and zoom.";
+  const hint = far || layers || (deep ? turn : mouse && document.activeElement !== canvas ? " Click the map, then scroll to zoom." : "");
+  if (!pointerRead) $("seed-read").textContent = `Map center: X ${Math.round(state.x)}, Z ${Math.round(state.z)}.${hint}`;
+}
+
+// In 3D, far markers would pile up. The nearest ones win, and the rest wait until you get closer.
+let standing = [];
+
+function spread(places, width, height) {
+  const taken = new Map();
+  const list = places.map(place => [place, solid.markerAt(place.item.key, place.x, place.z)])
+    .filter(([, at]) => at && at[0] > -20 && at[1] > -10 && at[0] < width + 20 && at[1] < height + 60)
+    .sort(([a, p], [b, q]) => (a.item.every ? 1 : 0) - (b.item.every ? 1 : 0) || q[2] - p[2]);
+  const gap = state.zoom <= 4.5 ? 30 : 24;
+  const kept = list.filter(([, [x, y]]) => {
+    const [cx, cy] = [Math.floor(x / gap), Math.floor(y / gap)];
+    for (let j = -1; j <= 1; j++) {
+      for (let i = -1; i <= 1; i++) {
+        if ((taken.get(`${cx + i},${cy + j}`) || []).some(([a, b]) => Math.abs(a - x) < gap && Math.abs(b - y) < gap)) return false;
+      }
+    }
+    taken.set(`${cx},${cy}`, [...(taken.get(`${cx},${cy}`) || []), [x, y]]);
+    return true;
+  });
+  standing = kept.sort(([, a], [, b]) => a[2] - b[2]).map(([place]) => place);
+  return standing;
+}
+
+// A square on the ground as a path. More parts follow hills better.
+function outline(x, z, size, parts) {
+  paint.beginPath();
+  const corners = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  for (let i = 0; i < 4 * parts; i++) {
+    const [a, b] = [corners[Math.floor(i / parts)], corners[(Math.floor(i / parts) + 1) % 4]];
+    const part = (i % parts) / parts;
+    const [px, py] = toScreen(x + (a[0] + (b[0] - a[0]) * part) * size, z + (a[1] + (b[1] - a[1]) * part) * size);
+    if (px < -9000) return paint.beginPath();
+    paint.lineTo(px, py);
+  }
+  paint.closePath();
+}
+
+function drawScale(width, height) {
   const blocks = [50, 100, 250, 500, 1000, 2500, 5000, 10000].find(length => length / state.zoom > 60) || 20000;
   const length = blocks / state.zoom;
   paint.font = '600 13px "Inter", sans-serif';
@@ -387,13 +491,6 @@ function drawMap() {
   paint.fillStyle = "#f8fafc";
   paint.fillText(label, width - box + 10, height - 17);
   paint.fillRect(width - box + 10, height - 10, length, 3);
-
-  const far = state.zoom > 16 ? " Zoom in to see structures." : "";
-  const layers = !far && state.zoom > 3.2 && SEED_STRUCTURES.some(item => item.every && item.dim === state.dim && !state.hidden.has(placeId(item)))
-    ? " Zoom in to see treasure, mineshafts, and geodes."
-    : "";
-  const hint = far || layers || (matchMedia("(hover: hover)").matches && document.activeElement !== canvas ? " Click the map, then scroll to zoom." : "");
-  if (!pointerRead) $("seed-read").textContent = `Map center: X ${Math.round(state.x)}, Z ${Math.round(state.z)}.${hint}`;
 }
 
 // Moving around
@@ -402,9 +499,20 @@ let pointerRead = false;
 const pointers = new Map();
 let dragged = 0;
 let pinch = 0;
+let twist = 0;
+let turning = false;
 
 function zoomAt(factor, px = canvas.clientWidth / 2, py = canvas.clientHeight / 2) {
-  const zoom = clamp(state.zoom * factor, 0.4, 48);
+  const zoom = clamp(state.zoom * factor, inSolid() ? 0.15 : 0.4, 48);
+  if (inSolid()) {
+    solid.aim(solidLook());
+    const [x, z] = solid.onPlane(px, py);
+    const part = 1 - zoom / state.zoom;
+    state.x += (x - state.x) * clamp(part, -1, 1);
+    state.z += (z - state.z) * clamp(part, -1, 1);
+    state.zoom = zoom;
+    return moved();
+  }
   const dx = px - canvas.clientWidth / 2;
   const dy = py - canvas.clientHeight / 2;
   state.x += dx * (state.zoom - zoom);
@@ -441,6 +549,7 @@ function local(event) {
 }
 
 function toWorld([px, py]) {
+  if (inSolid()) return solid.toWorld(px, py);
   return [
     Math.floor(state.x + (px - canvas.clientWidth / 2) * state.zoom),
     Math.floor(state.z + (py - canvas.clientHeight / 2) * state.zoom)
@@ -450,8 +559,9 @@ function toWorld([px, py]) {
 function placeAt([px, py]) {
   let best = null;
   let reach = 20;
-  for (const place of visiblePlaces()) {
-    const [x, y] = toScreen(place.x, place.z);
+  for (const place of inSolid() ? standing : visiblePlaces()) {
+    const [x, foot] = markerAt(place.item.key, place.x, place.z);
+    const y = inSolid() ? foot - (state.zoom <= 4.5 ? 37 : 17) : foot;
     const far = Math.hypot(x - px, y - py);
     if (far < reach) [best, reach] = [place, far];
   }
@@ -463,6 +573,7 @@ canvas.addEventListener("pointerdown", event => {
   canvas.setPointerCapture(event.pointerId);
   pointers.set(event.pointerId, local(event));
   if (pointers.size === 1) dragged = 0;
+  turning = inSolid() && (event.button === 2 || event.button === 1 || event.shiftKey || event.ctrlKey);
   pinch = 0;
 });
 
@@ -471,11 +582,12 @@ canvas.addEventListener("pointermove", event => {
   const before = pointers.get(event.pointerId);
 
   if (!before) {
-    const [x, z] = toWorld(now);
+    const spot = toWorld(now);
     const place = placeAt(now);
     canvas.classList.toggle("on-place", Boolean(place));
     pointerRead = true;
-    $("seed-read").textContent = `X ${x}, Z ${z}${place ? `. ${placeName(place)}` : ""}`;
+    const ground = spot && inSolid() ? solid.groundAt(...spot) : undefined;
+    $("seed-read").textContent = spot ? `X ${spot[0]}, ${ground === undefined || ground === null ? "" : `about Y ${ground}, `}Z ${spot[1]}${place ? `. ${placeName(place)}` : ""}` : "Sky";
     return;
   }
 
@@ -486,10 +598,28 @@ canvas.addEventListener("pointermove", event => {
     const [a, b] = [...pointers.values()];
     const gap = Math.hypot(a[0] - b[0], a[1] - b[1]);
     dragged = 99;
+    const angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    if (pinch && inSolid()) {
+      const change = (angle - twist + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+      solid.turn(-change, (now[1] - before[1]) * 0.0035);
+    }
     if (pinch) zoomAt(pinch / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
     pinch = gap;
+    twist = angle;
   } else if (dragged > 4) {
     canvas.classList.add("moving");
+    if (turning) {
+      solid.turn((now[0] - before[0]) * 0.006, (now[1] - before[1]) * 0.005);
+      return moved();
+    }
+    if (inSolid()) {
+      solid.aim(solidLook());
+      const [a, b] = [solid.onPlane(...before), solid.onPlane(...now)];
+      const most = 120 * state.zoom;
+      state.x += clamp(a[0] - b[0], -most, most);
+      state.z += clamp(a[1] - b[1], -most, most);
+      return moved();
+    }
     state.x -= (now[0] - before[0]) * state.zoom;
     state.z -= (now[1] - before[1]) * state.zoom;
     moved();
@@ -501,9 +631,10 @@ function pointerDone(event) {
   pointers.delete(event.pointerId);
   pinch = 0;
   canvas.classList.remove("moving");
-  if (event.type === "pointerup" && was && dragged <= 4) inspect(local(event));
+  if (event.type === "pointerup" && was && dragged <= 4 && !turning) inspect(local(event));
 }
 
+canvas.addEventListener("contextmenu", event => { if (inSolid()) event.preventDefault(); });
 canvas.addEventListener("pointerup", pointerDone);
 canvas.addEventListener("pointercancel", pointerDone);
 canvas.addEventListener("pointerleave", () => { pointerRead = false; redraw(); });
@@ -517,11 +648,26 @@ canvas.addEventListener("wheel", event => {
 
 canvas.addEventListener("keydown", event => {
   const step = 80 * state.zoom;
+  const [sin, cos] = inSolid() ? [Math.sin(solid.yaw), Math.cos(solid.yaw)] : [0, 1];
+  const go = (right, down) => {
+    state.x += (right * cos - down * sin) * step;
+    state.z += (right * sin + down * cos) * step;
+    moved();
+  };
+  const turn = (yaw, pitch) => {
+    if (!inSolid()) return;
+    solid.turn(yaw, pitch);
+    moved();
+  };
   const keys = {
-    ArrowLeft: () => { state.x -= step; moved(); },
-    ArrowRight: () => { state.x += step; moved(); },
-    ArrowUp: () => { state.z -= step; moved(); },
-    ArrowDown: () => { state.z += step; moved(); },
+    ArrowLeft: () => go(-1, 0),
+    ArrowRight: () => go(1, 0),
+    ArrowUp: () => go(0, -1),
+    ArrowDown: () => go(0, 1),
+    q: () => turn(-0.15, 0),
+    e: () => turn(0.15, 0),
+    r: () => turn(0, 0.08),
+    f: () => turn(0, -0.08),
     "+": () => zoomAt(0.7),
     "=": () => zoomAt(0.7),
     "-": () => zoomAt(1.4),
@@ -535,7 +681,125 @@ canvas.addEventListener("keydown", event => {
 
 $("zoom-in").addEventListener("click", () => zoomAt(0.6));
 $("zoom-out").addEventListener("click", () => zoomAt(1.6));
-$("zoom-home").addEventListener("click", () => flyTo(state.home.x, state.home.z, 3));
+$("zoom-home").addEventListener("click", () => flyTo(state.home.x, state.home.z, inSolid() ? 1.4 : 3));
+
+// Switching between flat and 3D
+
+function updateLink() {
+  const link = new URL(location.href);
+  if (wantSolid) link.searchParams.set("view", "3d");
+  else link.searchParams.delete("view");
+  history.replaceState(null, "", link);
+  $("seed-share").dataset.copy = link.href.replace(/#.*$/, "");
+}
+
+function showMode() {
+  const on = inSolid();
+  for (const button of document.querySelectorAll("#seed-modes button")) button.setAttribute("aria-pressed", String((button.dataset.solid === "1") === on));
+  const button = document.querySelector('#seed-modes [data-solid="1"]');
+  button.disabled = !solid.ready || state.dim === -1;
+  $("solid-note").textContent = !solid.ready ? "3D needs a browser with WebGL 2 turned on." : state.dim === -1 ? "The Nether is one big cave with no surface, so it stays flat." : on ? "Heights are close estimates. Building layouts and trees are stand-ins, and hills are stretched when you zoom out." : "";
+  $("seed-solid").hidden = !on;
+  $("solid-tools").hidden = !on;
+  $("seed-level-label").hidden = on || state.dim !== 0 || !state.version || state.version.engine < ENGINE.V1_18;
+  canvas.classList.toggle("solid", on);
+}
+
+let tilting = 0;
+
+function setSolid(on) {
+  wantSolid = on;
+  if (on) {
+    state.level = 320;
+    $("seed-level").value = "320";
+  }
+  wanted = [];
+  showMode();
+  updateLink();
+  if (!inSolid()) {
+    state.zoom = Math.max(state.zoom, 0.4);
+    return moved();
+  }
+  // Start from above, then lean in
+  cancelAnimationFrame(tilting);
+  const began = performance.now();
+  const goal = 0.72;
+  const go = now => {
+    const part = reduceMotion.matches ? 1 : clamp((now - began) / 900, 0, 1);
+    solid.pitch = 1.5 + (goal - 1.5) * (1 - (1 - part) ** 3);
+    moved();
+    if (part < 1) tilting = requestAnimationFrame(go);
+  };
+  solid.yaw = 0;
+  tilting = requestAnimationFrame(go);
+  if (state.dim === 0 && state.zoom > 1.4) flyTo(state.x, state.z, 1.4);
+}
+
+solid.onlost = () => { showMode(); moved(); };
+
+$("seed-modes").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (button && !button.disabled) setSolid(button.dataset.solid === "1");
+});
+
+// Each press turns a little. Holding keeps turning.
+$("solid-tools").addEventListener("pointerdown", event => {
+  const way = event.target.closest("[data-turn]")?.dataset.turn;
+  if (!way) return;
+  cancelAnimationFrame(tilting);
+  const [yaw, pitch] = { left: [-1, 0], right: [1, 0], up: [0, 1], down: [0, -1] }[way];
+  let last = performance.now();
+  const go = now => {
+    const time = Math.min(50, now - last) / 1000;
+    last = now;
+    solid.turn(yaw * time * 1.5, pitch * time);
+    moved();
+    tilting = requestAnimationFrame(go);
+  };
+  tilting = requestAnimationFrame(go);
+});
+for (const type of ["pointerup", "pointercancel"]) addEventListener(type, () => cancelAnimationFrame(tilting));
+$("solid-tools").addEventListener("click", event => {
+  const way = event.target.closest("[data-turn]")?.dataset.turn;
+  // Keyboards and screen readers send a click without a pointer
+  if (way && event.detail === 0) {
+    const [yaw, pitch] = { left: [-0.3, 0], right: [0.3, 0], up: [0, 0.12], down: [0, -0.12] }[way];
+    solid.turn(yaw, pitch);
+    moved();
+  }
+});
+$("compass").addEventListener("click", () => { solid.yaw = 0; moved(); });
+
+// A picture of the view with the seed written on it
+
+$("seed-picture").addEventListener("click", async () => {
+  cancelAnimationFrame(frame);
+  drawMap();
+  const picture = document.createElement("canvas");
+  const [width, height] = [canvas.width, canvas.height];
+  const unit = width / canvas.clientWidth;
+  Object.assign(picture, { width, height: height + Math.round(44 * unit) });
+  const draw = picture.getContext("2d");
+  if (inSolid()) draw.drawImage($("seed-solid"), 0, 0, width, height);
+  draw.drawImage(canvas, 0, 0);
+  draw.fillStyle = "#121212";
+  draw.fillRect(0, height, width, picture.height - height);
+  draw.textBaseline = "middle";
+  draw.font = `600 ${15 * unit}px "Inter", sans-serif`;
+  draw.fillStyle = "#f8fafc";
+  const middle = height + 22 * unit;
+  draw.fillText(`Seed ${state.seed}, Java ${state.version.id}`, 14 * unit, middle);
+  draw.fillStyle = "#f97316";
+  const mark = "GOGLEOX Foundry";
+  if (width > 520 * unit) draw.fillText(mark, width - draw.measureText(mark).width - 14 * unit, middle);
+  const blob = await new Promise(done => picture.toBlob(done, "image/png"));
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `seed-${state.seed}${inSolid() ? "-3d" : ""}.png`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+});
+
 new ResizeObserver(moved).observe(canvas);
 
 // Words
@@ -570,8 +834,9 @@ const startName = () => ({ 0: "spawn", "-1": "a portal built at spawn", 1: "the 
 function inspect(point) {
   const place = placeAt(point);
   if (place) return openPlace(place);
-  const [x, z] = toWorld(point);
-  openPlace({ x, z });
+  const spot = toWorld(point);
+  if (!spot) return closePlace();
+  openPlace({ x: spot[0], z: spot[1] });
 }
 
 function openPlace(place) {
@@ -667,6 +932,14 @@ $("seed-places").addEventListener("click", event => {
   // On narrow screens the details cover the lower half, so aim above them
   const zoom = Math.min(state.zoom, 2.5);
   const cover = canvas.clientWidth < 560 ? $("seed-pop").offsetHeight + 12 : 0;
+  if (inSolid()) {
+    // Close enough to see the building, and a bit more for the big ones
+    const size = MODEL_SIZES[item.key];
+    const middle = MODEL_MIDDLES[item.key] || 0;
+    const near = size ? clamp(size / 130, 0.16, 0.45) : 0.8;
+    const down = cover / 2 * near;
+    return flyTo(place.x + middle - Math.sin(solid.yaw) * down, place.z + middle + Math.cos(solid.yaw) * down, near);
+  }
   flyTo(place.x, place.z + cover / 2 * zoom, zoom);
   if (matchMedia("(max-width: 1000px)").matches) $("seed-canvas-box").scrollIntoView({ block: "center", behavior: reduceMotion.matches ? "auto" : "smooth" });
 });
@@ -721,6 +994,7 @@ async function openDimension() {
   pending.clear();
   cells.clear();
   tiles.clear();
+  solid.clear();
   state.closest = new Map();
   state.survey = null;
   showError("");
@@ -734,6 +1008,7 @@ async function openDimension() {
     state.level = 320;
     $("seed-level").value = "320";
   }
+  showMode();
   $("seed-under").hidden = state.dim === 1;
   document.querySelector(".seed-places h3").textContent = state.dim === 0 ? "Closest to spawn" : state.dim === 1 ? "Closest to the center" : "Closest to a spawn portal";
 
@@ -747,7 +1022,7 @@ async function openDimension() {
     state.home = { x: Math.round(state.spawn.x * scale), z: Math.round(state.spawn.z * scale) };
     state.x = state.home.x;
     state.z = state.home.z;
-    state.zoom = state.dim === 1 ? 8 : 3;
+    state.zoom = inSolid() ? (state.dim === 1 ? 2.2 : 1.4) : state.dim === 1 ? 8 : 3;
     listPlaces();
     summarise();
     moved();
@@ -800,7 +1075,7 @@ function openSeed(text, versionId, name) {
   link.searchParams.set("seed", typed);
   link.searchParams.set("version", state.version.id);
   history.replaceState(null, "", link);
-  $("seed-share").dataset.copy = link.href.replace(/#.*$/, "");
+  updateLink();
   $("seed-number").dataset.copy = state.seed;
 
   document.querySelectorAll("#seed-picks button").forEach(button => {
@@ -1123,6 +1398,8 @@ fillVersions(choice, ["1.20.1", "1.21.1", "1.19.2", "1.16.5", "1.12.2"]);
 fillIcons(document);
 
 const asked = new URLSearchParams(location.search);
+wantSolid = asked.get("view") === "3d" && solid.ready;
+if (wantSolid) solid.pitch = 0.72;
 
 loadData("seeds").catch(() => []).then(picks => {
   $("seed-picks").innerHTML = picks.map(pick => `

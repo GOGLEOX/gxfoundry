@@ -7,7 +7,7 @@
     "image": "assets/img/tools/seed-map.webp",
     "tagline": "Look inside a Minecraft world before you load it.",
     "features": [
-      "Biomes, villages, and structures on a map you can zoom",
+      "Biomes, villages, and structures on a flat map or in 3D",
       "The best level to mine for each ore, with vein coordinates",
       "Java 1.7 to 26.4, plus ten picked seeds to explore"
     ]

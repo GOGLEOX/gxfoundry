@@ -97,7 +97,7 @@ Each entry in `data/tools.json` adds a card to `tools.html` and a row to the Too
 
 ## Seed Map
 
-The seed map on `seed-map.html` runs [cubiomes](https://github.com/xpple/cubiomes) (MIT) in the browser. `tools-src/seed-map/build.sh` rebuilds `assets/wasm/seedmap.wasm` after a change to `seedmap.c` or a newer cubiomes commit. The picked seeds are in `data/seeds.json`.
+The seed map on `seed-map.html` runs [cubiomes](https://github.com/xpple/cubiomes) (MIT) in the browser. `tools-src/seed-map/build.sh` rebuilds `assets/wasm/seedmap.wasm` after a change to `seedmap.c` or a newer cubiomes commit. The picked seeds are in `data/seeds.json`. In the 3D view, `seed-mesh.js` turns heights and biomes into blocks inside the worker, and `seed-solid.js` draws them with WebGL 2. The buildings are in `seed-models.js`.
 
 ## Seed Finder
 

@@ -16,7 +16,7 @@
   <link rel="icon" href="assets/img/favicon.png?v=2">
   <link rel="preload" href="assets/fonts/quantico-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=7">
-  <link rel="stylesheet" href="assets/css/tools.css?v=2">
+  <link rel="stylesheet" href="assets/css/tools.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,6 +63,7 @@
         <div class="actions">
           <button type="button" class="link" id="seed-share" data-copy="">Copy link to this map</button>
           <button type="button" class="link" id="seed-number" data-copy="">Copy seed</button>
+          <button type="button" class="link" id="seed-picture">Save picture</button>
         </div>
       </div>
 
@@ -74,6 +75,10 @@
               <button type="button" data-dim="-1" aria-pressed="false">Nether</button>
               <button type="button" data-dim="1" aria-pressed="false">End</button>
             </div>
+            <div class="seed-tabs" role="group" aria-label="View" id="seed-modes">
+              <button type="button" data-solid="0" aria-pressed="true">Flat</button>
+              <button type="button" data-solid="1" aria-pressed="false">3D</button>
+            </div>
             <label class="seed-level" id="seed-level-label">Biomes at<select id="seed-level">
               <option value="320">Surface</option>
               <option value="0">Caves, Y 0</option>
@@ -81,15 +86,24 @@
             </select></label>
           </div>
           <div class="seed-canvas" id="seed-canvas-box">
-            <canvas id="seed-canvas" tabindex="0" role="application" aria-label="Seed map. Drag or use the arrow keys to move, plus and minus to zoom, Enter to inspect the center."></canvas>
+            <canvas id="seed-solid" aria-hidden="true" hidden></canvas>
+            <canvas id="seed-canvas" tabindex="0" role="application" aria-label="Seed map. Drag or use the arrow keys to move, plus and minus to zoom, Enter to inspect the center. In 3D, Q and E turn, R and F tilt."></canvas>
             <div class="seed-zoom">
               <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
               <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
               <button type="button" id="zoom-home" aria-label="Back to spawn"><canvas width="11" height="11" data-icon="spawn"></canvas></button>
             </div>
+            <div class="seed-zoom solid-tools" id="solid-tools" hidden>
+              <button type="button" id="compass" aria-label="Face north"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#f97316" d="M12 2l5 10H7z"/><path fill="#a1a1aa" d="M12 22l5-10H7z"/></svg></button>
+              <button type="button" data-turn="left" aria-label="Turn left"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M19 17a8 8 0 1 0-13-8M5 3v6h6"/></svg></button>
+              <button type="button" data-turn="right" aria-label="Turn right"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M5 17a8 8 0 1 1 13-8M19 3v6h-6"/></svg></button>
+              <button type="button" data-turn="up" aria-label="Look from higher"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg></button>
+              <button type="button" data-turn="down" aria-label="Look from lower"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M5 9l7 7 7-7"/></svg></button>
+            </div>
             <div class="seed-pop" id="seed-pop" hidden></div>
           </div>
           <p class="seed-read" id="seed-read"></p>
+          <p class="meta" id="solid-note" role="status"></p>
         </div>
 
         <div class="seed-places">
@@ -126,6 +140,10 @@
           <p>It runs the same generation rules the game uses, for the version you pick. Biomes and structure positions are very close to exact. Spawn and surface heights are estimates. A few structures, such as desert pyramids and mansions, can still fail to appear on uneven ground.</p>
         </details>
         <details>
+          <summary>How real is the 3D view?</summary>
+          <p>The land, water, and biomes come from your seed, and heights are close estimates. Structures stand where the game puts them, but their layouts are stand-ins, so a village won't have the same houses. Underground ones, like ancient cities and trial chambers, only get a marker. Trees are placed for looks, and caves and overhangs are left out. In the End, the smallest islands only show up when you zoom in.</p>
+        </details>
+        <details>
           <summary>Are the ore spots exact?</summary>
           <p>They are where the game tries to place each vein. Carved caves, ravines, water, and dirt or gravel patches can remove some blocks, so expect slightly less than shown. Exact ore spots need 1.13 or newer. For 1.12 and older you get the heights to mine at.</p>
         </details>
@@ -160,6 +178,8 @@
   <script src="assets/js/site.js?v=4"></script>
   <script src="assets/js/seed-data.js?v=2"></script>
   <script src="assets/js/seed-draw.js?v=1"></script>
-  <script src="assets/js/seed-map.js?v=3"></script>
+  <script src="assets/js/seed-models.js?v=1"></script>
+  <script src="assets/js/seed-solid.js?v=1"></script>
+  <script src="assets/js/seed-map.js?v=4"></script>
 </body>
 </html>

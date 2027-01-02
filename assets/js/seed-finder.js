@@ -66,7 +66,7 @@ let nextId = 1;
 // One worker for maps and lookups
 
 const maps = (() => {
-  const worker = new Worker("assets/js/seed-worker.js?v=2");
+  const worker = new Worker("assets/js/seed-worker.js?v=3");
   const waiting = new Map();
   let next = 0;
   worker.onmessage = ({ data }) => {
@@ -505,7 +505,7 @@ function startSearch() {
 
   const shared = { version: search.version.engine, rules: plan.map(toEngine), mode: mode === "list" ? "list" : mode, from: point ? 1 : 0, x: search.from?.[0] || 0, z: search.from?.[1] || 0 };
   for (let i = 0; i < count; i++) {
-    const worker = new Worker("assets/js/finder-worker.js?v=1");
+    const worker = new Worker("assets/js/finder-worker.js?v=2");
     worker.onmessage = ({ data }) => heard(worker, data);
     worker.onerror = () => {
       stopSearch(true);

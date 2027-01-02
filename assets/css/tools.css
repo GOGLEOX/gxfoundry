@@ -90,6 +90,12 @@ button.btn.secondary { border: 1px solid var(--line); }
 .seed-canvas > canvas.on-place { cursor: pointer; }
 .seed-canvas > canvas:focus-visible { outline-offset: -3px; }
 
+.seed-canvas > #seed-solid { position: absolute; inset: 0; pointer-events: none; }
+.seed-canvas > #seed-canvas { position: relative; }
+.seed-tabs button:disabled { opacity: 0.45; cursor: default; }
+.seed-canvas .solid-tools { right: auto; left: 12px; user-select: none; -webkit-user-select: none; }
+.solid-tools button { touch-action: none; }
+
 .seed-zoom { position: absolute; top: 12px; right: 12px; display: grid; gap: 4px; }
 
 .seed-zoom button {

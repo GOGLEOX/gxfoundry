@@ -1,7 +1,7 @@
 // Runs the seed engine away from the page so the map stays smooth.
 // Each message is { id, job, world: [engine, seed, dim], ...options }.
 
-importScripts("seed-engine.js?v=1");
+importScripts("seed-engine.js?v=2", "seed-data.js?v=2", "seed-mesh.js?v=1");
 
 let world = "";
 
@@ -15,6 +15,17 @@ const jobs = {
       biomes: made ? ints(engine.tile_biomes(), wide * tall) : null,
       heights: made === 2 ? new Float32Array(engine.memory.buffer, engine.tile_surface(), wide * tall).slice() : null
     };
+  },
+
+  // Blocks for the 3D view, or null where there is no surface
+  mesh({ x, z, size, step }) {
+    const wide = size + MESH_EDGE * 2;
+    if (!engine.relief(x - MESH_EDGE * step, z - MESH_EDGE * step, wide, wide, step)) return null;
+    return buildMesh({
+      biomes: ints(engine.tile_biomes(), wide * wide),
+      heights: new Float32Array(engine.memory.buffer, engine.tile_surface(), wide * wide).slice(),
+      x, z, size, step
+    });
   },
 
   structures({ types, x, z, size }) {
@@ -92,7 +103,8 @@ onmessage = async ({ data }) => {
       engine.init(data.world[0], BigInt.asUintN(64, BigInt(data.world[1])), data.world[2]);
       world = key;
     }
-    postMessage({ id: data.id, result: jobs[data.job](data) });
+    const result = jobs[data.job](data);
+    postMessage({ id: data.id, result }, result?.land ? [result.land.buffer, result.water.buffer, result.ground.buffer, result.floor.buffer] : []);
   } catch (error) {
     world = "";
     postMessage({ id: data.id, error: error.message });

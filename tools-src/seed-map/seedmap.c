@@ -112,6 +112,40 @@ int EXPORT(tile)(int x, int z, int w, int h, int step, int y) {
     return 1;
 }
 
+// Like tile, but always with heights, for the 3D view. Works for every version
+// in the Overworld and the End. In the End a height of 0 means open space.
+// Returns 0 in the Nether, which has no surface.
+int EXPORT(relief)(int x, int z, int w, int h, int step) {
+    if (g.dim == DIM_NETHER) return 0;
+    if (g.dim == DIM_OVERWORLD && g.mc >= MC_1_18) return tile(x, z, w, h, step, 320);
+    tile_ids = realloc(tile_ids, w * h * sizeof(int));
+    tile_heights = realloc(tile_heights, w * h * sizeof(float));
+    if (g.dim == DIM_END) {
+        if (step <= 8) {
+            if (mapEndSurfaceHeight(tile_heights, &g.en, &sn, floordiv(x, step), floordiv(z, step), w, h, step, 0)) return 0;
+        } else {
+            for (int j = 0; j < h; j++)
+                for (int i = 0; i < w; i++) {
+                    // Each sample is slow to work out, so far away one stands for four
+                    if (i & 1 || j & 1) { tile_heights[j * w + i] = tile_heights[(j & ~1) * w + (i & ~1)]; continue; }
+                    // Nothing big enough to see generates in the gaps between islands
+                    tile_heights[j * w + i] = 0;
+                    if (g.mc >= MC_1_9 && getBiomeAt(&g, 4, (x + i * step) >> 2, 16, (z + j * step) >> 2) == small_end_islands) continue;
+                    mapEndSurfaceHeight(&tile_heights[j * w + i], &g.en, &sn, floordiv(x + i * step, 8), floordiv(z + j * step, 8), 1, 1, 8, 0);
+                }
+        }
+        for (int j = 0; j < h; j++)
+            for (int i = 0; i < w; i++)
+                tile_ids[j * w + i] = tile_heights[j * w + i] > 0 ? getBiomeAt(&g, 4, (x + i * step) >> 2, 16, (z + j * step) >> 2) : 127;
+        return 2;
+    }
+    if (step == 4) return mapApproxHeight(tile_heights, tile_ids, &g, &sn, x >> 2, z >> 2, w, h) ? 0 : 2;
+    for (int j = 0; j < h; j++)
+        for (int i = 0; i < w; i++)
+            if (mapApproxHeight(&tile_heights[j * w + i], &tile_ids[j * w + i], &g, &sn, (x + i * step) >> 2, (z + j * step) >> 2, 1, 1)) return 0;
+    return 2;
+}
+
 static int viable(int type, Pos p) {
     if (!isViableStructurePos(type, &g, p.x, p.z, 0)) return 0;
     if (type == End_City) return isViableEndCityTerrain(&g, &sn, p.x, p.z) != 0;
